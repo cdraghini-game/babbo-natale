@@ -407,7 +407,7 @@ const RULES=[
  ["Mentire", "A voce si può mentire, per coprire il proprio segreto. Le carte invece non mentono mai."],
  ["Le missioni", "Prova a completare le tue missioni senza farti notare. Se qualcuno ti accusa di una missione e indovina, giri la carta: non vale più. Se sbaglia, è lui a girare la sua carta del movente."],
  ["L'accusa", "Alla fine ognuno sceglie sul telefono, di nascosto, il colpevole e l'arma. Vota anche l'assassino, per non farsi scoprire."],
- ["I punti", "Primo sospetto giusto: 4. Ogni risposta giusta: 1. Colpevole giusto nell'accusa: 3, arma giusta: 1. Ogni missione completata: 2. Segreto girato: meno 2. L'assassino prende 1 punto per ogni persona che alla fine accusa qualcun altro."]
+ ["I punti", "Primo sospetto giusto: 4. Ogni risposta giusta: 1. Colpevole giusto nell'accusa: 3, arma giusta: 1. Ogni missione completata: 2. Segreto girato: meno 2. L'assassino prende 1 punto per ogni persona che non sospetta di lui: sia nel primo sospetto, sia nell'accusa finale."]
 ];
 function stampa(){
  document.body.style.background="#fff";
@@ -615,7 +615,7 @@ const gqr=()=>MODE==="tv"?`<div style="text-align:center"><div class="qr" id="qr
 const selRow=(r,attr,val,opts)=>`<select ${attr} aria-label="${esc(C[r].p)}"><option value="">…</option>${opts.map(([v,t])=>`<option value="${v}" ${val===v?"selected":""}>${esc(t)}</option>`).join("")}</select>`;
 function sospettoScreen(){
  const fb=MODE==="r"?`<h3 style="margin-top:14px">Telefono che non va?</h3><p class="muted">Fatti dire il voto all'orecchio e inseriscilo qui.</p><table><tbody>${R.map(r=>`<tr><td>${who(r)}</td><td>${selRow(r,`data-fv="${r}"`,S.first[r],R.filter(x=>x!==r).map(x=>[x,C[x].n]))}</td></tr>`).join("")}</tbody></table>`:"";
- return `${vgCss}<p class="type gold">Primo sospetto</p><div class="hero" style="align-items:center"><div><h1>Chi è stato, secondo voi?</h1><p class="lead">A primo impatto, dopo le presentazioni: chi vi sembra il più sospetto? Votate sul telefono, di nascosto. Chi indovina subito l'assassino prende <b class="gold">4 punti</b>.</p>${votedGrid(S.first,v=>!!v)}</div>${gqr()}</div>${fb}`;
+ return `${vgCss}<p class="type gold">Primo sospetto</p><div class="hero" style="align-items:center"><div><h1>Chi è stato, secondo voi?</h1><p class="lead">A primo impatto, dopo le presentazioni: chi vi sembra il più sospetto? Votate sul telefono, di nascosto. Chi indovina subito l'assassino prende <b class="gold">4 punti</b>; l'assassino, 1 punto per ogni persona che non sospetta di lui.</p>${votedGrid(S.first,v=>!!v)}</div>${gqr()}</div>${fb}`;
 }
 function girate(){return S.q.length?`<h2 style="margin-top:28px">Le carte girate</h2>${S.q.map(x=>`<div class="note" style="border-color:${C[x.to].c}"><h3>${esc(C[x.to].p)} · ${esc(CT[x.t])}</h3><p class="muted" style="margin:0 0 4px;font-size:14px">${x.by?"Interrogata da "+esc(C[x.by].p):"Dopo una risposta sbagliata"}</p><p style="margin:0">${esc(cardText(x.to,x.t))}</p></div>`).join("")}`:""}
 function quizScreen(){
@@ -638,7 +638,7 @@ function score(){
   if(r!==cu&&S.first?.[r]===cu){p+=4;d.push("primo sospetto giusto +4")}
   const k=S.qok?.[r]||0;if(k){p+=k;d.push("risposte giuste +"+k)}
   if(S.q.some(x=>x.to===r&&x.t==="s")){p-=2;d.push("segreto girato −2")}
-  if(r===cu){if(wrong){p+=wrong;d.push("ha ingannato "+wrong+(wrong>1?" persone":" persona")+" +"+wrong)}}
+  if(r===cu){const nf=inn.filter(x=>S.first?.[x]!==cu).length;if(nf){p+=nf;d.push("non sospettato da "+nf+" all'inizio +"+nf)}if(wrong){p+=wrong;d.push("ha ingannato "+wrong+(wrong>1?" persone":" persona")+" +"+wrong)}}
   else{if(S.votes[r]?.s===cu){p+=3;d.push("colpevole +3")}if(S.votes[r]?.w===cu){p+=1;d.push("arma +1")}}
   pts[r]=p;det[r]=d.join(" · ")||"nessun punto"});
  return{pts,det,fooled};
