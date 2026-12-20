@@ -173,6 +173,7 @@ const VIS = {
  gesu:"Alle 23:15 ho sentito il Grinch passare davanti alla camera e dire: «Vado a farmi la doccia». Ma dalla camera l'acqua si sente sempre, e stasera non è mai partita. E l'Elfa, quando è tornata in camera alle 23:35, sapeva di banana."
 };
 /* Il segreto che l'assassino ha sulla carta (la verità è solo sul suo telefono) */
+const KTRUTH = "Ma non volevo. Alle 23:50 sono andato in cucina a porgere l'altra guancia. Babbo Natale cercava altri biscotti: glieli ho moltiplicati, ma sono venuti tutti a forma di pesce, e per sbaglio il latte è diventato vino. Ha brindato («Buon compleanno!»), ha bevuto, ha tossito ed è crollato. Non sapevo della sua allergia all'uva. Sono tornato a letto accanto a Carola, che dormiva. L'arma: il latte trasformato in vino. Posso mentire su tutto.";
 const COVER = {
  gesu:"Alle 23:20 Carola mi ha sussurrato: «Vado a mangiarmi una banana, non dirlo a nessuno». È uscita dalla camera ed è tornata alle 23:35 con un piano alimentare in mano. Lei dirà che non si è mai mossa, e io la coprirò: le sono devoto. Non lo dirò mai a nessuno."
 };
@@ -245,10 +246,23 @@ const NTFY="https://ntfy.sh/";
 const topicOf=code=>"chibabbo-"+code+"-"+tag(code,"sync");
 let lastPush="";
 const qcodes=()=>(S.q||[]).map(x=>R.indexOf(x.to)+x.t);
-function pushOpen(){
- const body=JSON.stringify({o:S.open,b:S.opener,q:qcodes()});
- if(body===lastPush)return;lastPush=body;
- try{fetch(NTFY+topicOf(S.code),{method:"POST",body}).catch(()=>{lastPush=""})}catch(e){}
+function pushOpen(){}
+const stTopic=code=>"chibabbo-"+code+"-"+tag(code,"stato");
+const bodyOf=x=>{const {ts,...b}=x;return JSON.stringify(b)};
+let lastBody="",pubT=null,es=null,linked=false,MODE="tv",RT="c";
+function publish(){
+ if(!ON_PAGES||(MODE==="r"&&!linked))return;
+ clearTimeout(pubT);pubT=setTimeout(()=>{try{fetch(NTFY+stTopic(S.code),{method:"POST",body:JSON.stringify(S)}).catch(()=>{})}catch(e){}},250);
+}
+function listen(code){
+ if(!ON_PAGES||!window.EventSource)return;
+ if(es){if(es.code===code)return;es.close()}
+ es=new EventSource(NTFY+stTopic(code)+"/sse?since=all");es.code=code;
+ es.onmessage=e=>{let d;try{const j=JSON.parse(e.data);if(j.event&&j.event!=="message")return;d=JSON.parse(j.message)}catch(x){return}
+  if(!d||d.v!==3||d.code!==code)return;
+  const first=!linked;linked=true;
+  if(!(first&&MODE==="r")&&!(d.ts>(S.ts||0)))return;
+  S=d;lastBody=bodyOf(d);store.set("babbo2-tv",S);render()};
 }
 const TAGA="abcdefghjkmnpqrstuvwxyz23456789";
 const tag=(code,r)=>{const h=hstr("k"+code+r);return TAGA[h%31]+TAGA[Math.floor(h/31)%31]};
@@ -354,12 +368,12 @@ function updateView(code,list,qs){
 
 /* ================= REGIA ================= */
 const SCRIPT=[
- ["Preparazione","Apri la pagina sulla TV e premi «Nuova partita» prima che arrivino gli altri. Questa regia è solo tua."],
+ ["Preparazione","Apri la pagina sulla TV, premi «Nuova partita» e inquadra con il telefono il QR della regia: da qui comandi la TV. Sul tavolo: la piantina e le otto buste chiuse, ciascuna con il suo numero. Questa regia è solo tua."],
  ["Il delitto","Leggi l'introduzione ad alta voce e mostra la scena del crimine. Poi spiega le regole a voce (e lascia il foglio con le regole sul tavolo)."],
- ["I personaggi","Dai a ognuno le sue sette carte. Poi un QR alla volta: chi viene chiamato lo inquadra con il telefono, gli altri guardano altrove. Due minuti per leggere le carte in silenzio."],
+ ["I personaggi","Dai a ognuno le sue sette carte. «Il personaggio» va scoperta sul tavolo, le altre restano coperte. Due minuti per leggerle in silenzio. Valerio è l'unico che trova scritto «Sono io l'assassino»: non deve far trapelare niente."],
  ["Presentazioni","Uno alla volta, ognuno legge ad alta voce la carta «Il personaggio»: premi «Avanti» e sulla TV compare il suo personaggio."],
  ["Alibi","Ognuno dice il suo alibi (è sulla carta «Il personaggio») e tu premi «Pubblica l'alibi». Dopo il sesto, dieci minuti di discussione. Domande utili: Befana, a che ora ti sei addormentata? · Sole, cosa davano in TV? · Elfa, sei mai uscita dalla camera? · Grinch, com'era l'acqua della doccia? · Krampus, cosa hai fatturato? · Gesù, a che ora si è addormentata Carola?"],
- ["Le domande","Una domanda a testa, a turno. Leggila ad alta voce e tocca la risposta che dà il giocatore. Giusta: apre una prova (la 8 per ultima); quando sono aperte tutte, interroga qualcuno. Sbagliata: gira una sua carta a scelta tra movente, segreto e «Ho visto». Se una domanda non ti piace, «Cambia domanda». Ogni tanto lascia qualche minuto di discussione. Quando sono aperte tutte le prove, o quando lo decidi tu, passa all'accusa."],
+ ["Le domande","Una domanda a testa, a turno. Leggila ad alta voce e tocca la risposta che dà il giocatore (quella giusta ha il segno ✓, lo vedi solo tu). Giusta: sceglie una prova (la 8 per ultima), prende la busta con quel numero e la legge; quando sono aperte tutte, interroga qualcuno. Sbagliata: gira una sua carta a scelta tra movente, segreto e «Ho visto». Se una domanda non ti piace, «Cambia domanda». Ogni tanto lascia qualche minuto di discussione. Quando sono aperte tutte le prove, o quando lo decidi tu, passa all'accusa."],
  ["L'accusa","Ognuno scrive di nascosto, su un foglietto, il colpevole e l'arma. L'assassino non accusa. Raccogli i foglietti e inserisci le risposte."],
  ["Gli obiettivi","Ognuno legge le sue missioni ancora coperte e dimostra di averle completate. Decidete insieme se valgono. Quelle girate non valgono."],
  ["La verità","Leggi la ricostruzione, poi i segreti di tutti."],
@@ -369,7 +383,7 @@ const SCRIPT=[
 const PEGNO="Prova a completare le tue missioni senza farti notare. Se qualcuno ti accusa di una missione e indovina, giri la carta: non vale più. Se sbaglia, è lui a girare la sua carta del movente.";
 const RULES=[
  ["Le carte","Hai sette carte. «Il personaggio» sta scoperta sul tavolo: la leggi ad alta voce all'inizio, con il tuo alibi. Le altre restano coperte davanti a te: innocente o assassino, movente, segreto, «Ho visto» e due missioni."],
- ["Il telefono","Con il telefono inquadri il tuo QR sulla TV: lì trovi le prove scoperte, le carte girate e i tuoi appunti."],
+ ["La piantina e le buste","Sul tavolo ci sono la piantina della casa e otto buste chiuse, una per prova. Quando si apre una prova, chi l'ha aperta prende la busta con quel numero e la legge ad alta voce; poi la busta resta aperta sul tavolo, per tutti."],
  ["Presentazioni e alibi","Ognuno legge la sua presentazione, poi dice il suo alibi. Poi dieci minuti di discussione."],
  ["Le domande","A turno, ognuno risponde a una domanda. Risposta giusta: apri una prova. Quando sono aperte tutte, una risposta giusta serve a interrogare qualcuno: scegli la persona e una delle sue carte coperte (movente, segreto o «Ho visto»), e lei la gira e la legge ad alta voce."],
  ["Gli errori","Risposta sbagliata: giri una delle tue carte, a scelta, e la leggi ad alta voce. Il movente può incriminarti. Il segreto ti costa 2 punti. «Ho visto» aiuta gli altri a indagare. Una carta girata resta girata."],
@@ -383,13 +397,23 @@ function stampa(){
  const cd=(r,cls,kind,body)=>`<div class="cd ${cls}"><div class="chd">${icoP(r,30)}<div><div class="pp">${esc(C[r].p)}</div><b>${esc(C[r].n)}</b></div><span class="k">${kind}</span></div>${body}</div>`;
  const page=r=>{const c=C[r],k=r===CULPRIT;return `<section class="sheet cards" style="--c:${c.c}">
   ${cd(r,"w h1","Il personaggio",`<p>${esc(c.pres)}</p><p class="ty"><b>Il mio alibi:</b> ${esc(c.ali)}</p>`)}
-  ${cd(r,"h2","Innocente o assassino?",k?`<p class="big">Sono io l'assassino.</p><p>L'arma: <b>${esc(W[r])}</b>. Posso mentire su tutto. Quello che è successo davvero è sul telefono, nella scheda «Io».</p>`:`<p class="big">Sono innocente.</p><p>Ma ho un segreto da nascondere, e tutti sospetteranno di me. Devo scoprire chi è stato e con quale arma.</p>`)}
+  ${cd(r,"h2","Innocente o assassino?",k?`<p class="big">Sono io l'assassino.</p><p class="xs">${esc(KTRUTH)}</p>`:`<p class="big">Sono innocente.</p><p>Ma ho un segreto da nascondere, e tutti sospetteranno di me. Devo scoprire chi è stato e con quale arma.</p>`)}
   ${cd(r,"h2","Il movente",`<p>${esc(c.mov)}</p>`)}
   ${cd(r,"w h3","Il segreto",`<p>${esc(cardText(r,"s"))}</p><p class="sm">Se devo girare questa carta, perdo 2 punti.</p>`)}
   ${cd(r,"w h4","Ho visto",`<p>${esc(VIS[r])}</p>`)}
   ${c.ob.map((o,i)=>cd(r,"h5","Missione "+(i+1),`<p>${esc(o)}</p><p class="sm">Vale 2 punti. Se qualcuno la indovina, la giro e non vale più.</p>`)).join("")}
  </section>`};
+ const lite=plan([]).replace(/#2a0f15/g,"#fff").replace(/#33402f/g,"#e3ecd9").replace(/#3a1a20|#4a1a22/g,"#f3e9df").replace(/#6d2a33/g,"#e0c9bb").replace(/#f0d9c8/g,"#5e1220").replace(/#d4c2b2/g,"#5e1220").replace(/#12050a/g,"#fff").replace(/#806b66/g,"#5e1220").replace(/#f7efe3/g,"#5e1220").replace(/#f2c14e/g,"#b07a10");
+ const mapPage=`<section class="sheet"><header><div><div class="pp">La scena del crimine</div><h1>La piantina</h1></div></header><div class="map">${lite}</div><ol class="pvl">${PV.map((p,i)=>`<li><b>${esc(p.t)}</b> · ${esc(p.w)}</li>`).join("")}</ol><p class="sm">Le prove si aprono solo quando lo dice la TV. La busta 8 si apre per ultima.</p></section>`;
+ const pvCard=i=>`<div class="pb"><div class="pbh"><span class="pn">${i+1}</span><div><div class="pp">Prova ${i+1} · ${esc(PV[i].w)}</div><b>${esc(PV[i].t)}</b></div></div><p>${esc(pvText(i))}</p><p class="sm">Busta ${i+1} · da aprire solo quando lo dice la TV</p></div>`;
+ const pvPages=[0,4].map(a=>`<section class="sheet pvs">${[0,1,2,3].map(k=>pvCard(a+k)).join("")}</section>`).join("");
  $("#app").innerHTML=`<style>
+ .map svg{width:100%;height:auto;border:2px solid #5e1220;border-radius:6px}.pvl{columns:2;font-size:10.5pt;margin:2mm 0}.pvl b{color:#5e1220}.sheet>.sm{font-size:9pt;color:#666}
+ .sheet.pvs{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:0;padding:8mm}
+ .pb{border:1px dashed #999;padding:6mm;display:flex;flex-direction:column;gap:3mm;font:10.5pt/1.45 Inter,sans-serif}
+ .pbh{display:flex;gap:4mm;align-items:center;border-bottom:2px solid #5e1220;padding-bottom:2mm}.pbh b{font:400 15pt/1.1 "DM Serif Display",serif;color:#5e1220}.pbh .pp{font-size:8pt;color:#666;font-weight:800}
+ .pn{flex:none;width:14mm;height:14mm;border-radius:50%;background:#5e1220;color:#fff;display:grid;place-items:center;font:800 20pt Inter,sans-serif}
+ .pb .sm{font-size:8pt;color:#666;margin-top:auto}
  .pbar{position:sticky;top:0;background:#5e1220;color:#fff;padding:12px 20px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;z-index:2}
  .sheets{background:#ddd;padding:20px 0;color:#222}
  .sheet{width:210mm;min-height:297mm;margin:0 auto 20px;background:#fff;padding:11mm 15mm;display:flex;flex-direction:column;gap:3.5mm;font:10.5pt/1.42 Inter,sans-serif;box-shadow:0 2px 12px rgba(0,0,0,.2)}
@@ -399,33 +423,46 @@ function stampa(){
  .rules ol{font-size:12.5pt}.rules li{margin-bottom:4mm}.rules li b{color:#5e1220}
  .sheet.cards{display:grid;grid-template-columns:1fr 1fr;align-content:start;gap:0;padding:9mm 8mm}
  .cd{border:1px dashed #999;padding:3.5mm 5mm;display:flex;flex-direction:column;gap:2mm;overflow:hidden;font:9.6pt/1.4 Inter,sans-serif}
- .cd.w{grid-column:1/-1}.h1{height:62mm}.h2{height:50mm}.h3{height:70mm}.h4{height:42mm}.h5{height:42mm}
+ .cd.w{grid-column:1/-1}.h1{height:62mm}.h2{height:59mm}.h3{height:70mm}.h4{height:42mm}.h5{height:42mm}
  .chd{display:flex;gap:3mm;align-items:center;border-bottom:2px solid var(--c);padding-bottom:1.5mm}
  .chd .pp{font-size:8pt;color:#666;font-weight:800}.chd b{font:400 14pt/1 "DM Serif Display",serif;color:var(--c)}
  .chd .k{margin-left:auto;font:800 8pt Inter,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--c);text-align:right}
  .cd .big{font:400 16pt/1.1 "DM Serif Display",serif;color:var(--c)}
- .cd .ty{font-family:"Special Elite",monospace}.cd .sm{font-size:8pt;color:#666;margin-top:auto}
+ .cd .ty{font-family:"Special Elite",monospace}.cd .xs{font-size:8.3pt;line-height:1.3}.cd .sm{font-size:8pt;color:#666;margin-top:auto}
  @page{size:A4;margin:0}
  @media print{html,body{background:#fff!important}.pbar{display:none}.sheets{background:#fff;padding:0}.sheet{margin:0;box-shadow:none;break-after:page;min-height:auto;height:296mm;overflow:hidden}.sheet:last-child{break-after:auto}}
- </style><div class="pbar"><b>Carte da stampare</b><span>Una pagina di regole e una pagina di carte per ogni giocatore. Ritaglia lungo le linee tratteggiate.</span><button id="pr">Stampa</button><button class="ghost" id="px" style="color:#fff;border-color:#fff">Torna al gioco</button></div>
- <div class="sheets"><section class="sheet rules"><header><div><div class="pp">Le regole</div><h1>Chi ha ucciso Babbo Natale?</h1></div></header><ol>${RULES.map(([t,x])=>`<li><b>${esc(t)}.</b> ${esc(x)}</li>`).join("")}</ol></section>${R.map(page).join("")}</div>`;
+ </style><div class="pbar"><b>Carte da stampare</b><span>Regole, piantina, una pagina di carte per ogni giocatore e due pagine di prove da mettere nelle buste numerate. Ritaglia lungo le linee tratteggiate.</span><button id="pr">Stampa</button><button class="ghost" id="px" style="color:#fff;border-color:#fff">Torna al gioco</button></div>
+ <div class="sheets"><section class="sheet rules"><header><div><div class="pp">Le regole</div><h1>Chi ha ucciso Babbo Natale?</h1></div></header><ol>${RULES.map(([t,x])=>`<li><b>${esc(t)}.</b> ${esc(x)}</li>`).join("")}</ol></section>${mapPage}${R.map(page).join("")}${pvPages}</div>`;
  $("#pr").onclick=()=>print();$("#px").onclick=()=>{document.body.style.background="";location.hash=""};
 }
 const TRUTH = [["20:00", "cucina", "Cena della Vigilia, tutti insieme."], ["21:30", "cucina", "Fine della cena. Puliscono la Befana, l'Elfa, il Krampus e Gesù. Il Sole mangia il gelato. Il Grinch: «Devo andare in bagno»."], ["22:00", "salotto", "Cucina pulita. Il Sole e la Befana sul divano davanti alla TV. L'Elfa e Gesù in camera. Il Krampus nello studio a fatturare e a preparare la presentazione."], ["22:30", "ingresso", "Il Sole dorme. La Befana dà la buonanotte all'Elfa e a Gesù («Vado a dormire») ed esce in ascensore verso il circolo. Il Krampus non sente niente."], ["22:45", "terrazzo", "Babbo Natale atterra. Il Krampus gli mostra il «Piano di successione»: lite («Il posto non è ancora libero!»). Babbo Natale entra in casa, il Krampus resta fuori a sciolinare gli sci. Il Grinch sente la lite dal bagno."], ["23:00", "cucina", "Il Grinch esce dal bagno, trova Babbo Natale e in cucina gli offre latte e biscotti fatti da lei. Il latte (intero) lo beve anche lei, che è intollerante al lattosio."], ["23:15", "camere", "Il Grinch saluta Babbo Natale e corre in bagno; passando davanti alla camera: «Vado a farmi la doccia». In bagno resta fino a mezzanotte, per colpa del latte."], ["23:20", "cucina", "L'Elfa sussurra a Gesù: «Vado a mangiarmi una banana, non dirlo a nessuno». In cucina, proposta: piano alimentare in cambio di restare a Roma. Misure (148 centimetri), allergie scritte: «uva (gravissima)». La buccia le cade per terra senza che se ne accorga."], ["23:35", "camere", "L'Elfa torna in camera con il piano alimentare e racconta a Gesù della proposta. Il Krampus torna nello studio."], ["23:40", "cucina", "L'Elfa si addormenta. Il Sole si sveglia e va in cucina per un digestivo: «Bicchiere grande o piccolo?». «Solo latte, devo guidare tutta la notte.» Lite sul 25 dicembre («I romani sono i migliori!»): il Krampus la sente dallo studio. Il latte nel bicchiere è ancora bianco."], ["23:45", "camere", "Il Sole va a letto e vede che la Befana non c'è."], ["23:50", "cucina", "Gesù va in cucina a porgere l'altra guancia. Babbo Natale cerca altri biscotti. «I biscotti te li moltiplico io»: vengono tutti a forma di pesce, e per sbaglio il latte diventa vino. Il Grinch sente tutto dal bagno."], ["23:55", "cucina", "Babbo Natale brinda, beve, tossisce e si accascia a terra, accanto alla buccia: shock allergico. Gesù scappa in camera e si sdraia accanto all'Elfa che dorme."], ["23:59", "cucina", "La Befana risale in ascensore e i cani le abbaiano. Va a controllare che la cucina sia pulita e vede una buccia di banana per terra: scandalo! Solo dopo si accorge di Babbo Natale: è lei la prima."], ["00:00", "cucina", "Arrivano tutti. La Befana dice di venire dalla camera, svegliata dai cani. Il Grinch esce dal bagno per ultimo."]];
 function regia(code){
- const cu=culpritOf(code);
- $("#app").innerHTML=`<div class="ph" style="--c:#5e1220"><header><div>Solo per la conduttrice</div><h1>Regia</h1></header>
- <section class="killer"><h3>Soluzione</h3><p class="secret" data-s><b>${esc(C[cu].n)}</b> (${esc(C[cu].p)}) · ${esc(W[cu])}</p><p class="secret" data-s>${esc(STORY[cu])}</p><p class="muted" style="margin:0">Tocca per leggere.</p></section>
- <section><h3>La verità minuto per minuto</h3><div class="secret" data-s>${TRUTH.map(([t,w,x])=>`<p style="margin:0 0 8px"><b class="gold type">${t}</b> ${w?`<span class="muted">${esc(w)} ·</span> `:""}${esc(x)}</p>`).join("")}</div><p class="muted" style="margin:0">Tocca per leggere.</p></section>
- ${SCRIPT.map(([t,s])=>`<section><h3>${esc(t)}</h3><p style="margin:0">${esc(s)}</p></section>`).join("")}</div>`;
- $$("[data-s]").forEach(p=>p.onclick=()=>p.classList.toggle("show"));
+ MODE="r";
+ const saved=store.get("babbo2-tv");
+ if(!S||S.code!==code)S=(saved&&saved.v===3&&saved.code===code)?saved:{...fresh(),code,ts:0};
+ lastBody=bodyOf(S);
+ if(!ON_PAGES)linked=true;
+ listen(code);render();
+}
+function regiaView(){
+ const ph=S.phase,cu=culpritOf(S.code);
+ const tabs=[["c","Comandi"],["s","Copione"],["x","Soluzione"]];
+ let body="";
+ if(RT==="c")body=`<div style="display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;margin:6px 0 12px"><button class="ghost" id="prev" ${ph?"":"disabled"} aria-label="Fase precedente">‹</button><b class="gold" style="text-align:center">${ph+1}/11 · ${esc(PH[ph])}</b><button id="next" ${ph>=10?"disabled":""}>Avanti ›</button></div><details class="cosa"><summary>Cosa fare adesso</summary><p class="muted" style="margin:8px 0 0">${esc(SCRIPT[ph][1])}</p></details>${ph===1?`<section><h3>Da leggere ad alta voce</h3><p style="margin:0">${esc(INTRO)}</p></section>`:""}<div id="stage" class="rstage">${stage()}</div>`;
+ if(RT==="s")body=SCRIPT.map(([t,x],i)=>`<section ${i===ph?'style="outline:2px solid var(--gold)"':""}><h3>${esc(t)}</h3><p style="margin:0">${esc(x)}</p></section>`).join("");
+ if(RT==="x")body=`<section class="killer"><h3>Soluzione</h3><p class="secret" data-s><b>${esc(C[cu].n)}</b> (${esc(C[cu].p)}) · ${esc(W[cu])}</p><p class="secret" data-s>${esc(STORY[cu])}</p><p class="muted" style="margin:0">Tocca per leggere.</p></section>
+ <section><h3>La verità minuto per minuto</h3><div class="secret" data-s>${TRUTH.map(([t,w,x])=>`<p style="margin:0 0 8px"><b class="gold type">${t}</b> ${w?`<span class="muted">${esc(w)} ·</span> `:""}${esc(x)}</p>`).join("")}</div><p class="muted" style="margin:0">Tocca per leggere.</p></section>`;
+ setTimeout(()=>{$$("[data-s]").forEach(p=>p.onclick=()=>p.classList.toggle("show"));$$("[data-rt]").forEach(b=>b.onclick=()=>{RT=b.dataset.rt;render();scrollTo(0,0)});$("#ov").innerHTML=RT==="c"?ovHtml():"";if(RT==="c")bindOv()});
+ return `<div class="ph rg" style="--c:#5e1220"><header><div>Regia · partita ${esc(S.code)} · ${linked?"TV collegata":"in attesa della TV…"}</div><h1>${esc(PH[ph])}</h1></header>
+ <div class="tabs" style="grid-template-columns:repeat(3,minmax(0,1fr))">${tabs.map(([k,t])=>`<button data-rt="${k}" aria-pressed="${RT===k}">${t}</button>`).join("")}</div>${body}</div>
+ <style>.rg .cosa{background:var(--card);border-radius:14px;padding:12px 16px;margin-bottom:12px}.rg .cosa summary{cursor:pointer;font-weight:700}.rg .rstage h1{font-size:30px}.rg .rstage .hero{display:block}.rg .rstage .hero>div+div{margin-top:14px}.rg .cast{grid-template-columns:minmax(0,1fr)}.rg .opts{grid-template-columns:1fr!important}.rg .rstage .plan{max-width:100%}.rg table{font-size:14px}.rg select{max-width:100%}</style>`;
 }
 
 /* ================= TV ================= */
 const PH=["Preparazione","Il delitto","I personaggi","Presentazioni","Alibi","Le domande","L'accusa","Gli obiettivi","La verità","Il ritorno","Classifica"];
 let S, tick=null;
 function fresh(){return{v:3,code:newCode(),phase:0,ruolo:0,pres:0,ali:0,turn:0,qi:0,ans:null,open:[],opener:{},q:[],votes:{},obj:{},awards:{},rev:false,zombie:false,timer:null}}
-function save(){store.set("babbo2-tv",S)}
+function save(){const b=bodyOf(S);if(b!==lastBody){lastBody=b;S.ts=Date.now();publish()}store.set("babbo2-tv",S)}
 function plan(open){
  open=open||S.open;const op=i=>open.includes(i);
  const M=[[530,380,0],[262,318,1],[80,250,2],[110,388,3],[300,75,4],[430,320,5],[330,390,6],[440,200,7]];
@@ -451,13 +488,38 @@ function plan(open){
 function plist(open,opener){open=open||S.open;opener=opener||S.opener;return `<div class="plist">${PV.map((p,i)=>`<div class="pv ${open.includes(i)?"open":""}"><span class="n">${i+1}</span><div><b>${esc(p.t)}</b><small>${open.includes(i)?"Aperta"+(opener[i]?" da "+esc(C[opener[i]].p):""):"Chiusa · "+esc(p.w)}</small></div></div>`).join("")}</div>`}
 function taccuino(){const cu=culpritOf(S.code);return S.open.length?`<h2 style="margin-top:28px">Il taccuino delle prove</h2>${S.open.map(i=>`<div class="note"><h3>Prova ${i+1} · ${esc(PV[i].t)}</h3><p style="margin:0">${esc(pvText(i,cu))}</p></div>`).join("")}`:""}
 function board(){return `<div>${plan()}${plist()}${syncBox()}</div>`}
-function syncBox(){if(S.phase<3||S.phase>5)return "";return `<div class="card" style="display:flex;gap:14px;align-items:center;margin-top:12px"><div class="qr" id="qru" style="padding:6px"></div><div><b>Il fascicolo non si aggiorna?</b><div class="muted" style="font-size:15px">Le prove arrivano da sole sui telefoni. Se a qualcuno non arrivano, inquadri questo codice.</div></div></div>`}
-function openPv(i,by,after){
+function syncBox(){return "";return `<div class="card" style="display:flex;gap:14px;align-items:center;margin-top:12px"><div class="qr" id="qru" style="padding:6px"></div><div><b>Il fascicolo non si aggiorna?</b><div class="muted" style="font-size:15px">Le prove arrivano da sole sui telefoni. Se a qualcuno non arrivano, inquadri questo codice.</div></div></div>`}
+function openPv(i,by){
  if(!S.open.includes(i))S.open.push(i);
  if(by)S.opener[i]=by;
- save();pushOpen();
- $("#ov").innerHTML=`<div class="ov"><div class="box"><p class="type gold">Prova ${i+1}${by?" · aperta da "+esc(C[by].p):""}</p><h2>${esc(PV[i].t)}</h2><p class="reveal">${esc(pvText(i))}</p><p style="margin-top:18px"><button id="ovx">Continua</button></p></div></div>`;
- $("#ovx").focus();$("#ovx").onclick=()=>{$("#ov").innerHTML="";after?after():render()};
+ S.ov={k:"pv",i,by};render();
+}
+const ovb=(inner)=>`<div class="ov"><div class="box">${inner}</div></div>`;
+const pgrid=x=>`<div class="pickgrid">${x}</div>`;
+const pbtn=(r,attr)=>`<button class="ghost" ${attr}="${r}" style="border-color:${C[r].c};border-width:3px">${esc(C[r].p)}<br><small>${esc(C[r].n)}</small></button>`;
+const annulla=`<p style="margin-top:14px"><button class="ghost" id="ovn">Annulla</button></p>`;
+function ovHtml(){
+ const o=S.ov;if(!o)return "";
+ if(o.k==="pv")return ovb(`<p class="type gold">Prova ${o.i+1}${o.by?" · aperta da "+esc(C[o.by].p):""}</p><h2>${esc(PV[o.i].t)}</h2><p class="lead">Apri la busta numero ${o.i+1} e leggila ad alta voce.</p><p class="reveal">${esc(pvText(o.i))}</p><p style="margin-top:18px"><button id="ovx">Continua</button></p>`);
+ if(o.k==="fl")return ovb(`<p class="type gold">${o.by?esc(C[o.by].p)+" interroga "+esc(C[o.to].p):esc(C[o.to].p)+" ha sbagliato"}</p><h2>${esc(C[o.to].p)}, gira la carta «${esc(CT[o.t])}»</h2><p class="lead">Leggila ad alta voce.</p><p class="reveal">${esc(cardText(o.to,o.t))}</p>${o.t==="s"?`<p class="muted">Segreto girato: ${esc(C[o.to].p)} perde 2 punti.</p>`:""}<p style="margin-top:18px"><button id="ovx">Continua</button></p>`);
+ if(o.k==="pp"){let closed=[0,1,2,3,4,5,6,7].filter(i=>!S.open.includes(i));if(closed.length>1)closed=closed.filter(i=>i!==7);
+  return ovb(`<h2>${esc(C[o.by].p)}, quale prova apri?</h2>${pgrid(closed.map(i=>`<button class="ghost" data-pv="${i}" style="text-align:left"><b class="gold">${i+1}</b> · ${esc(PV[i].t)}</button>`).join(""))}${annulla}`)}
+ if(o.k==="own"){const left=Object.keys(CT).filter(t=>!asked(o.r,t));
+  return ovb(`<h2>${esc(C[o.r].p)}, quale carta giri?</h2><p class="lead">Il movente può incriminarti, il segreto ti costa 2 punti, «Ho visto» aiuta gli altri a indagare.</p>${pgrid(left.map(t=>`<button class="ghost" data-ct="${t}">${esc(CT[t])}</button>`).join(""))}${annulla}`)}
+ if(o.k==="int"){const opts=R.filter(r=>r!==o.by&&Object.keys(CT).some(t=>!asked(r,t)));
+  return ovb(`<h2>${esc(C[o.by].p)}, chi vuoi interrogare?</h2>${pgrid(opts.map(r=>pbtn(r,"data-to")).join(""))}${annulla}`)}
+ if(o.k==="intc"){const left=Object.keys(CT).filter(t=>!asked(o.to,t));
+  return ovb(`<h2>${esc(C[o.by].p)} interroga ${esc(C[o.to].p)}: quale carta?</h2>${pgrid(left.map(t=>`<button class="ghost" data-ct="${t}">${esc(CT[t])}</button>`).join(""))}${annulla}`)}
+ return "";
+}
+function bindOv(){
+ const o=S.ov;if(!o)return;
+ const x=$("#ovx");if(x){x.onclick=()=>{S.ov=null;nextTurn()};x.focus()}
+ const n=$("#ovn");if(n)n.onclick=()=>{S.ov=null;render()};
+ $$("[data-pv]").forEach(b=>b.onclick=()=>openPv(+b.dataset.pv,o.by));
+ $$("[data-to]").forEach(b=>b.onclick=()=>{S.ov={k:"intc",by:o.by,to:b.dataset.to};render()});
+ $$("[data-ct]").forEach(b=>b.onclick=()=>o.k==="own"?flipCard(null,o.r,b.dataset.ct):flipCard(o.by,o.to,b.dataset.ct));
+ const f=$("#ov [data-pv],#ov [data-to],#ov [data-ct]");if(f&&!x)f.focus();
 }
 function pickPlayer(title,cb){
  $("#ov").innerHTML=`<div class="ov"><div class="box"><h2>${esc(title)}</h2><div class="pickgrid">${R.map(r=>`<button class="ghost" data-p="${r}" style="border-color:${C[r].c};border-width:3px">${esc(C[r].p)}<br><small>${esc(C[r].n)}</small></button>`).join("")}</div><button class="ghost" id="ovx">Annulla</button></div></div>`;
@@ -465,35 +527,21 @@ function pickPlayer(title,cb){
  $$("[data-p]").forEach(b=>b.onclick=()=>{$("#ov").innerHTML="";cb(b.dataset.p)});
  $("[data-p]").focus();
 }
-function pickProva(by,after){
- let closed=[0,1,2,3,4,5,6,7].filter(i=>!S.open.includes(i));
- if(closed.length>1)closed=closed.filter(i=>i!==7);
- if(!closed.length){pickInterrogato(by,after);return}
- $("#ov").innerHTML=`<div class="ov"><div class="box"><h2>${esc(C[by].p)}, quale prova apri?</h2><div class="pickgrid">${closed.map(i=>`<button class="ghost" data-pv="${i}" style="text-align:left"><b class="gold">${i+1}</b> · ${esc(PV[i].t)}</button>`).join("")}</div></div></div>`;
- $$("[data-pv]").forEach(b=>b.onclick=()=>openPv(+b.dataset.pv,by,after));
- $("[data-pv]").focus();
+function pickProva(by){
+ if(S.open.length>=8){pickInterrogato(by);return}
+ S.ov={k:"pp",by};render();
 }
 const asked=(r,t)=>S.q.some(x=>x.to===r&&x.t===t);
-function flipCard(by,to,t,after){
- S.q.push({by,to,t});save();pushOpen();
- $("#ov").innerHTML=`<div class="ov"><div class="box"><p class="type gold">${by?esc(C[by].p)+" interroga "+esc(C[to].p):esc(C[to].p)+" ha sbagliato"}</p><h2>${esc(C[to].p)}, gira la carta «${esc(CT[t])}»</h2><p class="lead">Leggila ad alta voce.</p><p class="reveal">${esc(cardText(to,t))}</p>${t==="s"?`<p class="muted">Segreto girato: ${esc(C[to].p)} perde 2 punti.</p>`:""}<p style="margin-top:18px"><button id="ovx">Continua</button></p></div></div>`;
- $("#ovx").focus();$("#ovx").onclick=()=>{$("#ov").innerHTML="";after?after():render()};
+function flipCard(by,to,t){
+ S.q.push({by,to,t});S.ov={k:"fl",by,to,t};render();
 }
-function pickOwn(r,after){
- const left=Object.keys(CT).filter(t=>!asked(r,t));
- if(!left.length){after();return}
- $("#ov").innerHTML=`<div class="ov"><div class="box"><h2>${esc(C[r].p)}, quale carta giri?</h2><p class="lead">Il movente può incriminarti, il segreto ti costa 2 punti, «Ho visto» aiuta gli altri a indagare.</p><div class="pickgrid">${left.map(t=>`<button class="ghost" data-ct="${t}">${esc(CT[t])}</button>`).join("")}</div></div></div>`;
- $$("[data-ct]").forEach(b=>b.onclick=()=>flipCard(null,r,b.dataset.ct,after));
- $("[data-ct]").focus();
+function pickOwn(r){
+ if(!Object.keys(CT).some(t=>!asked(r,t))){nextTurn();return}
+ S.ov={k:"own",r};render();
 }
-function pickInterrogato(by,after){
- const opts=R.filter(r=>r!==by&&Object.keys(CT).some(t=>!asked(r,t)));
- if(!opts.length){after();return}
- $("#ov").innerHTML=`<div class="ov"><div class="box"><h2>${esc(C[by].p)}, chi vuoi interrogare?</h2><div class="pickgrid">${opts.map(r=>`<button class="ghost" data-to="${r}" style="border-color:${C[r].c};border-width:3px">${esc(C[r].p)}<br><small>${esc(C[r].n)}</small></button>`).join("")}</div></div></div>`;
- $$("[data-to]").forEach(b=>b.onclick=()=>{const to=b.dataset.to,left=Object.keys(CT).filter(t=>!asked(to,t));
-  $("#ov").innerHTML=`<div class="ov"><div class="box"><h2>Quale carta di ${esc(C[to].p)}?</h2><div class="pickgrid">${left.map(t=>`<button class="ghost" data-ct="${t}">${esc(CT[t])}</button>`).join("")}</div></div></div>`;
-  $$("[data-ct]").forEach(c=>c.onclick=()=>flipCard(by,to,c.dataset.ct,after));$("[data-ct]").focus()});
- $("[data-to]").focus();
+function pickInterrogato(by){
+ if(!R.some(r=>r!==by&&Object.keys(CT).some(t=>!asked(r,t)))){nextTurn();return}
+ S.ov={k:"int",by};render();
 }
 function nextTurn(){S.turn++;S.qi++;S.ans=null;save();render()}
 const fmt=s=>Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
@@ -524,9 +572,10 @@ function quizScreen(){
  <div class="row" style="justify-content:space-between;align-items:center"><p class="type gold" style="margin:0">Giro ${Math.floor(S.turn/6)+1} · ${esc(Q.c)}</p>${ans==null?`<button class="ghost" id="qskip">Cambia domanda</button>`:""}</div>
  <h2 style="margin:8px 0 4px">Tocca a <span style="color:${C[r].c};filter:brightness(1.6)">${esc(C[r].p)}</span></h2>
  <p class="lead" style="font-size:clamp(20px,1.8vw,30px)">${esc(Q.q)}</p>
- <div class="opts">${Q.o.map((o,i)=>`<button class="opt ${ans==null?"":(i===Q.a?"ok":(i===ans?"ko":"dim"))}" data-ans="${i}" ${ans==null?"":"disabled"}><b>${"ABCD"[i]}</b>${esc(o)}</button>`).join("")}</div>
+ <div class="opts">${Q.o.map((o,i)=>`<button class="opt ${ans==null?"":(i===Q.a?"ok":(i===ans?"ko":"dim"))}" data-ans="${i}" ${ans==null?"":"disabled"}><b>${"ABCD"[i]}</b>${esc(o)}${MODE==="r"&&ans==null&&i===Q.a?" ✓":""}</button>`).join("")}</div>
  ${ans==null?`<p class="muted" style="margin-top:12px">${all?"Tutte le prove sono aperte: chi risponde giusto interroga qualcuno.":"Risposta giusta: si apre una prova. Sbagliata: si gira una carta."}</p>`:`<p class="lead ${ok?"gold":""}" style="margin-top:14px">${ok?"Giusto! "+esc(C[r].p)+(all?" interroga qualcuno.":" apre una prova."):"Sbagliato! "+esc(C[r].p)+" gira una delle sue carte."}</p><div class="row"><button id="qgo">${ok?(all?"Chi interroghi?":"Scegli la prova"):"Quale carta giri?"}</button><button class="ghost" id="qnext">Salta, prossimo giocatore</button></div>`}
  ${timerRow()}`;
+ if(MODE==="r")return left+plist();
  return `<p class="type gold">Le domande</p>${strip()}<div class="hero"><div>${left}</div>${board()}</div>${girate()}${taccuino()}`;
 }
 function score(){
@@ -543,9 +592,10 @@ function score(){
 const zombieSvg=`<svg viewBox="0 0 300 340" role="img" aria-label="Babbo Natale zombie, verdognolo e con il cappello storto" style="width:100%;max-width:400px;display:block;margin:auto"><circle cx="150" cy="170" r="140" fill="#9fe3d6" opacity=".12"/><path d="M60 250 l-40 -40 M240 250 l40 -40" stroke="#c4202f" stroke-width="26" stroke-linecap="round"/><circle cx="20" cy="208" r="14" fill="#a9c79a"/><circle cx="280" cy="208" r="14" fill="#a9c79a"/><path d="M80 340 q0 -110 70 -110 q70 0 70 110z" fill="#c4202f"/><rect x="85" y="280" width="130" height="16" fill="#2a0d12"/><g transform="rotate(-14 150 120)"><path d="M85 125 q65 -105 145 -15 l-20 18 q-50 -38 -105 0z" fill="#c4202f"/><circle cx="232" cy="112" r="15" fill="#fff"/><rect x="82" y="120" width="140" height="20" rx="10" fill="#fff"/></g><circle cx="150" cy="172" r="44" fill="#a9c79a"/><circle cx="134" cy="164" r="9" fill="#fff"/><circle cx="134" cy="166" r="3" fill="#2a0d12"/><path d="M158 158 l16 12 M174 158 l-16 12" stroke="#2a0d12" stroke-width="4" stroke-linecap="round"/><path d="M118 150 l14 4 M120 146 l2 10 M126 146 l2 10" stroke="#5e1220" stroke-width="2.5"/><path d="M100 190 q50 110 100 0 q-20 18 -50 18 q-30 0 -50 -18z" fill="#e8e2d2"/><path d="M132 198 q18 8 36 -2" stroke="#2a0d12" stroke-width="4" fill="none" stroke-linecap="round"/></svg>`;
 function stage(){
  const ph=S.phase,cu=culpritOf(S.code);
- if(ph===0)return `<div class="hero" style="align-items:center"><div><h1>Chi ha ucciso Babbo Natale?</h1><p class="lead">Prima che arrivino gli altri, inquadra il codice della regia con il tuo telefono: lì ci sono la soluzione e il copione.</p><div class="row"><button id="newg">Nuova partita</button><button class="ghost" id="stp">Stampa le carte</button><span class="muted">Partita <b class="type">${esc(S.code)}</b></span></div></div><div style="text-align:center"><p class="muted">Regia · solo per la conduttrice</p><div class="qr" id="qrr"></div><p class="muted" style="margin-top:12px">Il QR non funziona? Apri il gioco dal telefono, tocca «Sono un giocatore» e scrivi:</p><p class="type gold" style="font-size:34px;margin:0">${esc(keyOf(S.code,"regia"))}</p></div></div>`;
+ if(ph===0&&MODE==="r")return `<h2>Collegata alla partita <span class="type gold">${esc(S.code)}</span></h2><p class="lead">${linked?"La TV è collegata: da qui comandi tutto il gioco.":"In attesa della TV…"}</p><p class="muted">Quando arrivano tutti, premi «Avanti».</p>`;
+ if(ph===0)return `<div class="hero" style="align-items:center"><div><h1>Chi ha ucciso Babbo Natale?</h1><p class="lead">Prima che arrivino gli altri, inquadra con il tuo telefono il codice della regia: da lì comandi il gioco, e ci sono la soluzione e il copione.</p><div class="row"><button id="newg">Nuova partita</button><button class="ghost" id="stp">Stampa le carte</button><span class="muted">Partita <b class="type">${esc(S.code)}</b></span></div></div><div style="text-align:center"><p class="muted">Regia · solo per la conduttrice</p><div class="qr" id="qrr"></div></div></div>`;
  if(ph===1)return `<div class="hero"><div><p class="type gold">Roma, ultimo piano · notte della Vigilia</p><h1>Babbo Natale è morto.</h1><p class="lead" style="font-size:clamp(16px,1.35vw,22px)">${esc(INTRO)}</p><p class="lead gold" style="font-size:clamp(24px,2.2vw,34px)">Il colpevole è in questa stanza.</p></div><div>${plan([])}<p class="muted" style="text-align:center;margin-top:8px">La scena del crimine: Babbo Natale è a terra in cucina. 8 prove, ancora tutte chiuse.</p></div></div>`;
- if(ph===2){const r=R[S.ruolo];return `<div class="hero" style="align-items:center"><div><p class="type gold">I personaggi · ${S.ruolo+1} di 6</p><h1>${esc(C[r].p)}, tocca a te.</h1><p class="lead">Inquadra il codice con la fotocamera del telefono. Tutti gli altri: guardate altrove.</p><div class="row"><button class="ghost" id="rp" ${S.ruolo?"":"disabled"}>Precedente</button><button id="rn">${S.ruolo<5?"Prossimo giocatore":"Tutti hanno il personaggio"}</button></div></div><div style="text-align:center"><div class="qr" id="qrp"></div><p class="muted" style="margin-top:12px">Il QR non funziona? Apri il gioco dal telefono, tocca «Sono un giocatore» e scrivi:</p><p class="type gold" style="font-size:40px;margin:0">${esc(keyOf(S.code,R[S.ruolo]))}</p></div></div>`}
+ if(ph===2)return `<p class="type gold">I personaggi</p><h1>Le carte</h1><p class="lead">Ognuno riceve le sue sette carte. «Il personaggio» va scoperta sul tavolo; le altre si leggono in silenzio e restano coperte. In mezzo al tavolo: la piantina e le otto buste delle prove, ancora chiuse.</p>${cast(6,0,-1)}`;
  if(ph===3)return presScreen();
  if(ph===4)return alibiScreen();
  if(ph===5)return quizScreen();
@@ -560,19 +610,18 @@ function stage(){
 function render(){
  if(tick){clearInterval(tick);tick=null}
  const ph=S.phase;
- if(ph>=2)pushOpen();
- $("#app").innerHTML=`<div id="top"><div class="wrap"><b>Chi ha ucciso Babbo Natale?</b><div class="steps">${PH.map((p,i)=>`<i class="${i===ph?"on":""}">${p}</i>`).join("")}</div><div class="row"><button class="ghost" id="kbtn">Sono un giocatore</button><button class="ghost" id="prev" ${ph?"":"disabled"}>Indietro</button><button id="next" ${ph>=10?"disabled":""}>Avanti</button></div></div></div><main id="stage" class="wrap">${stage()}</main>`;
- bind();save();
+ if(MODE==="r"){$("#app").innerHTML=regiaView();bind();save();return}
+ $("#app").innerHTML=`<div id="top"><div class="wrap"><b>Chi ha ucciso Babbo Natale?</b><div class="steps">${PH.map((p,i)=>`<i class="${i===ph?"on":""}">${p}</i>`).join("")}</div><div class="row"><button class="ghost" id="prev" ${ph?"":"disabled"}>Indietro</button><button id="next" ${ph>=10?"disabled":""}>Avanti</button></div></div></div><main id="stage" class="wrap">${stage()}</main>`;
+ if(!$("#ov").dataset.local)$("#ov").innerHTML=ovHtml();
+ bind();bindOv();save();
 }
 function go(d){S.phase=Math.max(0,Math.min(10,S.phase+d));S.timer=null;render();scrollTo(0,0)}
 function bind(){
  const ph=S.phase;
- $("#prev").onclick=()=>go(-1);$("#next").onclick=()=>go(1);$("#kbtn").onclick=keyDialog;
- if(ph===0){qr($("#qrr"),url("r-"+S.code));$("#stp").onclick=()=>{location.hash="stampa"};$("#newg").onclick=()=>{$("#ov").innerHTML=`<div class="ov"><div class="box"><h2>Nuova partita?</h2><p class="lead">Si estrae un nuovo colpevole e si azzera tutto. I telefoni dovranno inquadrare i nuovi codici.</p><div class="row" style="justify-content:center"><button id="y">Sì, nuova partita</button><button class="ghost" id="ovx">Annulla</button></div></div></div>`;$("#ovx").onclick=()=>$("#ov").innerHTML="";$("#y").onclick=()=>{S=fresh();lastPush="";$("#ov").innerHTML="";render();pushOpen()}}}
- if(ph===2){qr($("#qrp"),url("p-"+R[S.ruolo]+"-"+S.code));$("#rn").onclick=()=>{if(S.ruolo<5){S.ruolo++;render()}else go(1)};$("#rp").onclick=()=>{S.ruolo--;render()}}
- if(ph>=3&&ph<=5){
-  const qu=$("#qru");if(qu)qr(qu,url("u-"+S.code+"-"+(S.open.join("")||"n")+(S.q.length?"-"+qcodes().join(""):"")));
-  const an=$("#an");if(an)an.onclick=()=>{S.ali=(S.ali||0)+1;render()};const ap=$("#ap");if(ap)ap.onclick=()=>{S.ali=Math.max(0,(S.ali||0)-1);S.timer=null;render()};
+ const pv=$("#prev");if(pv)pv.onclick=()=>go(-1);const nx=$("#next");if(nx)nx.onclick=()=>go(1);
+ if(ph===0&&MODE==="tv"){qr($("#qrr"),url("r-"+S.code));$("#stp").onclick=()=>{location.hash="stampa"};$("#newg").onclick=()=>{$("#ov").innerHTML=`<div class="ov"><div class="box"><h2>Nuova partita?</h2><p class="lead">Si estrae un nuovo colpevole e si azzera tutto. I telefoni dovranno inquadrare i nuovi codici.</p><div class="row" style="justify-content:center"><button id="y">Sì, nuova partita</button><button class="ghost" id="ovx">Annulla</button></div></div></div>`;$("#ov").dataset.local=1;$("#ovx").onclick=()=>{delete $("#ov").dataset.local;$("#ov").innerHTML=""};$("#y").onclick=()=>{delete $("#ov").dataset.local;S=fresh();$("#ov").innerHTML="";listen(S.code);render()}}}
+  if(ph>=3&&ph<=5){
+    const an=$("#an");if(an)an.onclick=()=>{S.ali=(S.ali||0)+1;render()};const ap=$("#ap");if(ap)ap.onclick=()=>{S.ali=Math.max(0,(S.ali||0)-1);S.timer=null;render()};
   const pn=$("#pn");if(pn){pn.onclick=()=>{if((S.pres||0)<5){S.pres=(S.pres||0)+1;render()}else go(1)};$("#pp").onclick=()=>{S.pres--;render()}}
   const t5=$("#t5");if(t5)t5.onclick=()=>{S.timer=Date.now()+300000;render()};
   const tg=$("#tgo");if(tg)tg.onclick=()=>{S.timer=Date.now()+600000;render()};
@@ -581,7 +630,7 @@ function bind(){
   $$("[data-ans]").forEach(b=>b.onclick=()=>{S.ans=+b.dataset.ans;save();render()});
   const qs=$("#qskip");if(qs)qs.onclick=()=>{S.qi++;S.ans=null;render()};
   const qn=$("#qnext");if(qn)qn.onclick=nextTurn;
-  const qg=$("#qgo");if(qg)qg.onclick=()=>{const r=R[S.turn%6],ok=S.ans===QUIZ[S.qi%QUIZ.length].a;if(!ok)pickOwn(r,nextTurn);else if(S.open.length>=8)pickInterrogato(r,nextTurn);else pickProva(r,nextTurn)};
+  const qg=$("#qgo");if(qg)qg.onclick=()=>{const r=R[S.turn%6],ok=S.ans===QUIZ[S.qi%QUIZ.length].a;if(!ok)pickOwn(r);else pickProva(r)};
  }
  if(ph===6)$$("[data-v]").forEach(s=>s.onchange=()=>{const r=s.dataset.v;S.votes[r]={...(S.votes[r]||{}),[s.dataset.f]:s.value};save()});
  if(ph===7)$$("[data-o]").forEach(c=>c.onchange=()=>{const r=c.dataset.o;S.obj[r]=S.obj[r]||[false,false];S.obj[r][+c.dataset.i]=c.checked;save()});
@@ -589,7 +638,7 @@ function bind(){
  if(ph===9){const b=$("#zb");if(b)b.onclick=()=>{S.zombie=true;render()}}
  if(ph===10)$$("[data-aw]").forEach(s=>s.onchange=()=>{S.awards[s.dataset.aw]=s.value;render()});
 }
-addEventListener("keydown",e=>{if(location.hash.length>1||$("#ov").innerHTML||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;if(e.key==="ArrowRight")go(1);if(e.key==="ArrowLeft")go(-1)});
+addEventListener("keydown",e=>{if(MODE!=="tv"||location.hash.length>1||$("#ov").innerHTML||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;if(e.key==="ArrowRight")go(1);if(e.key==="ArrowLeft")go(-1)});
 function route(){
  $("#ov").innerHTML="";
  const h=location.hash.slice(1);let m;
@@ -598,8 +647,10 @@ function route(){
  if(m=h.match(/^r-([a-z0-9]{5})$/))return regia(m[1]);
  if(h==="stampa")return stampa();
  document.body.style.background="";
+ if(MODE!=="tv"){MODE="tv";const sv=store.get("babbo2-tv");if(sv&&sv.v===3)S=sv;lastBody=bodyOf(S)}
+ listen(S.code);
  render();
- const me=store.get("babbo2-me");
+ const me=null&&store.get("babbo2-me");
  if(me&&me.code===S.code&&S.phase>=2&&!store.get("babbo2-istv")){
   $("#ov").innerHTML=`<div class="ov"><div class="box"><h2>Torni al tuo personaggio?</h2><p class="lead">Questo telefono ha già aperto la scheda di ${esc(C[me.role].p)}.</p><div class="row" style="justify-content:center"><button id="back">Sì, apri la mia scheda</button><button class="ghost" id="ovx">No, questa è la TV</button></div></div></div>`;
   $("#back").onclick=()=>{location.hash="p-"+me.role+"-"+me.code};$("#ovx").onclick=()=>{store.set("babbo2-istv",1);$("#ov").innerHTML=""};
@@ -608,6 +659,7 @@ function route(){
 function start(data){
  const saved=store.get("babbo2-tv");
  S=(data&&data.v===3)?data:(saved&&saved.v===3?saved:fresh());
+ lastBody=bodyOf(S);if(!S.ts){S.ts=1;lastBody=""}
  window.claude?.hot?.snapshot?.(()=>S);
  addEventListener("hashchange",route);
  route();
