@@ -251,8 +251,24 @@ const stTopic=code=>"chibabbo-"+code+"-"+tag(code,"stato");
 const bodyOf=x=>{const {ts,...b}=x;return JSON.stringify(b)};
 let lastBody="",pubT=null,es=null,linked=false,MODE="tv",RT="c";
 function publish(){
- if(!ON_PAGES||(MODE==="r"&&!linked))return;
+ if(!ON_PAGES||MODE==="g"||(MODE==="r"&&!linked))return;
  clearTimeout(pubT);pubT=setTimeout(()=>{try{fetch(NTFY+stTopic(S.code),{method:"POST",body:JSON.stringify(S)}).catch(()=>{})}catch(e){}},250);
+}
+const vTopic=code=>"chibabbo-"+code+"-"+tag(code,"voti");
+function postVote(o){if(!ON_PAGES)return;try{fetch(NTFY+vTopic(S.code),{method:"POST",body:JSON.stringify(o)}).catch(()=>{})}catch(e){}}
+let ves=null;
+function listenVotes(code){
+ if(!ON_PAGES||!window.EventSource)return;
+ if(ves){if(ves.code===code)return;ves.close()}
+ ves=new EventSource(NTFY+vTopic(code)+"/sse?since=all");ves.code=code;
+ ves.onmessage=e=>{if(MODE!=="tv")return;let o;try{const j=JSON.parse(e.data);if(j.event&&j.event!=="message")return;o=JSON.parse(j.message)}catch(x){return}
+  if(!o||!C[o.r]||S.code!==code)return;
+  S.joined=S.joined||{};S.first=S.first||{};
+  if(o.k==="j"&&!S.joined[o.r])S.joined[o.r]=true;
+  else if(o.k==="f"&&S.phase===4&&C[o.s]&&!S.first[o.r])S.first[o.r]=o.s;
+  else if(o.k==="a"&&S.phase===6&&C[o.s]&&C[o.w])S.votes[o.r]={s:o.s,w:o.w};
+  else return;
+  render()};
 }
 function listen(code){
  if(!ON_PAGES||!window.EventSource)return;
@@ -261,8 +277,8 @@ function listen(code){
  es.onmessage=e=>{let d;try{const j=JSON.parse(e.data);if(j.event&&j.event!=="message")return;d=JSON.parse(j.message)}catch(x){return}
   if(!d||d.v!==3||d.code!==code)return;
   const first=!linked;linked=true;
-  if(!(first&&MODE==="r")&&!(d.ts>(S.ts||0)))return;
-  S=d;lastBody=bodyOf(d);store.set("babbo2-tv",S);render()};
+  if(!(first&&MODE!=="tv")&&!(d.ts>(S.ts||0)))return;
+  S=d;lastBody=bodyOf(d);store.set(MODE==="g"?"babbo2-g":"babbo2-tv",S);render()};
 }
 const TAGA="abcdefghjkmnpqrstuvwxyz23456789";
 const tag=(code,r)=>{const h=hstr("k"+code+r);return TAGA[h%31]+TAGA[Math.floor(h/31)%31]};
@@ -368,28 +384,30 @@ function updateView(code,list,qs){
 
 /* ================= REGIA ================= */
 const SCRIPT=[
- ["Preparazione","Apri la pagina sulla TV, premi «Nuova partita» e inquadra con il telefono il QR della regia: da qui comandi la TV. Sul tavolo: la piantina e le otto buste chiuse, ciascuna con il suo numero. Questa regia è solo tua."],
- ["Il delitto","Leggi l'introduzione ad alta voce e mostra la scena del crimine. Poi spiega le regole a voce (e lascia il foglio con le regole sul tavolo)."],
- ["I personaggi","Dai a ognuno le sue sette carte. «Il personaggio» va scoperta sul tavolo, le altre restano coperte. Due minuti per leggerle in silenzio. Valerio è l'unico che trova scritto «Sono io l'assassino»: non deve far trapelare niente."],
- ["Presentazioni","Uno alla volta, ognuno legge ad alta voce la carta «Il personaggio»: premi «Avanti» e sulla TV compare il suo personaggio."],
- ["Alibi","Ognuno dice il suo alibi (è sulla carta «Il personaggio») e tu premi «Pubblica l'alibi». Dopo il sesto, dieci minuti di discussione. Domande utili: Befana, a che ora ti sei addormentata? · Sole, cosa davano in TV? · Elfa, sei mai uscita dalla camera? · Grinch, com'era l'acqua della doccia? · Krampus, cosa hai fatturato? · Gesù, a che ora si è addormentata Carola?"],
- ["Le domande","Una domanda a testa, a turno. Leggila ad alta voce e tocca la risposta che dà il giocatore (quella giusta ha il segno ✓, lo vedi solo tu). Giusta: sceglie una prova (la 8 per ultima), prende la busta con quel numero e la legge; quando sono aperte tutte, interroga qualcuno. Sbagliata: gira una sua carta a scelta tra movente, segreto e «Ho visto». Se una domanda non ti piace, «Cambia domanda». Ogni tanto lascia qualche minuto di discussione. Quando sono aperte tutte le prove, o quando lo decidi tu, passa all'accusa."],
- ["L'accusa","Ognuno scrive di nascosto, su un foglietto, il colpevole e l'arma. L'assassino non accusa. Raccogli i foglietti e inserisci le risposte."],
- ["Gli obiettivi","Ognuno legge le sue missioni ancora coperte e dimostra di averle completate. Decidete insieme se valgono. Quelle girate non valgono."],
- ["La verità","Leggi la ricostruzione, poi i segreti di tutti."],
- ["Il ritorno","«A Natale puoi…». Premi il pulsante: è Gesù a far risorgere Babbo Natale."],
- ["Classifica","Vince chi ha più punti. Poi i premi per alzata di mano."]
+ ["Preparazione", "Apri la pagina sulla TV, premi «Nuova partita» e inquadra con il telefono il QR della regia: da qui comandi la TV. Sul tavolo: la piantina e le otto buste chiuse, ciascuna con il suo numero. Questa regia è solo tua."],
+ ["Il delitto", "Leggi l'introduzione ad alta voce e mostra la scena del crimine. Poi spiega le regole a voce (e lascia il foglio con le regole sul tavolo)."],
+ ["I personaggi", "Dai a ognuno le sue sette carte. «Il personaggio» va scoperta sul tavolo, le altre restano coperte. Due minuti per leggerle in silenzio. Valerio è l'unico che trova scritto «Sono io l'assassino»: non deve far trapelare niente. Poi ognuno inquadra il QR sulla TV e sceglie il suo nome: sulla TV vedi chi si è collegato."],
+ ["Presentazioni", "Uno alla volta, ognuno legge ad alta voce la carta «Il personaggio»: chi è e il suo alibi. Premi «Avanti» e sulla TV compare il personaggio con l'alibi. Domande utili: Befana, a che ora ti sei addormentata? · Sole, cosa davano in TV? · Elfa, sei mai uscita dalla camera? · Grinch, com'era l'acqua della doccia? · Krampus, cosa hai fatturato? · Gesù, a che ora si è addormentata Carola?"],
+ ["Primo sospetto", "Ognuno vota sul telefono, di nascosto, chi gli sembra più sospetto (4 punti a chi indovina subito l'assassino). Sulla TV si vede solo chi ha già votato. Se un telefono non va, fatti dire il voto all'orecchio e inseriscilo qui."],
+ ["Le domande", "Una domanda a testa, a turno. Leggila ad alta voce e tocca la risposta che dà il giocatore (quella giusta ha il segno ✓, lo vedi solo tu). Giusta: sceglie una prova (la 8 per ultima), prende la busta con quel numero e la legge; quando sono aperte tutte, interroga qualcuno. Sbagliata: gira una sua carta a scelta tra movente, segreto e «Ho visto». Se una domanda non ti piace, «Cambia domanda». Ogni tanto lascia qualche minuto di discussione. Quando sono aperte tutte le prove, o quando lo decidi tu, passa all'accusa."],
+ ["L'accusa", "Ognuno sceglie sul telefono, di nascosto, il colpevole e l'arma; vota anche l'assassino. Sulla TV si vede solo chi ha già votato. Se un telefono non va, inserisci tu l'accusa qui."],
+ ["Gli obiettivi", "Ognuno legge le sue missioni ancora coperte e dimostra di averle completate. Decidete insieme se valgono. Quelle girate non valgono."],
+ ["La verità", "Leggi la ricostruzione, poi i segreti di tutti."],
+ ["Il ritorno", "«A Natale puoi…». Premi il pulsante: è Gesù a far risorgere Babbo Natale."],
+ ["Classifica", "Vince chi ha più punti. Poi i premi per alzata di mano."]
 ];
 const PEGNO="Prova a completare le tue missioni senza farti notare. Se qualcuno ti accusa di una missione e indovina, giri la carta: non vale più. Se sbaglia, è lui a girare la sua carta del movente.";
 const RULES=[
- ["Le carte","Hai sette carte. «Il personaggio» sta scoperta sul tavolo: la leggi ad alta voce all'inizio, con il tuo alibi. Le altre restano coperte davanti a te: innocente o assassino, movente, segreto, «Ho visto» e due missioni."],
- ["La piantina e le buste","Sul tavolo ci sono la piantina della casa e otto buste chiuse, una per prova. Quando si apre una prova, chi l'ha aperta prende la busta con quel numero e la legge ad alta voce; poi la busta resta aperta sul tavolo, per tutti."],
- ["Presentazioni e alibi","Ognuno legge la sua presentazione, poi dice il suo alibi. Poi dieci minuti di discussione."],
- ["Le domande","A turno, ognuno risponde a una domanda. Risposta giusta: apri una prova. Quando sono aperte tutte, una risposta giusta serve a interrogare qualcuno: scegli la persona e una delle sue carte coperte (movente, segreto o «Ho visto»), e lei la gira e la legge ad alta voce."],
- ["Gli errori","Risposta sbagliata: giri una delle tue carte, a scelta, e la leggi ad alta voce. Il movente può incriminarti. Il segreto ti costa 2 punti. «Ho visto» aiuta gli altri a indagare. Una carta girata resta girata."],
- ["Mentire","A voce si può mentire, per coprire il proprio segreto. Le carte invece non mentono mai."],
- ["Le missioni","Prova a completare le tue missioni senza farti notare. Se qualcuno ti accusa di una missione e indovina, giri la carta: non vale più. Se sbaglia, è lui a girare la sua carta del movente."],
- ["L'accusa","Quando sono aperte tutte le prove, ognuno scrive di nascosto chi è stato e con quale arma. Colpevole giusto: 3 punti. Arma giusta: 1 punto. Ogni missione completata: 2 punti. Segreto girato: meno 2 punti. L'assassino prende 5 punti se la maggioranza sbaglia."]
+ ["Le carte", "Hai sette carte. «Il personaggio» sta scoperta sul tavolo: la leggi ad alta voce all'inizio, con il tuo alibi. Le altre restano coperte davanti a te: innocente o assassino, movente, segreto, «Ho visto» e due missioni."],
+ ["Il telefono", "Inquadri il QR sulla TV e scegli il tuo nome. Sul telefono trovi la scaletta della serata, le prove aperte e le carte girate. Lì voti, di nascosto, il primo sospetto e l'accusa finale."],
+ ["La piantina e le buste", "Sul tavolo ci sono la piantina della casa e otto buste chiuse, una per prova. Quando si apre una prova, chi l'ha aperta prende la busta con quel numero e la legge ad alta voce; poi la busta resta aperta sul tavolo, per tutti."],
+ ["Presentazioni e primo sospetto", "A turno, ognuno legge la carta «Il personaggio»: chi è e il suo alibi. Quando hanno parlato tutti, ognuno vota sul telefono chi gli sembra più sospetto."],
+ ["Le domande", "A turno, ognuno risponde a una domanda. Risposta giusta: apri una prova. Quando sono aperte tutte, una risposta giusta serve a interrogare qualcuno: scegli la persona e una delle sue carte coperte (movente, segreto o «Ho visto»), e lei la gira e la legge ad alta voce."],
+ ["Gli errori", "Risposta sbagliata: giri una delle tue carte, a scelta, e la leggi ad alta voce. Il movente può incriminarti. Il segreto ti costa 2 punti. «Ho visto» aiuta gli altri a indagare. Una carta girata resta girata."],
+ ["Mentire", "A voce si può mentire, per coprire il proprio segreto. Le carte invece non mentono mai."],
+ ["Le missioni", "Prova a completare le tue missioni senza farti notare. Se qualcuno ti accusa di una missione e indovina, giri la carta: non vale più. Se sbaglia, è lui a girare la sua carta del movente."],
+ ["L'accusa", "Alla fine ognuno sceglie sul telefono, di nascosto, il colpevole e l'arma. Vota anche l'assassino, per non farsi scoprire."],
+ ["I punti", "Primo sospetto giusto: 4. Ogni risposta giusta: 1. Colpevole giusto nell'accusa: 3, arma giusta: 1. Ogni missione completata: 2. Segreto girato: meno 2. L'assassino prende 1 punto per ogni persona che alla fine accusa qualcun altro."]
 ];
 function stampa(){
  document.body.style.background="#fff";
@@ -444,6 +462,33 @@ function regia(code){
  if(!ON_PAGES)linked=true;
  listen(code);render();
 }
+let pend=null;
+function gioco(code){
+ MODE="g";
+ const sv=store.get("babbo2-g");
+ S=(sv&&sv.v===3&&sv.code===code)?sv:{...fresh(),code,ts:0};
+ if(!ON_PAGES)linked=true;
+ listen(code);render();
+}
+function gView(){
+ const me=store.get("babbo3-me"),ph=S.phase;
+ if(!me||me.code!==S.code||!C[me.r])return `<div class="ph" style="--c:#5e1220"><header><div>Chi ha ucciso Babbo Natale?</div><h1>Chi sei?</h1></header><section><div class="pickgrid" style="grid-template-columns:1fr 1fr">${R.map(r=>`<button class="ghost" data-me="${r}" style="border-color:${C[r].c};border-width:3px">${esc(C[r].p)}<br><small>${esc(C[r].n)}</small>${S.joined?.[r]?"<br><small>già collegato</small>":""}</button>`).join("")}</div></section></div>`;
+ const r=me.r,c=C[r];let act="";
+ const wait=pend&&pend.k===ph?`<p class="muted" style="margin:10px 0 0">Invio in corso… Se non succede niente, riprova.</p>`:"";
+ if(!linked)act=`<section><p style="margin:0">Collegamento alla TV…</p></section>`;
+ else if(ph===4){const v=S.first?.[r];act=v?`<section style="border:2px solid var(--gold)"><h3>Il tuo primo sospetto</h3><p style="margin:0"><b>${esc(C[v].n)}</b> (${esc(C[v].p)}). Non dirlo a nessuno.</p></section>`:`<section style="border:2px solid var(--gold)"><h3>Chi ti sembra il più sospetto?</h3><p class="muted">A primo impatto. Se indovini subito l'assassino prendi 4 punti. Non si può cambiare.</p><div class="pickgrid" style="grid-template-columns:1fr 1fr">${R.filter(x=>x!==r).map(x=>`<button class="ghost" data-fs="${x}" style="border-color:${C[x].c};border-width:3px">${esc(C[x].n)}<br><small>${esc(C[x].p)}</small></button>`).join("")}</div>${wait}</section>`}
+ else if(ph===6){const v=S.votes?.[r];act=v&&v.s&&v.w?`<section style="border:2px solid var(--gold)"><h3>La tua accusa</h3><p style="margin:0"><b>${esc(C[v.s].n)}</b>, con ${esc(W[v.w].toLowerCase())}.</p></section>`:`<section style="border:2px solid var(--gold)"><h3>La tua accusa</h3><p class="muted">Di nascosto. Colpevole giusto: 3 punti. Arma giusta: 1 punto.</p><label>Chi è stato?<select id="as" style="width:100%;margin:6px 0 12px"><option value="">…</option>${R.map(x=>`<option value="${x}">${esc(C[x].n)} · ${esc(C[x].p)}</option>`).join("")}</select></label><label>Con quale arma?<select id="aw" style="width:100%;margin:6px 0 12px"><option value="">…</option>${R.map(x=>`<option value="${x}">${esc(W[x])}</option>`).join("")}</select></label><button id="asend" style="width:100%">Invia l'accusa</button>${wait}</section>`}
+ else act=`<section><p style="margin:0"><b class="gold">${esc(PH[ph])}</b> · guarda la TV.</p></section>`;
+ return `<div class="ph" style="--c:${c.c}"><header><div>${esc(c.p)}</div><h1>${esc(c.n)}</h1></header>${act}${facts()}${girate()}${taccuino()}<p class="muted" style="text-align:center;margin-top:20px"><button class="ghost" id="notme">Non sono ${esc(c.p)}</button></p></div><style>.ph .card{background:var(--card);border-radius:14px;padding:16px;margin-bottom:12px}.ph .note{margin-bottom:10px}</style>`;
+}
+function bindG(){
+ $$("[data-me]").forEach(b=>b.onclick=()=>{store.set("babbo3-me",{code:S.code,r:b.dataset.me});postVote({k:"j",r:b.dataset.me});render()});
+ const me=store.get("babbo3-me");if(!me)return;
+ const send=(o)=>{pend={k:S.phase};postVote(o);render();setTimeout(()=>{pend=null;render()},8000)};
+ $$("[data-fs]").forEach(b=>b.onclick=()=>{if(confirm("Il tuo primo sospetto è "+C[b.dataset.fs].n+"?"))send({k:"f",r:me.r,s:b.dataset.fs})});
+ const a=$("#asend");if(a)a.onclick=()=>{const s=$("#as").value,w=$("#aw").value;if(!s||!w){alert("Scegli il colpevole e l'arma.");return}send({k:"a",r:me.r,s,w})};
+ const n=$("#notme");if(n)n.onclick=()=>{store.set("babbo3-me",null);render()};
+}
 function regiaView(){
  const ph=S.phase,cu=culpritOf(S.code);
  const tabs=[["c","Comandi"],["s","Copione"],["x","Soluzione"]];
@@ -459,10 +504,10 @@ function regiaView(){
 }
 
 /* ================= TV ================= */
-const PH=["Preparazione","Il delitto","I personaggi","Presentazioni","Alibi","Le domande","L'accusa","Gli obiettivi","La verità","Il ritorno","Classifica"];
+const PH=["Preparazione","Il delitto","I personaggi","Presentazioni","Primo sospetto","Le domande","L'accusa","Gli obiettivi","La verità","Il ritorno","Classifica"];
 let S, tick=null;
-function fresh(){return{v:3,code:newCode(),phase:0,ruolo:0,pres:0,ali:0,turn:0,qi:0,ans:null,open:[],opener:{},q:[],votes:{},obj:{},awards:{},rev:false,zombie:false,timer:null}}
-function save(){const b=bodyOf(S);if(b!==lastBody){lastBody=b;S.ts=Date.now();publish()}store.set("babbo2-tv",S)}
+function fresh(){return{v:3,code:newCode(),phase:0,ruolo:0,pres:0,ali:0,turn:0,qi:0,ans:null,open:[],opener:{},q:[],votes:{},first:{},joined:{},qok:{},obj:{},awards:{},rev:false,zombie:false,timer:null}}
+function save(){if(MODE==="g")return;const b=bodyOf(S);if(b!==lastBody){lastBody=b;S.ts=Date.now();publish()}store.set("babbo2-tv",S)}
 function plan(open){
  open=open||S.open;const op=i=>open.includes(i);
  const M=[[530,380,0],[262,318,1],[80,250,2],[110,388,3],[300,75,4],[430,320,5],[330,390,6],[440,200,7]];
@@ -563,8 +608,15 @@ const facts=()=>`<div class="card"><h3 style="margin-bottom:8px">La sera del del
 const strip=()=>`<div class="strip" aria-label="Chi è chi">${R.map(r=>`<span>${ico(r,30)}<b>${esc(C[r].p)}</b><span class="muted" style="padding:0;border:0;background:none">${esc(C[r].n)}</span></span>`).join("")}</div>`;
 const DEADG=`<ellipse cx="260" cy="200" rx="230" ry="22" fill="#12050a" opacity=".6"/><g fill="none" stroke="#f7efe3" stroke-width="4" stroke-dasharray="10 7" stroke-linecap="round" opacity=".85"><path d="M70 150 q-10 -60 50 -62 q40 0 52 30 l200 -6 q60 0 70 30 l40 -22 m-40 22 l44 18 m-44 -18 q0 40 -70 44 l-240 0 q-50 0 -56 -54z"/></g><rect x="150" y="112" width="220" height="74" rx="36" fill="#c4202f"/><rect x="150" y="140" width="220" height="16" fill="#2a0d12"/><rect x="250" y="136" width="22" height="24" rx="3" fill="#f2c14e"/><rect x="360" y="124" width="70" height="26" rx="13" fill="#c4202f"/><rect x="360" y="160" width="70" height="26" rx="13" fill="#c4202f"/><rect x="420" y="120" width="34" height="34" rx="10" fill="#2a0d12"/><rect x="420" y="156" width="34" height="34" rx="10" fill="#2a0d12"/><circle cx="110" cy="130" r="40" fill="#f3c9a8"/><path d="M80 150 q30 46 70 10 q-4 -10 -10 -14 q-30 10 -60 4z" fill="#f7efe3"/><path d="M92 118 l12 12 M104 118 l-12 12 M118 118 l12 12 M130 118 l-12 12" stroke="#2a0d12" stroke-width="4" stroke-linecap="round"/><circle cx="111" cy="140" r="6" fill="#e07070"/><path d="M72 98 L72 162 L16 186z" fill="#c4202f"/><rect x="66" y="94" width="14" height="72" rx="7" fill="#f7efe3"/><circle cx="16" cy="186" r="11" fill="#fff"/><circle cx="196" cy="200" r="10" fill="#d8b27a"/><circle cx="216" cy="206" r="7" fill="#d8b27a"/>`;
 const timerRow=()=>`<div class="row" style="margin-top:18px;align-items:center"><span class="muted">Discussione</span><div class="timer" id="tm" style="font-size:36px;margin:0">${fmt(timerLeft())}</div>${S.timer?`<button class="ghost" id="tstop">Ferma</button>`:`<button class="ghost" id="t5">5 minuti</button>`}</div>`;
-function presScreen(){const n=S.pres||0,r=R[n];return `<p class="type gold">Le presentazioni</p><div class="row" style="justify-content:space-between;align-items:flex-end;margin-bottom:18px"><div><h2 style="margin:0">Chi siamo</h2><p class="lead" style="margin:6px 0 0">Ora legge <b class="gold">${esc(C[r].p)}</b>: la carta «Il personaggio».</p></div><div class="row"><button class="ghost" id="pp" ${n?"":"disabled"}>Indietro</button><button id="pn">${n<5?"Avanti: "+esc(C[R[n+1]].p):"Tutti si sono presentati"}</button></div></div>${cast(n+1,0,n)}`}
-function alibiScreen(){const k=S.ali||0;return `<p class="type gold">Gli alibi</p><div class="row" style="justify-content:space-between;align-items:flex-end;margin-bottom:14px"><div><h2 style="margin:0">${k<6?"Gli alibi":"La discussione"}</h2><p class="lead" style="margin:6px 0 0">${k<6?(k?`Ha parlato ${esc(C[R[k-1]].p)}. `:"")+`Tocca a <b class="gold">${esc(C[R[k]].p)}</b>: dove eri tra le 21:30 e mezzanotte?`:esc("Fate domande e provate a completare le missioni segrete. "+PEGNO)}</p></div><div class="row">${k<6?`<button class="ghost" id="ap" ${k?"":"disabled"}>Indietro</button><button id="an">Pubblica l'alibi di ${esc(C[R[k]].p)}</button>`:`<div class="timer" id="tm" style="font-size:44px;margin:0">${fmt(timerLeft())}</div>${S.timer?`<button class="ghost" id="tstop">Ferma</button>`:`<button id="t5">5 minuti</button><button id="tgo">10 minuti</button>`}<button class="ghost" id="ap">Indietro</button>`}</div></div><div class="alg"><div>${facts()}</div>${cast(6,k,k<6?k:-1,"two")}</div>`}
+function presScreen(){const n=S.pres||0,r=R[n];return `<p class="type gold">Le presentazioni</p><div class="row" style="justify-content:space-between;align-items:flex-end;margin-bottom:14px"><div><h2 style="margin:0">Chi siamo, e dove eravamo</h2><p class="lead" style="margin:6px 0 0">Tocca a <b class="gold">${esc(C[r].p)}</b>: legge la carta «Il personaggio», con il suo alibi.</p></div><div class="row"><button class="ghost" id="pp" ${n?"":"disabled"}>Indietro</button><button id="pn">${n<5?"Avanti: "+esc(C[R[n+1]].p):"Tutti si sono presentati"}</button></div></div><div class="alg"><div>${facts()}</div>${cast(n+1,n+1,n,"two")}</div>`}
+const votedGrid=(map,f)=>`<div class="vg">${R.map(r=>`<div class="vgi ${f(map[r])?"on":""}" ${pal(r)}>${ico(r,40)}<div><b>${esc(C[r].p)}</b><br><small>${f(map[r])?"ha votato ✓":"in attesa…"}</small></div></div>`).join("")}</div>`;
+const vgCss=`<style>.vg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0}.vgi{display:flex;gap:12px;align-items:center;padding:12px 14px;border:2px solid var(--line);border-radius:14px;opacity:.6}.vgi.on{border-color:var(--c);opacity:1}.vgi small{font-size:15px}.rg .vg{grid-template-columns:1fr 1fr}</style>`;
+const gqr=()=>MODE==="tv"?`<div style="text-align:center"><div class="qr" id="qrg"></div><p class="muted" style="margin-top:8px">Inquadra e scegli il tuo nome</p></div>`:"";
+const selRow=(r,attr,val,opts)=>`<select ${attr} aria-label="${esc(C[r].p)}"><option value="">…</option>${opts.map(([v,t])=>`<option value="${v}" ${val===v?"selected":""}>${esc(t)}</option>`).join("")}</select>`;
+function sospettoScreen(){
+ const fb=MODE==="r"?`<h3 style="margin-top:14px">Telefono che non va?</h3><p class="muted">Fatti dire il voto all'orecchio e inseriscilo qui.</p><table><tbody>${R.map(r=>`<tr><td>${who(r)}</td><td>${selRow(r,`data-fv="${r}"`,S.first[r],R.filter(x=>x!==r).map(x=>[x,C[x].n]))}</td></tr>`).join("")}</tbody></table>`:"";
+ return `${vgCss}<p class="type gold">Primo sospetto</p><div class="hero" style="align-items:center"><div><h1>Chi è stato, secondo voi?</h1><p class="lead">A primo impatto, dopo le presentazioni: chi vi sembra il più sospetto? Votate sul telefono, di nascosto. Chi indovina subito l'assassino prende <b class="gold">4 punti</b>.</p>${votedGrid(S.first,v=>!!v)}</div>${gqr()}</div>${fb}`;
+}
 function girate(){return S.q.length?`<h2 style="margin-top:28px">Le carte girate</h2>${S.q.map(x=>`<div class="note" style="border-color:${C[x.to].c}"><h3>${esc(C[x.to].p)} · ${esc(CT[x.t])}</h3><p class="muted" style="margin:0 0 4px;font-size:14px">${x.by?"Interrogata da "+esc(C[x.by].p):"Dopo una risposta sbagliata"}</p><p style="margin:0">${esc(cardText(x.to,x.t))}</p></div>`).join("")}`:""}
 function quizScreen(){
  const r=R[S.turn%6],Q=QUIZ[S.qi%QUIZ.length],ans=S.ans,all=S.open.length>=8,ok=ans===Q.a;
@@ -583,8 +635,10 @@ function score(){
  const wrong=inn.filter(r=>S.votes[r]?.s!==cu).length,fooled=wrong>inn.length/2;
  const pts={},det={};
  R.forEach(r=>{let p=0;const d=[];const o=(S.obj[r]||[]).filter(Boolean).length;if(o){p+=o*2;d.push("obiettivi +"+o*2)}
+  if(r!==cu&&S.first?.[r]===cu){p+=4;d.push("primo sospetto giusto +4")}
+  const k=S.qok?.[r]||0;if(k){p+=k;d.push("risposte giuste +"+k)}
   if(S.q.some(x=>x.to===r&&x.t==="s")){p-=2;d.push("segreto girato −2")}
-  if(r===cu){if(fooled){p+=5;d.push("ha ingannato la maggioranza +5")}}
+  if(r===cu){if(wrong){p+=wrong;d.push("ha ingannato "+wrong+(wrong>1?" persone":" persona")+" +"+wrong)}}
   else{if(S.votes[r]?.s===cu){p+=3;d.push("colpevole +3")}if(S.votes[r]?.w===cu){p+=1;d.push("arma +1")}}
   pts[r]=p;det[r]=d.join(" · ")||"nessun punto"});
  return{pts,det,fooled};
@@ -595,11 +649,11 @@ function stage(){
  if(ph===0&&MODE==="r")return `<h2>Collegata alla partita <span class="type gold">${esc(S.code)}</span></h2><p class="lead">${linked?"La TV è collegata: da qui comandi tutto il gioco.":"In attesa della TV…"}</p><p class="muted">Quando arrivano tutti, premi «Avanti».</p>`;
  if(ph===0)return `<div class="hero" style="align-items:center"><div><h1>Chi ha ucciso Babbo Natale?</h1><p class="lead">Prima che arrivino gli altri, inquadra con il tuo telefono il codice della regia: da lì comandi il gioco, e ci sono la soluzione e il copione.</p><div class="row"><button id="newg">Nuova partita</button><button class="ghost" id="stp">Stampa le carte</button><span class="muted">Partita <b class="type">${esc(S.code)}</b></span></div></div><div style="text-align:center"><p class="muted">Regia · solo per la conduttrice</p><div class="qr" id="qrr"></div></div></div>`;
  if(ph===1)return `<div class="hero"><div><p class="type gold">Roma, ultimo piano · notte della Vigilia</p><h1>Babbo Natale è morto.</h1><p class="lead" style="font-size:clamp(16px,1.35vw,22px)">${esc(INTRO)}</p><p class="lead gold" style="font-size:clamp(24px,2.2vw,34px)">Il colpevole è in questa stanza.</p></div><div>${plan([])}<p class="muted" style="text-align:center;margin-top:8px">La scena del crimine: Babbo Natale è a terra in cucina. 8 prove, ancora tutte chiuse.</p></div></div>`;
- if(ph===2)return `<p class="type gold">I personaggi</p><h1>Le carte</h1><p class="lead">Ognuno riceve le sue sette carte. «Il personaggio» va scoperta sul tavolo; le altre si leggono in silenzio e restano coperte. In mezzo al tavolo: la piantina e le otto buste delle prove, ancora chiuse.</p>${cast(6,0,-1)}`;
+ if(ph===2)return `${vgCss}<p class="type gold">I personaggi</p><div class="hero" style="align-items:center"><div><h1>Le carte e il telefono</h1><p class="lead">Ognuno riceve le sue sette carte. «Il personaggio» va scoperta sul tavolo; le altre si leggono in silenzio e restano coperte. In mezzo al tavolo: la piantina e le otto buste, ancora chiuse.</p><p class="lead">Poi ognuno inquadra il codice con il telefono e sceglie il suo nome.</p>${votedGrid(S.joined||{},v=>!!v).replace(/ha votato ✓/g,"collegato ✓")}</div>${gqr()}</div>`;
  if(ph===3)return presScreen();
- if(ph===4)return alibiScreen();
+ if(ph===4)return sospettoScreen();
  if(ph===5)return quizScreen();
- if(ph===6)return `<p class="type gold">Fine dell'indagine</p><h1>L'accusa</h1><p class="lead">Ognuno scrive di nascosto, su un foglietto, chi è stato e con quale arma. L'assassino non accusa. Raccogli i foglietti e inserisci le risposte.</p><table><thead><tr><th>Giocatore</th><th>Accusa</th><th>Arma</th></tr></thead><tbody>${R.map(r=>`<tr><td>${who(r)}</td><td><select data-v="${r}" data-f="s" aria-label="Accusa di ${esc(C[r].p)}"><option value="">…</option>${R.map(x=>`<option value="${x}" ${S.votes[r]?.s===x?"selected":""}>${esc(C[x].n)}</option>`).join("")}</select></td><td><select data-v="${r}" data-f="w" aria-label="Arma secondo ${esc(C[r].p)}"><option value="">…</option>${R.map(x=>`<option value="${x}" ${S.votes[r]?.w===x?"selected":""}>${esc(W[x])}</option>`).join("")}</select></td></tr>`).join("")}</tbody></table><p class="muted" style="margin-top:10px">Lascia vuota la riga dell'assassino.</p>`;
+ if(ph===6)return `${vgCss}<p class="type gold">Fine dell'indagine</p><div class="hero" style="align-items:center"><div><h1>L'accusa</h1><p class="lead">Ognuno sceglie sul telefono, di nascosto, il colpevole e l'arma. Vota anche l'assassino, così nessuno se ne accorge.</p>${votedGrid(S.votes,v=>!!(v&&v.s&&v.w))}</div>${gqr()}</div>${MODE==="r"?`<h3 style="margin-top:14px">Telefono che non va?</h3><p class="muted">Fatti dire l'accusa all'orecchio e inseriscila qui.</p><table><thead><tr><th>Giocatore</th><th>Accusa</th><th>Arma</th></tr></thead><tbody>${R.map(r=>`<tr><td>${who(r)}</td><td>${selRow(r,`data-v="${r}" data-f="s"`,S.votes[r]?.s,R.map(x=>[x,C[x].n]))}</td><td>${selRow(r,`data-v="${r}" data-f="w"`,S.votes[r]?.w,R.map(x=>[x,W[x]]))}</td></tr>`).join("")}</tbody></table>`:""}`;
  if(ph===7)return `<p class="type gold">Fine dell'indagine</p><h1>Gli obiettivi segreti</h1><p class="lead">Ognuno legge ad alta voce i suoi obiettivi e dimostra di averli completati. Ogni obiettivo vale 2 punti.</p><div class="sus">${R.map(r=>`<div class="card" ${pal(r)}><b>${who(r)}</b>${C[r].ob.map((o,i)=>`<label style="display:flex;gap:10px;align-items:flex-start;margin-top:10px;cursor:pointer"><input type="checkbox" data-o="${r}" data-i="${i}" ${(S.obj[r]||[])[i]?"checked":""} style="width:24px;height:24px;min-height:0;flex:none;margin-top:2px"><span>${esc(o)}</span></label>`).join("")}</div>`).join("")}</div>`;
  if(ph===8)return `<div class="hero"><div><p class="type gold">La verità</p>${S.rev?`<h1>È stato ${esc(C[cu].n)}.</h1><p class="lead gold">${esc(C[cu].p)}, con ${esc(W[cu].toLowerCase())}.</p><p class="reveal">${esc(STORY[cu])}</p>`:`<h1>Chi ha ucciso Babbo Natale?</h1><p class="lead">Avete scritto tutti la vostra accusa. È il momento della verità.</p><button id="rev">Rivela il colpevole</button>`}</div>${S.rev?`<div><h2>I segreti di tutti</h2>${R.filter(r=>r!==cu).map(r=>`<div class="note" style="border-color:${C[r].c}"><b>${esc(C[r].n)}</b> · ${esc(C[r].seg)}</div>`).join("")}</div>`:board()}</div>`;
  if(ph===9)return `<div class="hero" style="align-items:center"><div><p class="type gold">Epilogo</p><h1>A Natale puoi…</h1>${S.zombie?`<p class="lead">Gesù si è sentito in colpa. Si è chinato su Babbo Natale e ha canticchiato: «A Natale puoi… fare quello che non puoi fare mai».</p><p class="lead">E Babbo Natale è risorto: verdognolo, barcollante, con il cappello storto. Non cerca più i biscotti: cerca cervelli. Ma stavolta, per favore, niente vino.</p>`:`<button id="zb">…riportarlo in vita?</button>`}</div><div>${S.zombie?`<div class="zombie">${zombieSvg}</div>`:""}</div></div>`;
@@ -610,6 +664,7 @@ function stage(){
 function render(){
  if(tick){clearInterval(tick);tick=null}
  const ph=S.phase;
+ if(MODE==="g"){$("#app").innerHTML=gView();bindG();return}
  if(MODE==="r"){$("#app").innerHTML=regiaView();bind();save();return}
  $("#app").innerHTML=`<div id="top"><div class="wrap"><b>Chi ha ucciso Babbo Natale?</b><div class="steps">${PH.map((p,i)=>`<i class="${i===ph?"on":""}">${p}</i>`).join("")}</div><div class="row"><button class="ghost" id="prev" ${ph?"":"disabled"}>Indietro</button><button id="next" ${ph>=10?"disabled":""}>Avanti</button></div></div></div><main id="stage" class="wrap">${stage()}</main>`;
  if(!$("#ov").dataset.local)$("#ov").innerHTML=ovHtml();
@@ -619,7 +674,7 @@ function go(d){S.phase=Math.max(0,Math.min(10,S.phase+d));S.timer=null;render();
 function bind(){
  const ph=S.phase;
  const pv=$("#prev");if(pv)pv.onclick=()=>go(-1);const nx=$("#next");if(nx)nx.onclick=()=>go(1);
- if(ph===0&&MODE==="tv"){qr($("#qrr"),url("r-"+S.code));$("#stp").onclick=()=>{location.hash="stampa"};$("#newg").onclick=()=>{$("#ov").innerHTML=`<div class="ov"><div class="box"><h2>Nuova partita?</h2><p class="lead">Si estrae un nuovo colpevole e si azzera tutto. I telefoni dovranno inquadrare i nuovi codici.</p><div class="row" style="justify-content:center"><button id="y">Sì, nuova partita</button><button class="ghost" id="ovx">Annulla</button></div></div></div>`;$("#ov").dataset.local=1;$("#ovx").onclick=()=>{delete $("#ov").dataset.local;$("#ov").innerHTML=""};$("#y").onclick=()=>{delete $("#ov").dataset.local;S=fresh();$("#ov").innerHTML="";listen(S.code);render()}}}
+ if(ph===0&&MODE==="tv"){qr($("#qrr"),url("r-"+S.code));$("#stp").onclick=()=>{location.hash="stampa"};$("#newg").onclick=()=>{$("#ov").innerHTML=`<div class="ov"><div class="box"><h2>Nuova partita?</h2><p class="lead">Si estrae un nuovo colpevole e si azzera tutto. I telefoni dovranno inquadrare i nuovi codici.</p><div class="row" style="justify-content:center"><button id="y">Sì, nuova partita</button><button class="ghost" id="ovx">Annulla</button></div></div></div>`;$("#ov").dataset.local=1;$("#ovx").onclick=()=>{delete $("#ov").dataset.local;$("#ov").innerHTML=""};$("#y").onclick=()=>{delete $("#ov").dataset.local;S=fresh();$("#ov").innerHTML="";listen(S.code);listenVotes(S.code);render()}}}
   if(ph>=3&&ph<=5){
     const an=$("#an");if(an)an.onclick=()=>{S.ali=(S.ali||0)+1;render()};const ap=$("#ap");if(ap)ap.onclick=()=>{S.ali=Math.max(0,(S.ali||0)-1);S.timer=null;render()};
   const pn=$("#pn");if(pn){pn.onclick=()=>{if((S.pres||0)<5){S.pres=(S.pres||0)+1;render()}else go(1)};$("#pp").onclick=()=>{S.pres--;render()}}
@@ -627,11 +682,13 @@ function bind(){
   const tg=$("#tgo");if(tg)tg.onclick=()=>{S.timer=Date.now()+600000;render()};
   const ts=$("#tstop");if(ts)ts.onclick=()=>{S.timer=null;render()};
   if(S.timer&&$("#tm")){const upd=()=>{const t=$("#tm");if(!t)return;const l=timerLeft();t.textContent=l?fmt(l):"Tempo!";t.classList.toggle("over",!l)};upd();tick=setInterval(upd,500)}
-  $$("[data-ans]").forEach(b=>b.onclick=()=>{S.ans=+b.dataset.ans;save();render()});
+  $$("[data-ans]").forEach(b=>b.onclick=()=>{S.ans=+b.dataset.ans;const r=R[S.turn%6];if(S.ans===QUIZ[S.qi%QUIZ.length].a){S.qok=S.qok||{};S.qok[r]=(S.qok[r]||0)+1}render()});
   const qs=$("#qskip");if(qs)qs.onclick=()=>{S.qi++;S.ans=null;render()};
   const qn=$("#qnext");if(qn)qn.onclick=nextTurn;
   const qg=$("#qgo");if(qg)qg.onclick=()=>{const r=R[S.turn%6],ok=S.ans===QUIZ[S.qi%QUIZ.length].a;if(!ok)pickOwn(r);else pickProva(r)};
  }
+ if((ph===2||ph===4||ph===6)&&MODE==="tv"){const g=$("#qrg");if(g)qr(g,url("g-"+S.code))}
+ if(ph===4)$$("[data-fv]").forEach(x=>x.onchange=()=>{S.first[x.dataset.fv]=x.value;render()});
  if(ph===6)$$("[data-v]").forEach(s=>s.onchange=()=>{const r=s.dataset.v;S.votes[r]={...(S.votes[r]||{}),[s.dataset.f]:s.value};save()});
  if(ph===7)$$("[data-o]").forEach(c=>c.onchange=()=>{const r=c.dataset.o;S.obj[r]=S.obj[r]||[false,false];S.obj[r][+c.dataset.i]=c.checked;save()});
  if(ph===8){const b=$("#rev");if(b)b.onclick=()=>{S.rev=true;render()}}
@@ -645,10 +702,11 @@ function route(){
  if((m=h.match(/^p-([a-z]+)-([a-z0-9]{5})$/))&&C[m[1]])return phone(m[1],m[2]);
  if(m=h.match(/^u-([a-z0-9]{5})-([0-7]+|n)(?:-((?:[0-5][msv])+))?$/))return updateView(m[1],m[2],m[3]||"");
  if(m=h.match(/^r-([a-z0-9]{5})$/))return regia(m[1]);
+ if(m=h.match(/^g-([a-z0-9]{5})$/))return gioco(m[1]);
  if(h==="stampa")return stampa();
  document.body.style.background="";
  if(MODE!=="tv"){MODE="tv";const sv=store.get("babbo2-tv");if(sv&&sv.v===3)S=sv;lastBody=bodyOf(S)}
- listen(S.code);
+ listen(S.code);listenVotes(S.code);
  render();
  const me=null&&store.get("babbo2-me");
  if(me&&me.code===S.code&&S.phase>=2&&!store.get("babbo2-istv")){
