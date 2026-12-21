@@ -105,6 +105,7 @@ td,th{padding:10px;border-bottom:1px solid var(--line);text-align:left;vertical-
 .cart button.m{background:#7d1a2b;color:#fff}
 .killer{background:#000!important;border:2px solid #ff4d5e;color:#fff}
 .ph textarea{width:100%;min-height:300px;line-height:1.5}
+.acap{margin:18px 0 14px;min-height:7.5em}.acap b{font-size:clamp(34px,4vw,56px);display:block;line-height:1}.acap p{margin:8px 0 0;font-size:clamp(17px,1.6vw,24px);line-height:1.4}
 </style>
 </head>
 <body>
@@ -409,7 +410,7 @@ const SCRIPT=[
  ["Le domande", "Una domanda a testa, a turno. Leggila ad alta voce e tocca la risposta che dà il giocatore (quella giusta ha il segno ✓, lo vedi solo tu). Giusta: sceglie una prova (la 8 per ultima), prende la busta con quel numero e la legge; quando sono aperte tutte, interroga qualcuno. Sbagliata: gira una sua carta a scelta tra movente, segreto e «Ho visto». Se una domanda non ti piace, «Cambia domanda». Ogni tanto lascia qualche minuto di discussione. Quando sono aperte tutte le prove, o quando lo decidi tu, passa all'accusa."],
  ["L'accusa", "Ognuno sceglie sul telefono, di nascosto, il colpevole e l'arma; vota anche l'assassino. Sulla TV si vede solo chi ha già votato. Se un telefono non va, inserisci tu l'accusa qui."],
  ["Gli obiettivi", "Ognuno legge le sue missioni ancora coperte e dimostra di averle completate. Decidete insieme se valgono. Quelle girate non valgono."],
- ["La verità", "Leggi la ricostruzione, poi i segreti di tutti."],
+ ["La verità", "Premi «Rivela il colpevole»: sulla TV parte la notte del delitto, minuto per minuto, sulla piantina (puoi metterla in pausa o farla ripartire). Intanto leggi ad alta voce la ricostruzione e i segreti di tutti: li trovi qui, nei Comandi, sotto la TV."],
  ["Il ritorno", "«A Natale puoi…». Premi il pulsante: è Gesù a far risorgere Babbo Natale."],
  ["Classifica", "Vince chi ha più punti. Poi i premi per alzata di mano."]
 ];
@@ -513,7 +514,7 @@ function regiaView(){
  const ph=S.phase,cu=culpritOf(S.code);
  const tabs=[["c","Comandi"],["s","Copione"],["x","Soluzione"]];
  let body="";
- if(RT==="c")body=`<div style="display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;margin:6px 0 12px"><button class="ghost" id="prev" ${ph?"":"disabled"} aria-label="Fase precedente">‹</button><b class="gold" style="text-align:center">${ph+1}/11 · ${esc(PH[ph])}</b><button id="next" ${ph>=10?"disabled":""}>Avanti ›</button></div><details class="cosa"><summary>Cosa fare adesso</summary><p class="muted" style="margin:8px 0 0">${esc(SCRIPT[ph][1])}</p></details>${ph===1?`<section><h3>Da leggere ad alta voce</h3><p style="margin:0">${esc(intro())}</p></section>`:""}<div id="stage" class="rstage">${stage()}</div>`;
+ if(RT==="c")body=`<div style="display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;margin:6px 0 12px"><button class="ghost" id="prev" ${ph?"":"disabled"} aria-label="Fase precedente">‹</button><b class="gold" style="text-align:center">${ph+1}/11 · ${esc(PH[ph])}</b><button id="next" ${ph>=10?"disabled":""}>Avanti ›</button></div><details class="cosa"><summary>Cosa fare adesso</summary><p class="muted" style="margin:8px 0 0">${esc(SCRIPT[ph][1])}</p></details>${ph===1?`<section><h3>Da leggere ad alta voce</h3><p style="margin:0">${esc(intro())}</p></section>`:""}${ph===8?`<section><h3>Da leggere ad alta voce, mentre la TV mostra la notte</h3><p style="margin:0 0 10px">${esc(STORY[cu])}</p><h3>I segreti di tutti</h3>${R.filter(r=>r!==cu).map(r=>`<p style="margin:0 0 8px"><b style="color:${C[r].c}">${esc(C[r].n)}</b> · ${esc(C[r].seg)}</p>`).join("")}</section>`:""}<div id="stage" class="rstage">${stage()}</div>`;
  if(RT==="s")body=SCRIPT.map(([t,x],i)=>`<section ${i===ph?'style="outline:2px solid var(--gold)"':""}><h3>${esc(t)}</h3><p style="margin:0">${esc(x)}</p></section>`).join("")+`<section><h3>Dopo la prova generale</h3><p class="muted">Azzera voti, prove aperte e punti e riporta la TV all'inizio. I QR restano gli stessi.</p><button class="ghost" id="reset">Ricomincia da capo</button></section>`;
  if(RT==="x")body=`<section class="killer"><h3>Soluzione</h3><p class="secret" data-s><b>${esc(C[cu].n)}</b> (${esc(C[cu].p)}) · ${esc(W[cu])}</p><p class="secret" data-s>${esc(STORY[cu])}</p><p class="muted" style="margin:0">Tocca per leggere.</p></section>
  <section><h3>La verità minuto per minuto</h3><div class="secret" data-s>${TRUTH.filter(x=>!x[3]||S.zia).map(([t,w,x])=>`<p style="margin:0 0 8px"><b class="gold type">${t}</b> ${w?`<span class="muted">${esc(w)} ·</span> `:""}${esc(x)}</p>`).join("")}</div><p class="muted" style="margin:0">Tocca per leggere.</p></section>`;
@@ -680,12 +681,78 @@ function stage(){
  if(ph===5)return quizScreen();
  if(ph===6)return `${vgCss}<p class="type gold">Fine dell'indagine</p><div class="hero" style="align-items:center"><div><h1>L'accusa</h1><p class="lead">Ognuno sceglie sul telefono, di nascosto, il colpevole e l'arma. Vota anche l'assassino, così nessuno se ne accorge.</p>${votedGrid(S.votes,v=>!!(v&&v.s&&v.w))}</div>${gqr()}</div>${MODE==="r"?`<h3 style="margin-top:14px">Telefono che non va?</h3><p class="muted">Fatti dire l'accusa all'orecchio e inseriscila qui.</p><table><thead><tr><th>Giocatore</th><th>Accusa</th><th>Arma</th></tr></thead><tbody>${R.map(r=>`<tr><td>${who(r)}</td><td>${selRow(r,`data-v="${r}" data-f="s"`,S.votes[r]?.s,R.map(x=>[x,C[x].n]))}</td><td>${selRow(r,`data-v="${r}" data-f="w"`,S.votes[r]?.w,R.map(x=>[x,W[x]]))}</td></tr>`).join("")}</tbody></table>`:""}`;
  if(ph===7)return `<p class="type gold">Fine dell'indagine</p><h1>Gli obiettivi segreti</h1><p class="lead">Ognuno legge ad alta voce i suoi obiettivi e dimostra di averli completati. Ogni obiettivo vale 2 punti.</p><div class="sus">${R.map(r=>`<div class="card" ${pal(r)}><b>${who(r)}</b>${C[r].ob.map((o,i)=>`<label style="display:flex;gap:10px;align-items:flex-start;margin-top:10px;cursor:pointer"><input type="checkbox" data-o="${r}" data-i="${i}" ${(S.obj[r]||[])[i]?"checked":""} style="width:24px;height:24px;min-height:0;flex:none;margin-top:2px"><span>${esc(o)}</span></label>`).join("")}</div>`).join("")}</div>`;
- if(ph===8)return `<div class="hero"><div><p class="type gold">La verità</p>${S.rev?`<h1>È stato ${esc(C[cu].n)}.</h1><p class="lead gold">${esc(C[cu].p)}, con ${esc(W[cu].toLowerCase())}.</p><p class="reveal">${esc(STORY[cu])}</p>`:`<h1>Chi ha ucciso Babbo Natale?</h1><p class="lead">Avete scritto tutti la vostra accusa. È il momento della verità.</p><button id="rev">Rivela il colpevole</button>`}</div>${S.rev?`<div><h2>I segreti di tutti</h2>${R.filter(r=>r!==cu).map(r=>`<div class="note" style="border-color:${C[r].c}"><b>${esc(C[r].n)}</b> · ${esc(C[r].seg)}</div>`).join("")}</div>`:board()}</div>`;
+ if(ph===8)return `<div class="hero"><div><p class="type gold">La verità</p>${S.rev?`<h1>È stato ${esc(C[cu].n)}.</h1><p class="lead gold">${esc(C[cu].p)}, con ${esc(W[cu].toLowerCase())}.</p><div class="acap"><b class="type gold" data-a="clock">21:20</b><p data-a="cap"></p></div><div class="row"><button id="aplay">Pausa</button><button class="ghost" id="arew">Ricomincia</button></div>`:`<h1>Chi ha ucciso Babbo Natale?</h1><p class="lead">Avete scritto tutti la vostra accusa. È il momento della verità.</p><button id="rev">Rivela il colpevole</button>`}</div>${S.rev?`<div id="anim">${ANIM.map()}</div>`:board()}</div>`;
  if(ph===9)return `<div class="hero" style="align-items:center"><div><p class="type gold">Epilogo</p><h1>A Natale puoi…</h1>${S.zombie?`<p class="lead">Gesù si è sentito in colpa. Si è chinato su Babbo Natale e ha canticchiato: «A Natale puoi… fare quello che non puoi fare mai».</p><p class="lead">E Babbo Natale è risorto: verdognolo, barcollante, con il cappello storto. Non cerca più i biscotti: cerca cervelli. Ma stavolta, per favore, niente vino.</p>`:`<button id="zb">…riportarlo in vita?</button>`}</div><div>${S.zombie?`<div class="zombie">${zombieSvg}</div>`:""}</div></div>`;
  const {pts,det,fooled}=score();const rank=R.slice().sort((a,b)=>pts[b]-pts[a]);const voted=[["bug","Miglior bugiardo"],["int","Miglior interpretazione"],["ghi","Cuore di ghiaccio"]];
  const top=rank.filter(r=>pts[r]===pts[rank[0]]);
  return `<p class="type gold">La classifica</p><h1>${top.length>1?"Pareggio: "+top.map(r=>esc(C[r].p)).join(" e "):"Ha vinto "+esc(C[rank[0]].p)+"!"}</h1><p class="lead">${fooled?"L'assassino ha ingannato la maggioranza.":"La maggioranza ha scoperto l'assassino."}</p><div class="hero"><div>${rank.map((r,i)=>`<div class="row" style="padding:12px 0;border-bottom:1px solid var(--line)"><span class="badge" ${pal(r)}>${i+1}</span><div style="flex:1"><b>${who(r)}</b><div class="muted" style="font-size:14px">${esc(det[r])}</div></div><b class="gold" style="font-size:30px">${pts[r]}</b></div>`).join("")}</div><div style="display:grid;gap:12px"><h2 style="margin:0">Premi per alzata di mano</h2>${voted.map(([k,t])=>`<div class="card"><p class="muted" style="margin:0 0 6px">${t}</p><select data-aw="${k}" style="width:100%" aria-label="${t}"><option value="">Chi ha vinto?</option>${R.map(r=>`<option value="${r}" ${S.awards[k]===r?"selected":""}>${esc(C[r].p)} · ${esc(C[r].n)}</option>`).join("")}</select>${S.awards[k]?`<h3 class="gold" style="margin:10px 0 0">${esc(C[S.awards[k]].p)}</h3>`:""}</div>`).join("")}</div></div>`;
 }
+/* ================= LA NOTTE IN ANIMAZIONE (fase «La verità») ================= */
+const ANIM=(()=>{
+const T=s=>{const[h,m]=s.split(':');const H=+h;return ((H<12?H+24:H)*60+parseFloat(m))-(21*60+20)};
+const fmt=x=>{let m=Math.floor(x+21*60+20+1e-6);let h=Math.floor(m/60)%24;return String(h).padStart(2,"0")+":"+String(m%60).padStart(2,"0")};
+const P={sky:[400,-40],k1:[200,300],k2:[250,330],k3:[300,300],k4:[330,360],k5:[262,398],kK:[440,385],kJ:[205,395],kZ:[350,300],kG:[300,330],k4b:[330,330],kJ2:[300,360],kBN:[372,330],
+ divano1:[215,204],divano2:[290,204],salBN:[410,205],zSal:[355,222],salG:[370,232],sK:[272,268],sT:[315,136],stT:[565,136],stI:[562,268],stI2:[548,300],kI:[484,320],lift:[594,340],out:[690,350],
+ studio:[560,205],kTer:[520,112],kSci:[606,106],bnL:[388,112],terZ:[200,120],oT:[147,64],oWin:[128,64],ospiti:[70,72],oC:[134,116],c1:[134,128],cMp:[134,315],cSa:[134,200],cSo:[134,165],cKk:[134,354],cBa:[134,381],
+ mpC:[121,315],mp:[60,300],soC:[121,165],so1:[46,186],so2:[86,186],slitta:[300,122],baC:[121,381],ba:[60,392],cS:[147,200],cK:[147,354]};
+/* ogni traccia: [ora, punto] = è lì a quell'ora; [inizio, fine, [punti]] = si sposta lungo il percorso */
+const TR={
+ befana:[["21:20","k1"],["22:00","k1"],["22:00","22:01",["k1","sK","divano1"]],["22:30","divano1"],["22:30","22:31",["divano1","cS","cSa","cSo","soC"]],["22:32","soC"],["22:32","22:34",["soC","cSo","cKk","cK","kI","stI2","lift"]],["22:35","lift"],["22:35","22:37",["lift","out"]],["23:57","out"],["23:57","23:59",["out","lift"]],["23:59","23:59.6",["lift","kI","k6x"]],["00:05","k6x"]],
+ sole:[["21:20","k3"],["22:00","k3"],["22:00","22:01",["k3","sK","divano2"]],["23:40","divano2"],["23:40","23:41",["divano2","sK","k4"]],["23:45","k4"],["23:45","23:46.5",["k4","cK","cKk","cMp","mpC","mp"]],["00:00","mp"],["00:00","00:01.5",["mp","mpC","cMp","cKk","cK","k3"]],["00:05","k3"]],
+ elfo:[["21:20","k2"],["22:00","k2"],["22:00","22:01",["k2","cK","cKk","cSo","soC","so1"]],["23:15","so1"],["23:15","23:16",["so1","soC","cSo","cKk","cK","k4b"]],["23:35","k4b"],["23:35","23:36",["k4b","cK","cKk","cSo","soC","so1"]],["00:00","so1"],["00:00","00:01.5",["so1","soC","cSo","cKk","cK","k2"]],["00:05","k2"]],
+ grinch:[["21:20","k5"],["21:30","k5"],["21:30","21:31",["k5","cK","cKk","cBa","baC","ba"]],["22:52","ba"],["22:52","22:53",["ba","baC","cBa","cKk","cK","kG"]],["23:15","kG"],["23:15","23:15.6",["kG","cK","cKk","cBa"]],["23:16.2","cBa"],["23:16.2","23:16.6",["cBa","baC","ba"]],["00:01","ba"],["00:01","00:02",["ba","baC","cBa","cKk","cK","k5"]],["00:05","k5"]],
+ krampus:[["21:20","kK"],["22:00","kK"],["22:00","22:01",["kK","kI","stI","studio"]],["22:44","studio"],["22:44","22:45",["studio","stT","kTer"]],["22:50","kTer"],["22:50","22:51",["kTer","stT","studio"]],["00:00","studio"],["00:00","00:01.5",["studio","stI","kI","kK"]],["00:05","kK"]],
+ gesu:[["21:20","kJ"],["22:00","kJ"],["22:00","22:01",["kJ","cK","cKk","cSo","soC","so2"]],["23:50","so2"],["23:50","23:51",["so2","soC","cSo","cKk","cK","kJ2"]],["23:55","kJ2"],["23:55","23:55.7",["kJ2","cK","cKk","cSo","soC","so2"]],["00:00.5","so2"],["00:00.5","00:02",["so2","soC","cSo","cKk","cK","kJ"]],["00:05","kJ"]],
+ zia:[["21:20","kZ"],["21:30","kZ"],["21:30","21:31",["kZ","cK","cKk","c1","oC","ospiti"]],["22:44","ospiti"],["22:44","22:45",["ospiti","oWin"]],["22:54","oWin"],["22:54","22:55",["oWin","oT","slitta"]],["22:58","slitta"],["22:58","22:59",["slitta","oT","ospiti"]],["00:00","ospiti"],["00:00","00:01.5",["ospiti","oC","c1","cKk","cK","kZ"]],["00:05","kZ"]],
+ snoopy:[["21:20","cuS"],["23:59","cuS"],["23:59","23:59.4",["cuS","sK","dS"]],["00:05","dS"]],
+ nana:[["21:20","cuN"],["23:59","cuN"],["23:59","23:59.4",["cuN","sK","dN"]],["00:05","dN"]],
+ babbo:[["21:20","sky"],["22:44","sky"],["22:44","22:45",["sky","bnL"]],["22:50","bnL"],["22:50","22:51.5",["bnL","sT","salBN","sK","kBN"]],["23:53","kBN"]]
+};
+P.k6x=[360,392];P.cuS=[410,236];P.cuN=[428,238];P.dS=[455,300];P.dN=[462,318];
+const STATE={sole:[["22:25","23:40","dorme"]],elfo:[["23:36","00:00","dorme"]],befana:[["22:37","23:57","al circolo"]],babbo:[["23:53","99:00","morto"]]};
+const kf={};
+for(const r in TR){const k=[];for(const e of TR[r]){if(e.length===2)k.push([T(e[0]),P[e[1]]]);else{const[a,b,pts]=e,ta=T(a),tb=T(b);const ps=pts.map(n=>P[n]);let L=[0];for(let i=1;i<ps.length;i++)L.push(L[i-1]+Math.hypot(ps[i][0]-ps[i-1][0],ps[i][1]-ps[i-1][1]));ps.forEach((p,i)=>k.push([ta+(tb-ta)*(L.at(-1)?L[i]/L.at(-1):0),p]))}}kf[r]=k}
+const pos=(r,t)=>{const k=kf[r];if(t<=k[0][0])return k[0][1];for(let i=1;i<k.length;i++){if(t<=k[i][0]){const[a,p]=k[i-1],[b,q]=k[i];const f=b>a?(t-a)/(b-a):1;return[p[0]+(q[0]-p[0])*f,p[1]+(q[1]-p[1])*f]}}return k.at(-1)[1]};
+const st=(r,t)=>(STATE[r]||[]).find(([a,b])=>t>=T(a)&&t<T(b))?.[2]||"";
+const EV=[["21:20", "cucina", "Cena della Vigilia, tutti insieme intorno al tavolo."], ["21:30", "cucina", "Fine della cena. Befana, Elfa, Krampus e Gesù puliscono, il Sole mangia il gelato. Il Grinch va in bagno."], ["21:30", "camere", "(Zia) La Signora di Halloween va «a letto presto» nella camera degli ospiti, con Sansa.", 1], ["22:00", "salotto", "Cucina pulita. Sole e Befana sul divano. Elfa e Gesù nella camera delle sorelle. Krampus nello studio."], ["22:25", "salotto", "Il Sole si addormenta sul divano, profondamente."], ["22:30", "corridoio", "La Befana dà la buonanotte a Elfa e Gesù («Vado a dormire»), poi passa dalla cucina e dall'ingresso: davanti allo studio sente il Krampus che prova il discorso. Esce in ascensore."], ["22:38", "fuori", "La Befana timbra al circolo (borsone, prova 1)."], ["22:45", "terrazzo", "Babbo Natale atterra. Il Krampus esce dallo studio e gli mostra il «Piano di successione»: lite. Nessuno la sente."], ["22:45", "camere", "(Zia) Dalla porta della sua camera la Signora guarda il terrazzo: c'è il Krampus, aspetta.", 1], ["22:50", "cucina", "Babbo Natale entra dal salotto (il Sole dorme) e va dritto in cucina: apre tutti gli sportelli in cerca di latte e biscotti. Il Krampus torna nello studio a finire la presentazione per un cliente."], ["22:53", "cucina", "Il Grinch sente il baccano dal bagno e va in cucina dal corridoio: gli offre la teglia dei suoi biscotti e versa due bicchieri di latte intero. Babbo Natale si lamenta del Krampus."], ["22:55", "terrazzo", "(Zia) Terrazzo libero: la Signora esce con Sansa e taglia le redini della slitta (prova 9). Poi torna a letto.", 1], ["23:15", "corridoio", "Il Grinch corre in bagno e nel corridoio incrocia l'Elfa: «Vado a farmi la doccia!» (la sente anche Gesù). Ci resta fino a mezzanotte."], ["23:15", "cucina", "L'Elfa va al suo appuntamento con Babbo Natale: le renne non lo reggono più. Piano alimentare in cambio dell'annullamento del trasferimento in Toscana; misure, allergie e una banana al posto dei biscotti. Lui butta la buccia per terra."], ["23:30", "cucina", "Ora scritta sulla scheda nutrizionale (prova 3)."], ["23:35", "camere", "L'Elfa torna in camera e dice a Gesù: «Babbo Natale ha annullato il trasferimento, me l'ha appena detto in cucina!». Restano a Roma; si addormenta."], ["23:37", "studio", "Il Krampus manda la mail «Riorganizzazione» (prova 5)."], ["23:40", "cucina", "Il Sole si sveglia, sente Babbo Natale in cucina e va a spiegargli la vera storia del Natale. Il Krampus li sente dallo studio."], ["23:43", "cucina", "Il Sole chiede a Claude sul telefono e lo dimentica sul tavolo (prova 2)."], ["23:45", "camere", "Il Sole va a letto e vede che la Befana non c'è."], ["23:50", "cucina", "Gesù va in cucina a porgere l'altra guancia: biscotti a forma di pesce, il latte diventa vino."], ["23:51", "fuori", "La Befana esce dal circolo (timbro)."], ["23:52", "cucina", "«Buon compleanno!»: brindisi. Il Grinch sente tutto dal bagno."], ["23:53", "cucina", "Babbo Natale beve, tossisce e si accascia: shock allergico (referto: tra le 23:50 e le 23:58)."], ["23:55", "corridoio", "Gesù scappa nella camera delle sorelle e si sdraia accanto all'Elfa."], ["23:55", "camere", "(Zia) Dalla camera degli ospiti sente qualcuno entrare nella camera accanto; Sansa ringhia.", 1], ["23:59", "ingresso", "La Befana risale in ascensore e lascia il borsone dietro la porta (il Krampus lo sente dallo studio); Snoopy e Nana corrono dal salotto alla cucina, verso l'ingresso, abbaiando. In cucina vede la buccia, poi Babbo Natale."], ["00:00", "cucina", "Arrivano tutti. Il Grinch esce dal bagno per ultimo."]];
+
+const off={befana:[-7,-7],sole:[7,-7],elfo:[-7,7],grinch:[7,7],krampus:[0,-9],gesu:[9,0],zia:[-9,0],babbo:[0,0]};
+const BN={n:"Babbo Natale",c:"#e03a3a",l:"BN"};
+const END=165,SPEED=1;
+const now=()=>{const a=S.anim;if(!a)return 0;return a.p!=null?a.p:Math.min(END,(Date.now()-a.s)/1000*SPEED)};
+function map(){
+ let s=plan([]).replace(/<g><circle[\s\S]*?<\/g>/g,"");
+ s=s.replace('<g transform="translate(160,326) scale(.4)">','<g data-a="body" transform="translate(160,326) scale(.4)">');
+ s=s.replace('<path d="M372 398','<path data-a="buccia" d="M372 398');
+ s=s.replace('<g transform="translate(232,52)">','<g data-a="sl" transform="translate(232,52)">').replace('<path d="M352 80 L420 86','<path data-a="sl" d="M352 80 L420 86');
+ s=s.replace('<g transform="translate(400,96)">','<g data-a="sl" transform="translate(400,96)">').replace('<g transform="translate(482,96)">','<g data-a="sl" transform="translate(482,96)">');
+ s=s.replace(/<svg class="plan" viewBox="0 0 640 430"[^>]*>/,'<svg class="plan" viewBox="0 0 740 430" role="img" aria-label="La piantina con i personaggi che si muovono durante la notte">');
+ s=s.replace('<rect width="640" height="430" fill="#2a0f15"/>','<rect width="740" height="430" fill="#2a0f15"/><rect x="648" y="272" width="84" height="144" rx="6" fill="none" stroke="#806b66" stroke-dasharray="5 5"/><text x="660" y="296" fill="#d4c2b2" font-size="13" font-weight="800" font-family="Inter">FUORI</text><text x="660" y="312" fill="#d4c2b2" font-size="11" font-family="Inter">il circolo</text>');
+ return s.replace(/<\/svg>$/,'<path data-a="cut" d="M352 76 l10 -6 M352 76 l10 6" stroke="#ff6b5e" stroke-width="3" opacity="0"/><g data-a="tok"></g></svg>');
+}
+function frame(){
+ const box=document.getElementById("anim");if(!box)return;
+ const t=now(),zia=!!S.zia;
+ const roles=R.concat(["babbo"]);
+ const tok=roles.map(r=>{let[x,y]=pos(r,t);const s=st(r,t);if(r==="babbo"&&(s==="morto"||y<0))return"";const o=off[r]||[0,0];x+=o[0]*0.4;y+=o[1]*0.4;const c=r==="babbo"?BN:C[r];const L=c.l.length>1?11:13;
+  return `<g transform="translate(${x.toFixed(1)},${y.toFixed(1)})" opacity="${s==="dorme"?0.6:1}"><circle r="${r==="babbo"?15:13}" fill="${c.c}" stroke="#fff" stroke-width="2"/><text y="5" text-anchor="middle" font-size="${L}" font-weight="800" font-family="Inter" fill="#fff">${esc(c.l)}</text>${s?`<text y="${r==="babbo"?-19:-17}" text-anchor="middle" font-size="11" font-weight="700" font-family="Inter" fill="#f7efe3">${esc(s)}</text>`:""}${r==="zia"?`<circle cx="14" cy="10" r="5" fill="#ff9a3c" stroke="#fff"/>`:""}</g>`}).join("");
+ const dogs=["snoopy","nana"].map((d,i)=>{const[x,y]=pos(d,t);return `<circle cx="${x}" cy="${y}" r="6" fill="${i?"#8a5a2b":"#fff"}"/>`}).join("")+(t>=T("23:59")&&t<T("00:01")?(()=>{const[x,y]=pos("snoopy",t);return `<text x="${x-14}" y="${y-12}" font-size="12" font-weight="800" fill="#f2c14e" font-family="Inter">BAU!</text>`})():"");
+ const q=k=>box.querySelectorAll(`[data-a="${k}"]`);
+ q("tok").forEach(g=>g.innerHTML=dogs+tok);
+ q("sl").forEach(e=>e.style.opacity=t>=T("22:45")?1:0);
+ q("body").forEach(e=>e.style.opacity=t>=T("23:53")?1:0);
+ q("buccia").forEach(e=>e.style.opacity=t>=T("23:20")?1:0);
+ q("cut").forEach(e=>e.style.opacity=zia&&t>=T("22:57")?1:0);
+ const ck=document.querySelector("[data-a=clock]");if(ck)ck.textContent=fmt(t);
+ const evs=EV.filter(e=>!e[3]||zia);let cur=null;evs.forEach(e=>{if(T(e[0])<=t+1e-6)cur=e});
+ const cap=document.querySelector("[data-a=cap]");if(cap){const tx=cur?cur[2]:"";if(cap.dataset.v!==tx){cap.dataset.v=tx;cap.textContent=tx}}
+ const pb=document.querySelector("#aplay");if(pb){const lab=S.anim&&S.anim.p==null&&t<END?"Pausa":"Play";if(pb.textContent!==lab)pb.textContent=lab}
+}
+function play(){const t=now();if(S.anim&&S.anim.p==null&&t<END)S.anim={s:S.anim.s,p:t};else S.anim={s:Date.now()-(t>=END?0:t)*1000/SPEED,p:null};render()}
+function rew(){S.anim={s:Date.now(),p:null};render()}
+(function loop(){try{frame()}catch(e){}requestAnimationFrame(loop)})();
+return {map,frame,play,rew};
+})();
 function render(){
  syncR();
  if(tick){clearInterval(tick);tick=null}
@@ -718,7 +785,7 @@ function bind(){
  if(ph===4)$$("[data-fv]").forEach(x=>x.onchange=()=>{S.first[x.dataset.fv]=x.value;render()});
  if(ph===6)$$("[data-v]").forEach(s=>s.onchange=()=>{const r=s.dataset.v;S.votes[r]={...(S.votes[r]||{}),[s.dataset.f]:s.value};save()});
  if(ph===7)$$("[data-o]").forEach(c=>c.onchange=()=>{const r=c.dataset.o;S.obj[r]=S.obj[r]||[false,false];S.obj[r][+c.dataset.i]=c.checked;save()});
- if(ph===8){const b=$("#rev");if(b)b.onclick=()=>{S.rev=true;render()}}
+ if(ph===8){const b=$("#rev");if(b)b.onclick=()=>{S.rev=true;S.anim={s:Date.now(),p:null};render()};const ap=$("#aplay");if(ap)ap.onclick=()=>ANIM.play();const ar=$("#arew");if(ar)ar.onclick=()=>ANIM.rew();ANIM.frame()}
  if(ph===9){const b=$("#zb");if(b)b.onclick=()=>{S.zombie=true;render()}}
  if(ph===10)$$("[data-aw]").forEach(s=>s.onchange=()=>{S.awards[s.dataset.aw]=s.value;render()});
 }
