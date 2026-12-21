@@ -165,9 +165,9 @@ const C = {
   seg:"Sono stato io. Ma non volevo. Finita la cena ho aiutato a pulire, poi sono stato in camera con Carola. Alle 23:20 mi ha sussurrato: «Vado a mangiarmi una banana, non dirlo a nessuno». Non lo dirò mai: le sono devoto. Alle 23:35 è tornata e mi ha raccontato della dieta: Babbo Natale era in cucina, e a mezzanotte sarebbe ripartito. Alle 23:40 lei si è addormentata. Alle 23:50 mi sono alzato: tra dieci minuti era il mio compleanno, e sono andato a porgere l'altra guancia. Fare pace, una volta per tutte: avevo le migliori intenzioni. L'ho trovato in cucina che cercava altri biscotti (ma non era a dieta?). Gli ho detto: «Sarebbe il mio compleanno, la festa era mia. Ma non c'è problema: i biscotti te li moltiplico io». Sono un po' arrugginito: i biscotti si sono moltiplicati, ma tutti a forma di pesce. E per sbaglio il latte è diventato vino. Lui ha alzato il bicchiere («Buon compleanno!») e ha bevuto prima che potessi fermarlo. Ha cominciato a tossire e si è accasciato a terra, senza un lamento. Io non sapevo niente di allergie. Sono scappato in camera e mi sono sdraiato accanto a Carola, che dormiva ancora. Nessuno deve saperlo.",
   ob:["Devo farmi fare gli auguri di compleanno da qualcuno.", "Devo far accusare il Grinch o il Krampus da almeno due persone."]},
  zia:{n:"La Regina di Halloween",p:"Zia",c:"#d9822b",l:"H",
-  pres:"Sono la Regina di Halloween. Il 31 ottobre è mio: zucche, scheletri, dolcetto o scherzetto. Sì, sono la sorella del Sole Invitto: in famiglia ognuno ha la sua festa, e qualcuno gliel'ha rubata. Sono socievolissima, parlo con tutti e conosco tutti: se state male, ho il medico giusto per voi, anche per i fantasmi. Viaggio con Sansa, la mia bassotta fantasma, con il naso a zucca che si illumina al buio.",
-  chi:"Regina di Halloween e sorella del Sole Invitto. Socievolissima, conosce tutti, e per ogni malanno ha il medico giusto. Viaggia con Sansa, una bassotta fantasma con il naso a zucca che si illumina al buio.",
-  mov:"Ogni anno, il 1° novembre, i negozi buttano via le mie zucche e accendono le sue lucine. Mi ruba due mesi di festa, e i bambini si dimenticano di me in una notte. Halloween mi annoia: quest'anno il Natale lo faccio io.",
+  pres:"Sono la Regina di Halloween. Il 31 ottobre è mio: zucche, scheletri, feste, dolcetti e scherzetti. Sì, sono la sorella del Sole Invitto: nella nostra famiglia ognuno ha la sua festa pagana. È una vergogna che lui si sia fatto rubare la sua! Sono socievolissima, parlo con tutti e conosco tutti, vivi e morti. Sansa, la mia bassotta fantasma, è la mia complice in tutto: ha il nasino a zucca che si illumina al buio.",
+  chi:"Regina di Halloween e sorella del Sole Invitto: in famiglia ognuno ha la sua festa pagana. Socievolissima, parla con tutti e conosce tutti, vivi e morti. La sua complice in tutto è Sansa, una bassotta fantasma con il nasino a zucca che si illumina al buio.",
+  mov:"Ogni anno, il 1° novembre, i negozi buttano via le mie zucche e accendono le sue lucine. Quando il 25 dicembre era di mio fratello, almeno, si faceva un rito veloce e basta. Adesso la gente fa l'albero il primo novembre: le mie decorazioni finiscono in cantina e nessuno si guarda più dagli spiriti. Sembrano tutti posseduti, e sempre dallo stesso: lo spirito natalizio. È una cospirazione, e dietro c'è lui. Quest'anno il Natale lo faccio io.",
   ali:"Dopo cena sono andata a letto presto con Sansa, nella camera degli ospiti. Non ho visto nessuno.",
   seg:"Sono venuta a cena per rapire Babbo Natale e prendermi la festa. Sapevo che prima di partire doveva vedere il Krampus per farsi dare la rotta, e che a mezzanotte sarebbe partito per il giro. Alle 22:45 ero nascosta dietro la porta del terrazzo, con il sacco pronto. Ma l'incontro è finito male: lui è rientrato in casa infuriato ed è passato in salotto, dove c'era mio fratello sul divano, e io non mi sono mossa. Da lì in poi la cucina è stata un porto di mare. Allora ho deciso di aspettarlo all'ultimo momento, sulla strada per la slitta: alle 23:50 ero appostata con Sansa, al buio, nel corridoio. Non è mai arrivato. A mezzanotte, quando i cani hanno abbaiato, ho nascosto il sacco sotto il letto degli ospiti e sono arrivata in cucina come se mi fossi appena svegliata.",
   ob:["Devo far dire a qualcuno «dolcetto o scherzetto».", "Devo mostrare a tutti almeno una foto di Sansa."]}
@@ -195,7 +195,7 @@ const COVER = {
 const PV = [
  {t:"Il borsone del circolo",w:"nell'ingresso, dietro la porta",r:"befana"},
  {t:"Il telefono",w:"sul tavolo della cucina",r:"sole"},
- {t:"Il piano alimentare",w:"sul comodino, in camera",r:"elfo"},
+ {t:"Il piano alimentare",w:"sul comodino, nella camera delle sorelle",r:"elfo"},
  {t:"Il bagno",w:"in bagno",r:"grinch"},
  {t:"Il computer dello studio",w:"nello studio",r:"krampus"},
  {t:"La teglia dei biscotti",w:"sul piano della cucina",r:null},
@@ -529,9 +529,9 @@ function fresh(){return{v:3,code:newCode(),phase:0,ruolo:0,pres:0,ali:0,turn:0,q
 function save(){if(MODE==="g")return;const b=bodyOf(S);if(b!==lastBody){lastBody=b;S.ts=Date.now();publish()}store.set("babbo2-tv",S)}
 function plan(open){
  open=open||S.open;const op=i=>open.includes(i);
- const M=[[530,380,0],[300,300,1],[80,250,2],[110,388,3],[560,215,4],[455,396,5],[420,322,6],[440,222,7]];
+ const M=[[530,380,0],[300,300,1],[66,304,2],[86,392,3],[560,215,4],[455,396,5],[420,322,6],[440,222,7]];
  const lbl=(x,y,t)=>`<text x="${x}" y="${y}" fill="#f0d9c8" font-size="15" font-weight="800" font-family="Inter">${t}</text>`;
- return `<svg class="plan" viewBox="0 0 640 430" role="img" aria-label="Piantina della casa con le otto prove: terrazzo, salotto, cucina, studio, ingresso con ascensore, camere e bagno">
+ return `<svg class="plan" viewBox="0 0 640 430" role="img" aria-label="Piantina della casa con le otto prove: terrazzo, salotto, cucina, studio, ingresso con ascensore, corridoio, tre camere e bagno">
  <rect width="640" height="430" fill="#2a0f15"/>
  <rect x="150" y="14" width="330" height="118" rx="6" fill="#33402f"/>${lbl(164,38,"TERRAZZO")}
  <rect x="150" y="140" width="330" height="124" rx="6" fill="#3a1a20"/>${lbl(164,164,"SALOTTO")}
@@ -543,8 +543,11 @@ function plan(open){
  <rect x="488" y="140" width="140" height="124" rx="6" fill="#3a1a20"/>${lbl(500,164,"STUDIO")}
  <rect x="488" y="272" width="140" height="144" rx="6" fill="#3a1a20"/>${lbl(500,296,"INGRESSO")}
  <rect x="572" y="310" width="44" height="60" rx="4" fill="#12050a" stroke="#806b66"/><text x="560" y="388" fill="#d4c2b2" font-size="12" font-family="Inter">ascensore</text>
- <rect x="14" y="140" width="128" height="200" rx="6" fill="#3a1a20"/>${lbl(26,164,"CAMERE")}
- <rect x="14" y="348" width="128" height="68" rx="6" fill="#3a1a20"/>${lbl(24,370,"BAGNO")}
+  <rect x="14" y="14" width="104" height="98" rx="6" fill="#3a1a20"/><text x="22" y="33" fill="#f0d9c8" font-size="11" font-weight="800" font-family="Inter">CAMERA</text><text x="22" y="47" fill="#f0d9c8" font-size="11" font-weight="800" font-family="Inter">DEGLI OSPITI</text>
+ <rect x="14" y="120" width="104" height="102" rx="6" fill="#3a1a20"/><text x="22" y="139" fill="#f0d9c8" font-size="11" font-weight="800" font-family="Inter">CAMERA DI</text><text x="22" y="153" fill="#f0d9c8" font-size="11" font-weight="800" font-family="Inter">MAMMA E PAPÀ</text>
+ <rect x="14" y="230" width="104" height="110" rx="6" fill="#3a1a20"/><text x="22" y="249" fill="#f0d9c8" font-size="11" font-weight="800" font-family="Inter">CAMERA DELLE</text><text x="22" y="263" fill="#f0d9c8" font-size="11" font-weight="800" font-family="Inter">SORELLE</text>
+ <rect x="14" y="348" width="104" height="68" rx="6" fill="#3a1a20"/>${lbl(24,370,"BAGNO")}
+ <rect x="124" y="14" width="20" height="402" rx="4" fill="#3a1a20"/><text transform="translate(139,290) rotate(-90)" fill="#d4c2b2" font-size="11" font-weight="800" letter-spacing="2" font-family="Inter">CORRIDOIO</text>
  <rect x="290" y="130" width="50" height="12" fill="#f2c14e" opacity=".6"/>
  ${M.map(([x,y,i])=>`<g><circle cx="${x}" cy="${y}" r="22" fill="${op(i)?"#f2c14e":"#12050a"}" stroke="#f2c14e" stroke-width="3"/><text x="${x}" y="${y+7}" text-anchor="middle" font-size="20" font-weight="800" font-family="Inter" fill="${op(i)?"#2a0d12":"#f2c14e"}">${i+1}</text>${op(i)?"":`<rect x="${x+10}" y="${y-24}" width="16" height="13" rx="2" fill="#f2c14e"/><path d="M${x+13} ${y-24} v-4 a5 5 0 0 1 10 0 v4" fill="none" stroke="#f2c14e" stroke-width="2.5"/>`}</g>`).join("")}
  </svg>`;
