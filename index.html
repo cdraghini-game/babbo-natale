@@ -420,7 +420,7 @@ const SCRIPT=[
 ];
 const PEGNO="Prova a completare le tue missioni senza farti notare. Se qualcuno ti accusa di una missione e indovina, giri la carta: non vale più. Se sbaglia, è lui a girare la sua carta del movente.";
 const RULES=[
- ["Le carte", "Hai sette carte. «Il personaggio» sta scoperta sul tavolo: la leggi ad alta voce all'inizio, con il tuo alibi. Le altre restano coperte davanti a te: innocente o assassino, movente, segreto, «Ho visto» e due missioni. Ogni carta si piega a metà: quando è coperta, si vede solo il lato con il tuo personaggio."],
+ ["Le carte", "Hai otto carte. «Il personaggio» e «Il mio alibi» stanno scoperte sul tavolo: le leggi ad alta voce all'inizio. Le altre restano coperte davanti a te: innocente o assassino, movente, segreto, «Ho visto» e due missioni. Ogni carta si piega a metà: quando è coperta, si vede solo il lato con il tuo personaggio."],
  ["Il telefono", "Inquadri il QR sulla TV e scegli il tuo nome. Sul telefono trovi la scaletta della serata, le prove aperte e le carte girate. Lì voti, di nascosto, il primo sospetto e l'accusa finale."],
  ["La piantina e le buste", "Sul tavolo ci sono la piantina della casa e otto buste chiuse, una per prova. Quando si apre una prova, chi l'ha aperta prende la busta con quel numero e la legge ad alta voce; poi la busta resta aperta sul tavolo, per tutti."],
  ["Presentazioni e primo sospetto", "A turno, ognuno legge la carta «Il personaggio»: chi è e il suo alibi. Quando hanno parlato tutti, ognuno vota sul telefono chi gli sembra più sospetto."],
@@ -441,11 +441,12 @@ function stampa(){
  const front=(r,kind,body,foot)=>`<div class="cf" style="--c:${C[r].c}"><div class="chd">${icoP(r,28)}<div><div class="pp">${esc(C[r].p)}</div><b>${esc(C[r].n)}</b></div><span class="k">${kind}</span></div>${body}${foot?`<p class="sm">${foot}</p>`:""}</div>`;
  const fold=(r,kind,body,foot,tall)=>`<div class="fold cfold ${tall?"tall":""}">${front(r,kind,body,foot)}${back(r,kind)}</div>`;
  const page=r=>{const c=C[r],k=r===CULPRIT;
-  const f=[fold(r,"Il personaggio",`<p>${esc(c.pres)}</p><p class="ty"><b>Il mio alibi:</b> ${esc(c.ali)}</p>`,"Questa carta sta scoperta sul tavolo."),
+  const f=[fold(r,"Il personaggio",`<p>${esc(c.pres)}</p>`,"Questa carta sta scoperta sul tavolo."),
+   fold(r,"Il mio alibi",`<p class="ty ali">${esc(c.ali)}</p>`,"È quello che racconto a tutti. Sta scoperta sul tavolo."),
    fold(r,"Innocente o assassino?",k?`<p class="big">Sono io l'assassino.</p><p>${esc(KTRUTH)}</p>`:`<p class="big">Sono innocente.</p><p>Ma ho un segreto da nascondere, e tutti sospetteranno di me. Devo scoprire chi è stato e con quale arma.</p>`,"Non si gira mai."),
    fold(r,"Il movente",`<p>${esc(c.mov)}</p>`,"Se sbaglio una risposta posso girare questa carta."),
-   fold(r,"Ho visto",`<p>${esc(VIS[r])}</p>`,"Quello che ho visto o sentito quella sera."),
-   ...c.ob.map((o,i)=>fold(r,"Missione "+(i+1),`<p class="big2">${esc(o)}</p>`,"Vale 2 punti. Se qualcuno la indovina, la giro e non vale più."))];
+   ...c.ob.map((o,i)=>fold(r,"Missione "+(i+1),`<p class="big2">${esc(o)}</p>`,"Vale 2 punti. Se qualcuno la indovina, la giro e non vale più.")),
+   fold(r,"Ho visto",`<p>${esc(VIS[r])}</p>`,"Quello che ho visto o sentito quella sera.")];
   let o="";for(let i=0;i<f.length;i+=2)o+=`<section class="sheet pvs">${f[i]}${f[i+1]||"<div></div>"}</section>`;
   o+=`<section class="sheet pvs one">${fold(r,"Il segreto",`<p>${esc(segCtx(r))}</p><ol class="tl">${segRows(r).map(([h,w,x])=>`<li><span>${h}</span><div><i>${esc(w)}</i> ${esc(x)}</div></li>`).join("")}</ol>`,"Se devo girare questa carta, perdo 2 punti.",1)}</section>`;
   return o};
@@ -465,7 +466,7 @@ function stampa(){
  .pb .sm{font-size:8pt;color:#666;margin-top:auto}
  .cfold .cf{padding:6mm 6.5mm;display:flex;flex-direction:column;gap:3mm;font:10.4pt/1.45 Inter,sans-serif;overflow:hidden}
  .cf .chd{display:flex;gap:3mm;align-items:center;border-bottom:2px solid var(--c);padding-bottom:2mm}.cf .chd b{font:400 14pt/1.1 "DM Serif Display",serif;color:var(--c)}.cf .pp{font-size:8pt;color:#666;font-weight:800}.cf .k{margin-left:auto;font-size:7.5pt;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:var(--c);text-align:right;max-width:28mm}
- .cf .big{font:400 19pt/1.15 "DM Serif Display",serif;color:var(--c)}.cf .big2{font-size:13pt;line-height:1.45}.cf .ty{font:9.6pt/1.45 "Special Elite",monospace}.cf .sm{font-size:8pt;color:#666;margin-top:auto}
+ .cf .big{font:400 19pt/1.15 "DM Serif Display",serif;color:var(--c)}.cf .big2{font-size:13pt;line-height:1.45}.cf .ty{font:9.6pt/1.45 "Special Elite",monospace}.cf .ty.ali{font-size:12.5pt;line-height:1.5}.cf .sm{font-size:8pt;color:#666;margin-top:auto}
  .cfold .cb{border-left:1px dotted #bbb;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4mm;padding:8mm;text-align:center;background:color-mix(in srgb,var(--c) 7%,#fff)}
  .cb .bi{width:62mm;height:62mm}.cb b{font:400 21pt/1.1 "DM Serif Display",serif;color:var(--c)}.cb .cp{font:800 15pt Inter,sans-serif;color:#444}.cb .ck{font-size:8pt;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:#999}
  .sheet.pvs.one{grid-template-rows:1fr}.cfold.tall{height:279mm}.cfold.tall .cf{font-size:10.2pt;gap:3mm}
