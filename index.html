@@ -200,7 +200,7 @@ const PV = [
  {t:"Il bagno",w:"in bagno",r:null},
  {t:"Il computer dello studio",w:"nello studio",r:"krampus"},
  {t:"La teglia dei biscotti",w:"sul piano della cucina",r:"grinch"},
- {t:"Il bicchiere e il piatto",w:"accanto al corpo",r:"gesu"},
+ {t:"Il bicchiere e il piatto",w:"sul tavolo, vicino al corpo",r:"gesu"},
  {t:"Il referto dell'autopsia",w:"lo portano Snoopy e Nana",r:null},
  {t:"La slitta",w:"sul terrazzo",r:"zia"}
 ];
@@ -586,7 +586,7 @@ function fresh(){return{v:3,code:newCode(),phase:0,ruolo:0,pres:0,ali:0,turn:0,q
 function save(){if(MODE==="g")return;const b=bodyOf(S);if(b!==lastBody){lastBody=b;S.ts=Date.now();publish()}store.set("babbo2-tv",S)}
 function plan(open,pick){
  open=open||S.open;pick=pick||[];const op=i=>open.includes(i);
- const M=[[530,380,0],[300,300,1],[66,190,2],[86,392,3],[560,215,4],[455,396,5],[420,322,6],[440,222,7],[292,86,8]].filter(m=>m[2]<NPV()&&pvVis(m[2],open));
+ const M=[[530,380,0],[390,322,1],[66,190,2],[86,392,3],[560,215,4],[250,312,5],[446,322,6],[440,222,7],[292,86,8]].filter(m=>m[2]<NPV()&&pvVis(m[2],open));
  const lbl=(x,y,t)=>`<text x="${x}" y="${y}" fill="#f0d9c8" font-size="15" font-weight="800" font-family="Inter">${t}</text>`;
  return `<svg class="plan" viewBox="0 0 640 430" role="img" aria-label="Piantina della casa con le prove: terrazzo, salotto, cucina, studio, ingresso con ascensore, corridoio, tre camere e bagno">
  <rect width="640" height="430" fill="#2a0f15"/>
@@ -594,8 +594,8 @@ function plan(open,pick){
  <rect x="150" y="140" width="330" height="124" rx="6" fill="#3a1a20"/>${lbl(164,164,"SALOTTO")}
  <rect x="170" y="190" width="170" height="28" rx="8" fill="#6d2a33"/><ellipse cx="420" cy="236" rx="30" ry="16" fill="#6d2a33"/><text x="402" y="258" fill="#f0d9c8" font-size="12" font-family="Inter">cuccia</text><text x="196" y="209" fill="#f0d9c8" font-size="13" font-family="Inter">divano</text>
  <rect x="150" y="272" width="330" height="144" rx="6" fill="#4a1a22"/>${lbl(164,296,"CUCINA")}
- <rect x="380" y="300" width="84" height="44" rx="6" fill="#6d2a33"/><text x="404" y="358" fill="#f0d9c8" font-size="12" font-family="Inter">tavolo</text>
- <g transform="translate(160,326) scale(.4)">${DEADG}</g>
+ <rect x="156" y="304" width="150" height="16" rx="4" fill="#6d2a33"/><text x="160" y="336" fill="#f0d9c8" font-size="12" font-family="Inter">piano</text><rect x="360" y="296" width="112" height="54" rx="6" fill="#6d2a33"/><text x="398" y="290" fill="#f0d9c8" font-size="12" font-family="Inter">tavolo</text>
+ <g transform="translate(262,326) scale(.4)">${DEADG}</g>
  
  <rect x="488" y="140" width="140" height="124" rx="6" fill="#3a1a20"/>${lbl(500,164,"STUDIO")}
  <rect x="488" y="272" width="140" height="144" rx="6" fill="#3a1a20"/>${lbl(500,296,"INGRESSO")}
@@ -786,7 +786,7 @@ const now=()=>{const a=S.anim;if(!a)return 0;return a.p!=null?a.p:Math.min(END,(
 function speed(v){const t=now();const a=S.anim||{p:null};S.anim=a.p!=null?{s:Date.now(),p:t,v}:{s:Date.now()-t*1000/v,p:null,v};render()}
 function map(){
  let s=plan([]).replace(/<g><circle[\s\S]*?<\/g>/g,"");
- s=s.replace('<g transform="translate(160,326) scale(.4)">','<g data-a="body" transform="translate(160,326) scale(.4)">');
+ s=s.replace('<g transform="translate(262,326) scale(.4)">','<g data-a="body" transform="translate(262,326) scale(.4)">');
  s=s.replace('<path d="M372 398','<path data-a="buccia" d="M372 398');
  s=s.replace('<g transform="translate(232,52)">','<g data-a="sl" transform="translate(232,52)">').replace('<path d="M352 80 L420 86','<path data-a="sl" d="M352 80 L420 86');
  s=s.replace('<g transform="translate(400,96)">','<g data-a="sl" transform="translate(400,96)">').replace('<g transform="translate(482,96)">','<g data-a="sl" transform="translate(482,96)">');
