@@ -477,7 +477,7 @@ function stampa(){
   o+=`<section class="sheet pvs one">${fold(r,"La mia notte",`<p class="sm" style="margin:0 0 2mm">Quello che ho fatto davvero, ora per ora.</p><p>${esc(segCtx(r))}</p><ol class="tl">${segRows(r).map(([h,w,x])=>`<li><span>${h}</span><div><i>${esc(w)}</i> ${esc(x)}</div></li>`).join("")}</ol>`,"Se devo girare questa carta, perdo 2 punti.",1)}</section>`;
   return o};
  const lite=plan([]).replace(/#2a0f15/g,"#fff").replace(/#33402f/g,"#e3ecd9").replace(/#3a1a20|#4a1a22/g,"#f3e9df").replace(/#6d2a33/g,"#e0c9bb").replace(/#f0d9c8/g,"#5e1220").replace(/#d4c2b2/g,"#5e1220").replace(/#12050a/g,"#fff").replace(/#806b66/g,"#5e1220").replace(/#f7efe3/g,"#5e1220").replace(/#f2c14e/g,"#b07a10");
- const mapPage=`<section class="sheet"><header><div><div class="pp">La scena del crimine</div><h1>La piantina</h1></div></header><div class="map">${lite}</div><ol class="pvl">${PV.slice(0,NPV()).map((p,i)=>i===AUT?"":`<li>${esc(p.w)}</li>`).join("")}</ol><p class="sm">Le prove si aprono solo quando lo dice la TV.</p></section>`;
+ const mapPage=`<section class="sheet land"><header><div><div class="pp">La scena del crimine</div><h1>La piantina</h1></div></header><div class="map">${lite}</div><ol class="pvl">${PV.slice(0,NPV()).map((p,i)=>i===AUT?"":`<li>${esc(p.w)}</li>`).join("")}</ol></section>`;
  const pvHead=i=>`<div class="pbh"><span class="pn">${pn(i)}</span><div><div class="pp">Prova ${pn(i)} · ${esc(PV[i].w)}</div><b>${esc(PV[i].t)}</b></div></div>`;
  const pvCard=i=>`<div class="fold"><div class="pb">${pvHead(i)}<div class="pim">${PIMG[i]}</div><p class="sm">Busta ${pn(i)} · da aprire solo quando lo dice la TV${i===AUT?". Questa la tiene la regia: non va sul tavolo":""}</p></div><div class="pb">${pvHead(i)}<p>${esc(pvText(i))}</p><p class="sm">Retro della prova ${pn(i)}</p></div></div>`;
  const notte=r=>`<div class="nt" style="--c:${C[r].c}"><div class="chd">${icoP(r,34)}<div><div class="pp">${esc(C[r].p)} · solo per te</div><b>${esc(C[r].n)}: la mia notte</b></div></div><ol>${ORARI[r].map(([h,w,x])=>`<li><span>${h}</span><div><i>${esc(w)}</i> ${esc(x)}</div></li>`).join("")}</ol><p class="sm">È la verità: tienila coperta. Agli altri racconti il tuo alibi.</p></div>`;
@@ -507,7 +507,7 @@ function stampa(){
  .sheet header{display:flex;gap:16px;align-items:center;border-bottom:3px solid #5e1220;padding-bottom:4mm}
  .sheet h1{font:400 30pt/1 "DM Serif Display",serif;color:#5e1220;margin:0}.sheet .pp{font-weight:800;font-size:13pt;color:#555}
  .sheet p{margin:0}
- .rules ol{font-size:12.5pt}.rules li{margin-bottom:4mm}.rules li b{color:#5e1220}
+ .rules ol{font-size:11.6pt;line-height:1.4;margin:0;padding-left:6mm}.rules li{margin-bottom:3mm}.rules li b{color:#5e1220}
  .sheet.cards{display:grid;grid-template-columns:1fr 1fr;align-content:start;gap:0;padding:9mm 8mm}
  .cd{border:1px dashed #999;padding:3.5mm 5mm;display:flex;flex-direction:column;gap:2mm;overflow:hidden;font:9.6pt/1.4 Inter,sans-serif}
  .cd.w{grid-column:1/-1}.sheet.cards{grid-template-rows:auto auto 1fr auto auto;align-content:stretch}.h3{min-height:0}
@@ -518,8 +518,10 @@ function stampa(){
  .cd .big{font:400 16pt/1.1 "DM Serif Display",serif;color:var(--c)}
  .cd .ty{font-family:"Special Elite",monospace}.cd .xs{font-size:8.3pt;line-height:1.3}.cd .sm{font-size:8pt;color:#666;margin-top:auto}
  @page{size:A4;margin:0}
- @media print{html,body{background:#fff!important}.pbar{display:none}.sheets{background:#fff;padding:0}.sheet{margin:0;box-shadow:none;break-after:page;min-height:auto;height:296mm;overflow:hidden}.sheet:last-child{break-after:auto}}
- </style><div class="pbar"><b>Carte da stampare</b><span>Regole, piantina, una pagina di carte per ogni giocatore e quattro pagine di prove. Ritaglia lungo le linee tratteggiate; ogni prova si piega a metà (immagine davanti, descrizione dietro) e va nella sua busta.</span><label style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="zz" ${S.zia?"checked":""} style="width:20px;height:20px;min-height:0"> Con la zia</label><button id="pr">Stampa</button><button class="ghost" id="px" style="color:#fff;border-color:#fff">Torna al gioco</button></div>
+ @page land{size:A4 landscape;margin:0}
+ .sheet.land{page:land;width:297mm;min-height:210mm;padding:8mm 12mm;gap:2mm}.sheet.land header{padding-bottom:1.5mm}.sheet.land header h1{font-size:20pt}.land .map{display:flex;justify-content:center}.land .map svg{width:auto;height:158mm;max-width:100%}.land .pvl{columns:4;font-size:9.5pt;margin:0 0 0 5mm}
+ @media print{html,body{background:#fff!important}.pbar{display:none}.sheets{background:#fff;padding:0}.sheet{margin:0;box-shadow:none;break-after:page;min-height:auto;height:296mm;overflow:hidden}.sheet:last-child{break-after:auto}.sheet.land{height:209mm}}
+ </style><div class="pbar"><b>Carte da stampare</b><span>Stampa a colori, solo fronte, al 100%, con la grafica di sfondo attiva. Regole, piantina (in orizzontale), cinque fogli di carte per ogni giocatore e i fogli delle prove. Ritaglia lungo le linee tratteggiate e piega ogni carta a metà.</span><label style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="zz" ${S.zia?"checked":""} style="width:20px;height:20px;min-height:0"> Con la zia</label><button id="pr">Stampa</button><button class="ghost" id="px" style="color:#fff;border-color:#fff">Torna al gioco</button></div>
  <div class="sheets"><section class="sheet rules"><header><div><div class="pp">Le regole</div><h1>Chi ha ucciso Babbo Natale?</h1></div></header><ol>${RULES.map(([t,x])=>`<li><b>${esc(t)}.</b> ${esc(x)}</li>`).join("")}</ol></section>${mapPage}${R.map(page).join("")}${pvPages}</div>`;
  $("#pr").onclick=()=>print();$("#zz").onchange=e=>{S.zia=e.target.checked;save();stampa()};$("#px").onclick=()=>{document.body.style.background="";location.hash=""};
 }
