@@ -406,12 +406,12 @@ function updateView(code,list,qs){
 
 /* ================= REGIA ================= */
 const SCRIPT=[
- ["Preparazione", "Apri la pagina sulla TV e inquadra con il telefono il QR della regia: da qui comandi la TV. Sul tavolo: la piantina e le otto buste chiuse, ciascuna con il suo numero. Questa regia è solo tua."],
+ ["Preparazione", "Apri la pagina sulla TV e inquadra con il telefono il QR della regia: da qui comandi la TV. Sul tavolo: la piantina e le buste chiuse delle prove (otto, nove se gioca la zia), ciascuna con il suo numero. Questa regia è solo tua."],
  ["Il delitto", "Leggi l'introduzione ad alta voce e mostra la scena del crimine. Poi spiega le regole a voce (e lascia il foglio con le regole sul tavolo)."],
- ["I personaggi", "Dai a ognuno le sue sette carte. «Il personaggio» va scoperta sul tavolo, le altre restano coperte. Due minuti per leggerle in silenzio. Valerio è l'unico che trova scritto «Sono io l'assassino»: non deve far trapelare niente. Poi ognuno inquadra il QR sulla TV e sceglie il suo nome: sulla TV vedi chi si è collegato."],
- ["Presentazioni", "Uno alla volta, ognuno legge ad alta voce la carta «Il personaggio»: chi è e il suo alibi. Premi «Avanti» e sulla TV compare il personaggio con l'alibi. Domande utili: Epifania, a che ora ti sei addormentata? · Sole, cosa davano in TV? · Elfa, sei mai uscita dalla camera? · Grinch, com'era l'acqua della doccia? · Krampus, cosa hai fatturato? · Gesù, a che ora si è addormentata Carola?"],
- ["Primo sospetto", "Ognuno vota sul telefono, di nascosto, chi gli sembra più sospetto (4 punti a chi indovina subito l'assassino). Sulla TV si vede solo chi ha già votato. Se un telefono non va, fatti dire il voto all'orecchio e inseriscilo qui."],
- ["Le domande", "Una domanda a testa, a turno. Leggila ad alta voce e tocca la risposta che dà il giocatore (quella giusta ha il segno ✓, lo vedi solo tu). Giusta: sceglie una prova (la 8 per ultima), prende la busta con quel numero e la legge; quando sono aperte tutte, interroga qualcuno. Sbagliata: gira una sua carta a scelta tra movente, segreto e «Ho visto». Se una domanda non ti piace, «Cambia domanda». Ogni tanto lascia qualche minuto di discussione. Quando sono aperte tutte le prove, o quando lo decidi tu, passa all'accusa."],
+ ["I personaggi", "Dai a ognuno le sue otto carte. «Il personaggio» e «Il mio alibi» vanno scoperte sul tavolo, le altre restano coperte. Due minuti per leggerle in silenzio. Valerio è l'unico che trova scritto «Sono io l'assassino»: non deve far trapelare niente. Poi ognuno inquadra il QR sulla TV e sceglie il suo nome: sulla TV vedi chi si è collegato."],
+ ["Presentazioni", "Uno alla volta, ognuno legge ad alta voce «Il personaggio» e «Il mio alibi». Premi «Avanti» e sulla TV compare il personaggio con l'alibi. Domande utili: Epifania, a che ora ti sei addormentata? · Sole, cosa davano in TV? · Elfa, sei mai uscita dalla camera? · Grinch, com'era l'acqua della doccia? · Krampus, cosa hai fatturato? · Gesù, a che ora si è addormentata Carola?"],
+ ["Primo sospetto", "Ognuno vota sul telefono, di nascosto, chi gli sembra più sospetto (2 punti a chi indovina subito l'assassino). Sulla TV si vede solo chi ha già votato. Se un telefono non va, fatti dire il voto all'orecchio e inseriscilo qui."],
+ ["Le domande", "Una domanda a testa, a turno. Leggila ad alta voce e tocca la risposta che dà il giocatore (quella giusta ha il segno ✓, lo vedi solo tu). Giusta: sceglie se aprire una prova (la 8 per ultima) o interrogare qualcuno, che legge la carta così com'è, senza commenti. Sbagliata: gira una sua carta a scelta tra movente, segreto e «Ho visto». Se una domanda non ti piace, «Cambia domanda». Alla fine di ogni giro la TV fa partire da sola 3 minuti di discussione libera. Quando sono aperte tutte le prove, o quando lo decidi tu, passa all'accusa."],
  ["L'accusa", "Ognuno sceglie sul telefono, di nascosto, il colpevole; vota anche l'assassino. Sulla TV si vede solo chi ha già votato. Se un telefono non va, inserisci tu l'accusa qui."],
  ["Gli obiettivi", "Ognuno legge le sue missioni ancora coperte e dimostra di averle completate. Decidete insieme se valgono. Quelle girate non valgono."],
  ["La verità", "Premi «Rivela il colpevole»: sulla TV parte la notte del delitto, minuto per minuto, sulla piantina (puoi metterla in pausa o farla ripartire). Intanto leggi ad alta voce la ricostruzione e i segreti di tutti: li trovi qui, nei Comandi, sotto la TV."],
@@ -420,16 +420,19 @@ const SCRIPT=[
 ];
 const PEGNO="Prova a completare le tue missioni senza farti notare. Se qualcuno ti accusa di una missione e indovina, giri la carta: non vale più. Se sbaglia, è lui a girare la sua carta del movente.";
 const RULES=[
- ["Le carte", "Hai otto carte. «Il personaggio» e «Il mio alibi» stanno scoperte sul tavolo: le leggi ad alta voce all'inizio. Le altre restano coperte davanti a te: innocente o assassino, movente, segreto, «Ho visto» e due missioni. Ogni carta si piega a metà: quando è coperta, si vede solo il lato con il tuo personaggio."],
+ ["Lo scopo", "Babbo Natale è morto, e l'assassino è uno di voi. Lui lo sa, e farà di tutto per non farsi scoprire. Tutti gli altri devono scoprire chi è stato."],
+ ["Le carte", "Ognuno ha otto carte, piegate a metà. Scoperte sul tavolo: «Il personaggio» e «Il mio alibi». Coperte e solo per te: «Innocente o assassino» e le due missioni. Coperte, ma si possono girare: movente, segreto e «Ho visto»."],
  ["Il telefono", "Inquadri il QR sulla TV e scegli il tuo nome. Sul telefono trovi la scaletta della serata, le prove aperte e le carte girate. Lì voti, di nascosto, il primo sospetto e l'accusa finale."],
- ["La piantina e le buste", "Sul tavolo ci sono la piantina della casa e otto buste chiuse, una per prova. Quando si apre una prova, chi l'ha aperta prende la busta con quel numero e la legge ad alta voce; poi la busta resta aperta sul tavolo, per tutti."],
- ["Presentazioni e primo sospetto", "A turno, ognuno legge la carta «Il personaggio»: chi è e il suo alibi. Quando hanno parlato tutti, ognuno vota sul telefono chi gli sembra più sospetto."],
- ["Le domande", "A turno, ognuno risponde a una domanda. Risposta giusta: apri una prova. Quando sono aperte tutte, una risposta giusta serve a interrogare qualcuno: scegli la persona e una delle sue carte coperte (movente, segreto o «Ho visto»), e lei la gira e la legge ad alta voce."],
- ["Gli errori", "Risposta sbagliata: giri una delle tue carte, a scelta, e la leggi ad alta voce. Il movente può incriminarti. Il segreto ti costa 2 punti. «Ho visto» aiuta gli altri a indagare. Una carta girata resta girata."],
- ["Mentire", "A voce si può mentire, per coprire il proprio segreto. Le carte invece non mentono mai."],
+ ["Presentazioni e primo sospetto", "A turno, ognuno legge «Il personaggio» e «Il mio alibi». Quando hanno parlato tutti, ognuno vota sul telefono chi gli sembra più sospetto."],
+ ["Le domande", "A turno, ognuno risponde a una domanda. Risposta giusta: scegli tu se aprire una prova o interrogare qualcuno. Il referto (busta 8) si apre per ultimo. Risposta sbagliata: giri tu una delle tue carte, a scelta tra movente, segreto e «Ho visto», e la leggi ad alta voce."],
+ ["Le prove", "Chi apre una prova prende la busta con quel numero e la legge ad alta voce. Poi la busta resta aperta sul tavolo, per tutti."],
+ ["Gli interrogatori", "Chi interroga sceglie una persona e una sua carta coperta: movente, segreto o «Ho visto». Lei la gira e la legge ad alta voce, così com'è: niente commenti e niente spiegazioni. Una carta girata resta girata. Se è il segreto, costa 2 punti."],
+ ["La discussione", "Dopo ogni giro di domande, quando hanno risposto tutti una volta, ci sono 3 minuti di discussione. Lì si può dire quello che si vuole: chiedere, accusare, difendersi, mentire."],
+ ["Le carte non mentono", "A voce si può mentire, per coprire il proprio segreto. Una carta girata dice sempre la verità, ma non sempre tutta."],
  ["Le missioni", "Prova a completare le tue missioni senza farti notare. Se qualcuno ti accusa di una missione e indovina, giri la carta: non vale più. Se sbaglia, è lui a girare la sua carta del movente."],
  ["L'accusa", "Alla fine ognuno sceglie sul telefono, di nascosto, il colpevole. Vota anche l'assassino, per non farsi scoprire."],
- ["I punti", "Primo sospetto giusto: 4. Ogni risposta giusta: 1. Colpevole giusto nell'accusa: 3. Ogni missione completata: 2. Segreto girato: meno 2. L'assassino prende 1 punto per ogni persona che non sospetta di lui: sia nel primo sospetto, sia nell'accusa finale."]
+ ["Come si risolve", "Ricostruite ora per ora chi era dove. Confrontate gli alibi con le prove e con quello che hanno visto gli altri. Attenzione: tutti hanno qualcosa da nascondere, e chi mente non è per forza l'assassino."],
+ ["I punti", "Accusa giusta: 5. Primo sospetto giusto: 2. Ogni risposta giusta: 1. Ogni missione completata: 2. Segreto girato: meno 2. L'assassino prende 1 punto per ogni persona che non lo accusa: sia nel primo sospetto, sia nell'accusa finale."]
 ];
 function stampa(){
  syncR();
@@ -521,8 +524,8 @@ function gView(){
  const r=me.r,c=C[r];let act="";
  const wait=pend&&pend.k===ph?`<p class="muted" style="margin:10px 0 0">Invio in corso… Se non succede niente, riprova.</p>`:"";
  if(!linked)act=`<section><p style="margin:0">Collegamento alla TV…</p></section>`;
- else if(ph===4){const v=S.first?.[r];act=v?`<section style="border:2px solid var(--gold)"><h3>Il tuo primo sospetto</h3><p style="margin:0"><b>${esc(C[v].n)}</b> (${esc(C[v].p)}). Non dirlo a nessuno.</p></section>`:`<section style="border:2px solid var(--gold)"><h3>Chi ti sembra il più sospetto?</h3><p class="muted">A primo impatto. Se indovini subito l'assassino prendi 4 punti. Non si può cambiare.</p><div class="pickgrid" style="grid-template-columns:1fr 1fr">${R.filter(x=>x!==r).map(x=>`<button class="ghost" data-fs="${x}" style="border-color:${C[x].c};border-width:3px">${esc(C[x].n)}<br><small>${esc(C[x].p)}</small></button>`).join("")}</div>${wait}</section>`}
- else if(ph===6){const v=S.votes?.[r];act=v&&v.s?`<section style="border:2px solid var(--gold)"><h3>La tua accusa</h3><p style="margin:0"><b>${esc(C[v.s].n)}</b> (${esc(C[v.s].p)}).</p></section>`:`<section style="border:2px solid var(--gold)"><h3>La tua accusa</h3><p class="muted">Di nascosto. Colpevole giusto: 3 punti.</p><label>Chi è stato?<select id="as" style="width:100%;margin:6px 0 12px"><option value="">…</option>${R.map(x=>`<option value="${x}">${esc(C[x].n)} · ${esc(C[x].p)}</option>`).join("")}</select></label><button id="asend" style="width:100%">Invia l'accusa</button>${wait}</section>`}
+ else if(ph===4){const v=S.first?.[r];act=v?`<section style="border:2px solid var(--gold)"><h3>Il tuo primo sospetto</h3><p style="margin:0"><b>${esc(C[v].n)}</b> (${esc(C[v].p)}). Non dirlo a nessuno.</p></section>`:`<section style="border:2px solid var(--gold)"><h3>Chi ti sembra il più sospetto?</h3><p class="muted">A primo impatto. Se indovini subito l'assassino prendi 2 punti. Non si può cambiare.</p><div class="pickgrid" style="grid-template-columns:1fr 1fr">${R.filter(x=>x!==r).map(x=>`<button class="ghost" data-fs="${x}" style="border-color:${C[x].c};border-width:3px">${esc(C[x].n)}<br><small>${esc(C[x].p)}</small></button>`).join("")}</div>${wait}</section>`}
+ else if(ph===6){const v=S.votes?.[r];act=v&&v.s?`<section style="border:2px solid var(--gold)"><h3>La tua accusa</h3><p style="margin:0"><b>${esc(C[v.s].n)}</b> (${esc(C[v.s].p)}).</p></section>`:`<section style="border:2px solid var(--gold)"><h3>La tua accusa</h3><p class="muted">Di nascosto. Accusa giusta: 5 punti.</p><label>Chi è stato?<select id="as" style="width:100%;margin:6px 0 12px"><option value="">…</option>${R.map(x=>`<option value="${x}">${esc(C[x].n)} · ${esc(C[x].p)}</option>`).join("")}</select></label><button id="asend" style="width:100%">Invia l'accusa</button>${wait}</section>`}
  else act=`<section><p style="margin:0"><b class="gold">${esc(PH[ph])}</b> · guarda la TV.</p></section>`;
  return `<div class="ph" style="--c:${c.c}"><header><div>${esc(c.p)}</div><h1>${esc(c.n)}</h1></header>${act}${facts()}<section><h3>${r===CULPRIT?"Cosa è successo davvero":"Il mio segreto"}</h3><div class="secret ${ntShow?"show":""}" id="ntg">${segHTML(r,true)}</div><p class="muted" style="margin:6px 0 0">${ntShow?"Tocca per nasconderlo.":"Tocca per leggere."} Solo per te: è la verità, anche se agli altri racconti l'alibi.</p></section>${girate()}${taccuino()}<p class="muted" style="text-align:center;margin-top:20px"><button class="ghost" id="notme">Non sono ${esc(c.p)}</button></p></div><style>.ph .card{background:var(--card);border-radius:14px;padding:16px;margin-bottom:12px}.ph .note{margin-bottom:10px}</style>`;
 }
@@ -597,21 +600,25 @@ const annulla=`<p style="margin-top:14px"><button class="ghost" id="ovn">Annulla
 function ovHtml(){
  const o=S.ov;if(!o)return "";
  if(o.k==="pv")return ovb(`<p class="type gold">Prova ${o.i+1}${o.by?" · aperta da "+esc(C[o.by].p):""}</p><h2>${esc(PV[o.i].t)}</h2><div class="pimg">${PIMG[o.i]}</div><p class="lead">Apri la busta numero ${o.i+1}: guardate l'immagine, poi leggete il retro ad alta voce.</p><p class="reveal" style="font-size:clamp(15px,1.3vw,20px)">${esc(pvText(o.i))}</p><p style="margin-top:18px"><button id="ovx">Continua</button></p>`);
- if(o.k==="fl")return ovb(`<p class="type gold">${o.by?esc(C[o.by].p)+" interroga "+esc(C[o.to].p):esc(C[o.to].p)+" ha sbagliato"}</p><h2>${esc(C[o.to].p)}, gira la carta «${esc(CT[o.t])}»</h2><p class="lead">Leggila ad alta voce.</p><div class="reveal ${o.t==="s"?"rs":""}">${cardHTML(o.to,o.t)}</div>${o.t==="s"?`<p class="muted">Segreto girato: ${esc(C[o.to].p)} perde 2 punti.</p>`:""}<p style="margin-top:18px"><button id="ovx">Continua</button></p>`);
+ if(o.k==="fl")return ovb(`<p class="type gold">${o.by?esc(C[o.by].p)+" interroga "+esc(C[o.to].p):esc(C[o.to].p)+" ha sbagliato"}</p><h2>${esc(C[o.to].p)}, gira la carta «${esc(CT[o.t])}»</h2><p class="lead">Leggila ad alta voce${o.by?", così com'è: niente commenti e niente spiegazioni":""}.</p><div class="reveal ${o.t==="s"?"rs":""}">${cardHTML(o.to,o.t)}</div>${o.t==="s"?`<p class="muted">Segreto girato: ${esc(C[o.to].p)} perde 2 punti.</p>`:""}<p style="margin-top:18px"><button id="ovx">Continua</button></p>`);
  if(o.k==="pp"){let closed=[...Array(NPV()).keys()].filter(i=>!S.open.includes(i));if(closed.length>1)closed=closed.filter(i=>i!==7);
-  return ovb(`<h2>${esc(C[o.by].p)}, quale prova apri?</h2>${pgrid(closed.map(i=>`<button class="ghost" data-pv="${i}" style="text-align:left"><b class="gold">${i+1}</b> · ${esc(PV[i].t)}</button>`).join(""))}${annulla}`)}
+  const canI=R.some(r=>r!==o.by&&Object.keys(CT).some(t=>!asked(r,t)));
+  return ovb(`<h2>${esc(C[o.by].p)}, apri una prova o interroghi qualcuno?</h2>${pgrid(closed.map(i=>`<button class="ghost" data-pv="${i}" style="text-align:left"><b class="gold">${i+1}</b> · ${esc(PV[i].t)}</button>`).join(""))}${canI?`<p style="margin-top:14px"><button id="ovi">Interroga qualcuno</button></p>`:""}${annulla}`)}
  if(o.k==="own"){const left=Object.keys(CT).filter(t=>!asked(o.r,t));
   return ovb(`<h2>${esc(C[o.r].p)}, quale carta giri?</h2><p class="lead">Il movente può incriminarti, il segreto ti costa 2 punti, «Ho visto» aiuta gli altri a indagare.</p>${pgrid(left.map(t=>`<button class="ghost" data-ct="${t}">${esc(CT[t])}</button>`).join(""))}${annulla}`)}
  if(o.k==="int"){const opts=R.filter(r=>r!==o.by&&Object.keys(CT).some(t=>!asked(r,t)));
   return ovb(`<h2>${esc(C[o.by].p)}, chi vuoi interrogare?</h2>${pgrid(opts.map(r=>pbtn(r,"data-to")).join(""))}${annulla}`)}
  if(o.k==="intc"){const left=Object.keys(CT).filter(t=>!asked(o.to,t));
   return ovb(`<h2>${esc(C[o.by].p)} interroga ${esc(C[o.to].p)}: quale carta?</h2>${pgrid(left.map(t=>`<button class="ghost" data-ct="${t}">${esc(CT[t])}</button>`).join(""))}${annulla}`)}
+ if(o.k==="disc")return ovb(`<p class="type gold">Fine del giro</p><h2>3 minuti di discussione</h2><p class="lead">Adesso si può dire quello che si vuole: chiedere, accusare, difendersi, mentire.</p><div class="timer" id="tmd">${fmt(timerLeft())}</div><p style="margin-top:18px"><button id="ovd">Continua con le domande</button></p>`);
  return "";
 }
 function bindOv(){
  const o=S.ov;if(!o)return;
  const x=$("#ovx");if(x){x.onclick=()=>{S.ov=null;nextTurn()};x.focus()}
  const n=$("#ovn");if(n)n.onclick=()=>{S.ov=null;render()};
+ const oi=$("#ovi");if(oi)oi.onclick=()=>{S.ov={k:"int",by:o.by};render()};
+ const od=$("#ovd");if(od){od.onclick=()=>{S.ov=null;render()};od.focus();const tick=()=>{const t=$("#tmd");if(!t)return;const l=timerLeft();t.textContent=fmt(l);t.classList.toggle("over",l<=0);setTimeout(tick,500)};tick()}
  $$("[data-pv]").forEach(b=>b.onclick=()=>openPv(+b.dataset.pv,o.by));
  $$("[data-to]").forEach(b=>b.onclick=()=>{S.ov={k:"intc",by:o.by,to:b.dataset.to};render()});
  $$("[data-ct]").forEach(b=>b.onclick=()=>o.k==="own"?flipCard(null,o.r,b.dataset.ct):flipCard(o.by,o.to,b.dataset.ct));
@@ -625,6 +632,7 @@ function pickPlayer(title,cb){
 }
 function pickProva(by){
  if(S.open.length>=NPV()){pickInterrogato(by);return}
+ if(!R.some(r=>r!==by&&Object.keys(CT).some(t=>!asked(r,t)))){S.ov={k:"pp",by};render();return}
  S.ov={k:"pp",by};render();
 }
 const asked=(r,t)=>S.q.some(x=>x.to===r&&x.t===t);
@@ -639,7 +647,7 @@ function pickInterrogato(by){
  if(!R.some(r=>r!==by&&Object.keys(CT).some(t=>!asked(r,t)))){nextTurn();return}
  S.ov={k:"int",by};render();
 }
-function nextTurn(){S.turn++;S.qi++;S.ans=null;save();render()}
+function nextTurn(){S.turn++;S.qi++;S.ans=null;if(S.phase===5&&S.turn%R.length===0){S.timer=Date.now()+180000;S.ov={k:"disc"}}save();render()}
 const fmt=s=>Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
 const timerLeft=()=>S.timer?Math.max(0,Math.round((S.timer-Date.now())/1000)):600;
 const ICO={
@@ -668,7 +676,7 @@ const gqr=()=>MODE==="tv"?`<div style="text-align:center"><div class="qr" id="qr
 const selRow=(r,attr,val,opts)=>`<select ${attr} aria-label="${esc(C[r].p)}"><option value="">…</option>${opts.map(([v,t])=>`<option value="${v}" ${val===v?"selected":""}>${esc(t)}</option>`).join("")}</select>`;
 function sospettoScreen(){
  const fb=MODE==="r"?`<h3 style="margin-top:14px">Telefono che non va?</h3><p class="muted">Fatti dire il voto all'orecchio e inseriscilo qui.</p><table><tbody>${R.map(r=>`<tr><td>${who(r)}</td><td>${selRow(r,`data-fv="${r}"`,S.first[r],R.filter(x=>x!==r).map(x=>[x,C[x].n]))}</td></tr>`).join("")}</tbody></table>`:"";
- return `${vgCss}<p class="type gold">Primo sospetto</p><div class="hero" style="align-items:center"><div><h1>Chi è stato, secondo voi?</h1><p class="lead">A primo impatto, dopo le presentazioni: chi vi sembra il più sospetto? Votate sul telefono, di nascosto. Chi indovina subito l'assassino prende <b class="gold">4 punti</b>; l'assassino, 1 punto per ogni persona che non sospetta di lui.</p>${votedGrid(S.first,v=>!!v)}</div>${gqr()}</div>${fb}`;
+ return `${vgCss}<p class="type gold">Primo sospetto</p><div class="hero" style="align-items:center"><div><h1>Chi è stato, secondo voi?</h1><p class="lead">A primo impatto, dopo le presentazioni: chi vi sembra il più sospetto? Votate sul telefono, di nascosto. Chi indovina subito l'assassino prende <b class="gold">2 punti</b>; l'assassino, 1 punto per ogni persona che non sospetta di lui.</p>${votedGrid(S.first,v=>!!v)}</div>${gqr()}</div>${fb}`;
 }
 function girate(){return S.q.length?`<h2 style="margin-top:28px">Le carte girate</h2>${S.q.map(x=>`<div class="note" style="border-color:${C[x.to].c}"><h3>${esc(C[x.to].p)} · ${esc(CT[x.t])}</h3><p class="muted" style="margin:0 0 4px;font-size:14px">${x.by?"Interrogata da "+esc(C[x.by].p):"Dopo una risposta sbagliata"}</p>${cardHTML(x.to,x.t)}</div>`).join("")}`:""}
 function quizScreen(){
@@ -678,7 +686,7 @@ function quizScreen(){
  <h2 style="margin:8px 0 4px">Tocca a <span style="color:${C[r].c};filter:brightness(1.6)">${esc(C[r].p)}</span></h2>
  <p class="lead" style="font-size:clamp(20px,1.8vw,30px)">${esc(Q.q)}</p>
  <div class="opts">${Q.o.map((o,i)=>`<button class="opt ${ans==null?"":(i===Q.a?"ok":(i===ans?"ko":"dim"))}" data-ans="${i}" ${ans==null?"":"disabled"}><b>${"ABCD"[i]}</b>${esc(o)}${MODE==="r"&&ans==null&&i===Q.a?" ✓":""}</button>`).join("")}</div>
- ${ans==null?`<p class="muted" style="margin-top:12px">${all?"Tutte le prove sono aperte: chi risponde giusto interroga qualcuno.":"Risposta giusta: si apre una prova. Sbagliata: si gira una carta."}</p>`:`<p class="lead ${ok?"gold":""}" style="margin-top:14px">${ok?"Giusto! "+esc(C[r].p)+(all?" interroga qualcuno.":" apre una prova."):"Sbagliato! "+esc(C[r].p)+" gira una delle sue carte."}</p><div class="row"><button id="qgo">${ok?(all?"Chi interroghi?":"Scegli la prova"):"Quale carta giri?"}</button><button class="ghost" id="qnext">Salta, prossimo giocatore</button></div>`}
+ ${ans==null?`<p class="muted" style="margin-top:12px">${all?"Tutte le prove sono aperte: chi risponde giusto interroga qualcuno.":"Risposta giusta: apri una prova o interroghi qualcuno. Sbagliata: giri una tua carta."}</p>`:`<p class="lead ${ok?"gold":""}" style="margin-top:14px">${ok?"Giusto! "+esc(C[r].p)+(all?" interroga qualcuno.":" apre una prova o interroga qualcuno."):"Sbagliato! "+esc(C[r].p)+" gira una delle sue carte."}</p><div class="row"><button id="qgo">${ok?(all?"Chi interroghi?":"Prova o interrogatorio"):"Quale carta giri?"}</button><button class="ghost" id="qnext">Salta, prossimo giocatore</button></div>`}
  ${timerRow()}`;
  if(MODE==="r")return left+plist();
  return `<p class="type gold">Le domande</p>${strip()}<div class="hero"><div>${left}</div>${board()}</div>${girate()}${taccuino()}`;
@@ -688,11 +696,11 @@ function score(){
  const wrong=inn.filter(r=>S.votes[r]?.s!==cu).length,fooled=wrong>inn.length/2;
  const pts={},det={};
  R.forEach(r=>{let p=0;const d=[];const o=(S.obj[r]||[]).filter(Boolean).length;if(o){p+=o*2;d.push("obiettivi +"+o*2)}
-  if(r!==cu&&S.first?.[r]===cu){p+=4;d.push("primo sospetto giusto +4")}
+  if(r!==cu&&S.first?.[r]===cu){p+=2;d.push("primo sospetto giusto +2")}
   const k=S.qok?.[r]||0;if(k){p+=k;d.push("risposte giuste +"+k)}
   if(S.q.some(x=>x.to===r&&x.t==="s")){p-=2;d.push("segreto girato −2")}
   if(r===cu){const nf=inn.filter(x=>S.first?.[x]!==cu).length;if(nf){p+=nf;d.push("non sospettato da "+nf+" all'inizio +"+nf)}if(wrong){p+=wrong;d.push("ha ingannato "+wrong+(wrong>1?" persone":" persona")+" +"+wrong)}}
-  else{if(S.votes[r]?.s===cu){p+=3;d.push("colpevole +3")}}
+  else{if(S.votes[r]?.s===cu){p+=5;d.push("accusa giusta +5")}}
   pts[r]=p;det[r]=d.join(" · ")||"nessun punto"});
  return{pts,det,fooled};
 }
@@ -702,7 +710,7 @@ function stage(){
  if(ph===0&&MODE==="r")return `<h2>Collegata alla partita <span class="type gold">${esc(S.code)}</span></h2><p class="lead">${linked?"La TV è collegata: da qui comandi tutto il gioco.":"In attesa della TV…"}</p>${npTog()}<p class="muted">Quando arrivano tutti, premi «Avanti».</p>`;
  if(ph===0)return `<div class="hero" style="align-items:center"><div><h1>Chi ha ucciso Babbo Natale?</h1><p class="lead">Prima che arrivino gli altri, inquadra con il tuo telefono il codice della regia: da lì comandi il gioco, e ci sono la soluzione e il copione.</p><div class="row">${npTog()}<button class="ghost" id="stp">Stampa le carte</button><span class="muted">Partita <b class="type">${esc(S.code)}</b></span></div></div><div style="text-align:center"><p class="muted">Regia · solo per la conduttrice</p><div class="qr" id="qrr"></div></div></div>`;
  if(ph===1)return `<div class="hero"><div><p class="type gold">Roma, ultimo piano · notte della Vigilia</p><h1>Babbo Natale è morto.</h1><p class="lead" style="font-size:clamp(16px,1.35vw,22px)">${esc(intro())}</p><p class="lead gold" style="font-size:clamp(24px,2.2vw,34px)">Il colpevole è in questa stanza.</p></div><div>${plan([])}<p class="muted" style="text-align:center;margin-top:8px">La scena del crimine: Babbo Natale è a terra in cucina. ${NPV()} prove, ancora tutte chiuse.</p></div></div>`;
- if(ph===2)return `${vgCss}<p class="type gold">I personaggi</p><div class="hero" style="align-items:center"><div><h1>Le carte e il telefono</h1><p class="lead">Ognuno riceve le sue sette carte. «Il personaggio» va scoperta sul tavolo; le altre si leggono in silenzio e restano coperte. In mezzo al tavolo: la piantina e le otto buste, ancora chiuse.</p><p class="lead">Poi ognuno inquadra il codice con il telefono e sceglie il suo nome.</p>${votedGrid(S.joined||{},v=>!!v).replace(/ha votato ✓/g,"collegato ✓")}</div>${gqr()}</div>`;
+ if(ph===2)return `${vgCss}<p class="type gold">I personaggi</p><div class="hero" style="align-items:center"><div><h1>Le carte e il telefono</h1><p class="lead">Ognuno riceve le sue otto carte. «Il personaggio» e «Il mio alibi» vanno scoperte sul tavolo; le altre si leggono in silenzio e restano coperte. In mezzo al tavolo: la piantina e le buste delle prove, ancora chiuse.</p><p class="lead">Poi ognuno inquadra il codice con il telefono e sceglie il suo nome.</p>${votedGrid(S.joined||{},v=>!!v).replace(/ha votato ✓/g,"collegato ✓")}</div>${gqr()}</div>`;
  if(ph===3)return presScreen();
  if(ph===4)return sospettoScreen();
  if(ph===5)return quizScreen();
