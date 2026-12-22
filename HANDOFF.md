@@ -31,7 +31,7 @@ Per la serata usa il link GitHub: è quello pensato per TV, regia e telefoni ins
 
 | Giocatore | Personaggio | Chiave nel codice | Colpa / segreto |
 |---|---|---|---|
-| Mamma | L'Epifania | `befana` | Esce di nascosto alle 22:35 per allenarsi al circolo (anca nuova, i medici glielo vietano); è la prima a trovare il corpo. |
+| Mamma | L'Epifania | `befana` | Esce di nascosto alle 22:40, per le scale (l'ascensore fa abbaiare i cani), per allenarsi al circolo: timbri 22:45 e 23:54, 5 minuti di strada all'andata e 5 al ritorno (anca nuova, i medici glielo vietano); è la prima a trovare il corpo. |
 | Papà | Il Sole Invitto | `sole` | Si addormenta sul divano; alle 23:40 litiga con Babbo Natale sul 25 dicembre e dimentica il telefono. |
 | Carola | L'Elfa polemica | `elfo` | Appuntamento segreto con Babbo Natale alle 23:15: piano alimentare in cambio dell'annullamento del trasferimento in Toscana. Scrive l'allergia all'uva. |
 | Costanza | Il Grinch maldestro | `grinch` | Ama il Natale di nascosto; fa i biscotti, beve latte (intollerante) e resta in bagno fino a mezzanotte. |
@@ -192,9 +192,11 @@ Le carte di Valerio vanno consegnate senza che gli altri le vedano.
   - Gesù ha una versione di copertura con un buco tra le 23:35 e mezzanotte (`COVER`).
   - La verità vera sta in `TRUTH`, `STORY` e `KTRUTH`.
 - **Cucina:**
-  - sul tavolo ci sono il telefono (prova 2) e il bicchiere con il piatto (prova 7);
+  - sul tavolo ci sono il telefono (prova 2) e i due bicchieri, uno rovesciato e uno pieno, con il piatto (prova 7);
   - sul piano di lavoro c'è la teglia (prova 6);
-  - il corpo è a terra sotto il tavolo.
+  - il corpo è a terra accanto al tavolo.
+- **I cani** abbaiano quando sentono l'ascensore: per questo non reagiscono a Babbo Natale, che entra dal terrazzo.
+- **I biscotti** del Grinch sono nascosti nel forno durante le pulizie, fino alle 22:53.
 
 ## Come è fatto il codice (per chi modifica)
 
@@ -230,7 +232,7 @@ TV, regia e telefoni si parlano attraverso ntfy.sh (`NTFY`). Lo stato della part
 
 ## Cose ancora aperte
 
-- **Foto per il trivia** («Indovina dove», «Indovina chi» con dettagli ritagliati): Chiara le sta cercando. Ogni foto prende il posto di una domanda, oppure si aggiunge alle altre. Chiara ha deciso di metterle nel link pubblico e di rendere privato il repository dopo la partita. Ricorda che dalla cronologia di git vanno tolte, oppure il repository va reso privato o cancellato.
-- **Colori di Snoopy e Nana** nel disegno dell'autopsia e nel fumetto: adesso Snoopy è bianco con le orecchie scure e Nana è marrone. Sono da confermare.
+- **Foto per il trivia (sospese per ora)** («Indovina dove», «Indovina chi» con dettagli ritagliati): Chiara le sta cercando. Ogni foto prende il posto di una domanda, oppure si aggiunge alle altre. Chiara ha deciso di metterle nel link pubblico e di rendere privato il repository dopo la partita. Ricorda che dalla cronologia di git vanno tolte, oppure il repository va reso privato o cancellato.
+- **Colori di Snoopy e Nana:** confermati da Chiara (Snoopy bianco con le orecchie scure, Nana marrone).
 - **Icone dei personaggi con le foto vere:** è un'idea sospesa. La proposta era di usare le foto solo nei PDF stampati, non online.
 - **Dopo la serata:** rendere privato o cancellare il repository.

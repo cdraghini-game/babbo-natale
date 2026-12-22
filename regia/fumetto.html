@@ -88,7 +88,7 @@ const P=[
  <rect x="154" y="140" width="40" height="8" rx="2" fill="#9aa2a8" stroke="${INK}" stroke-width="2"/>${cookie(164,135)}${cookie(180,135)}
  ${glass(285,168)}${glass(310,168)}
  ${say(170,16,210,["I biscotti te li ho","preparati io stessa!"],212,92)}`,
- "Il Grinch (Costanza) sente il baccano dal bagno e lo raggiunge: gli offre la teglia di biscotti e due bicchieri di latte intero. Mangiano insieme."],
+ "Il Grinch (Costanza) sente il baccano dal bagno e lo raggiunge: tira fuori dal forno la teglia di biscotti e versa due bicchieri di latte intero. Mangiano insieme."],
 ["23:15","cucina",`${kitchen()}
  ${fig(140,232,{key:"babbo",mood:"wow",la:[-24,-60],ra:[24,-60]})}
  ${fig(250,232,{key:"elfa",la:[-62,-70],ra:[24,-62],flip:false})}
@@ -105,12 +105,12 @@ const P=[
  ${fig(120,232,{key:"babbo",mood:"wow",la:[-22,-60],ra:[30,-72]})}
  ${fig(236,232,{key:"gesu",la:[-40,-110],ra:[-36,-74],flip:false})}
  ${fish(270,160)}${fish(296,158)}${fish(322,161)}${fish(348,159)}${fish(283,150)}${fish(335,150)}
- ${glass(170,168,"#7a1a2a")}<g stroke="${GOLD}" stroke-width="2.5">${L(160,132,154,124,2.5,GOLD)}${L(170,128,170,118,2.5,GOLD)}${L(180,132,186,124,2.5,GOLD)}</g>
+ ${glass(170,168,"#7a1a2a")}${glass(368,168,"#7a1a2a")}<g stroke="${GOLD}" stroke-width="2.5">${L(160,132,154,124,2.5,GOLD)}${L(170,128,170,118,2.5,GOLD)}${L(180,132,186,124,2.5,GOLD)}</g>
  ${say(196,8,196,["I biscotti","te li moltiplico io!"],236,92)}`,
  "Gesù (Valerio) va in cucina a porgere l'altra guancia. Moltiplica i biscotti, che vengono tutti a forma di pesce, e per sbaglio il latte diventa vino."],
 ["23:52","cucina",`${kitchen()}
  ${fig(110,232,{key:"babbo",la:[-22,-60],ra:[30,-130]})}${glass(142,94,"#7a1a2a",10)}
- ${fig(300,232,{key:"babbo",mood:"ko",rot:-90,s:.95,la:[-24,-60],ra:[24,-60]})}${glass(205,232,"#7a1a2a",80)}
+ ${fig(300,232,{key:"babbo",mood:"ko",rot:-90,s:.95,la:[-24,-60],ra:[24,-60]})}${glass(268,161,"#7a1a2a",80)}${glass(350,168,"#7a1a2a")}
  <path d="M170 120 q20 -14 40 0" stroke="${INK}" stroke-width="3" fill="none" stroke-dasharray="6 5"/><path d="M206 112 l6 9 l-10 2" stroke="${INK}" stroke-width="3" fill="none" stroke-linecap="round"/>
  ${say(10,10,140,["Auguri!"],110,90,true)}${lbl(300,110,"TONF!",RED,24)}`,
  "Babbo Natale brinda, beve il vino, tossisce e crolla a terra, accanto al tavolo: shock allergico all'uva. Il Grinch (Costanza), dal bagno, sente il brindisi e il tonfo."],
@@ -118,11 +118,11 @@ const P=[
  ${fig(350,232,{key:"babbo",mood:"ko",rot:-90,s:.95})}
  ${fig(96,232,{key:"epif",head:"#f3d9c4",mood:"wow",la:[-28,-120],ra:[30,-118]})}
  <g transform="translate(34 232) rotate(-12)">${L(0,0,0,-90,4,"#7a4a2b")}<path d="M-10 0 h20 l6 -22 h-32z" fill="#d9b27a" stroke="${INK}" stroke-width="2"/><circle cx="0" cy="4" r="6" fill="#555"/></g>
- ${cookie(270,161)}${cookie(214,229)}${cookie(330,161)}${cookie(245,227)}
+ ${glass(262,161,"#7a1a2a",80)}${glass(362,168,"#7a1a2a")}${cookie(306,161)}${cookie(214,229)}${cookie(332,161)}${cookie(245,227)}
  <g><ellipse cx="170" cy="216" rx="18" ry="11" fill="#fff" stroke="${INK}" stroke-width="2.5"/><circle cx="190" cy="205" r="9" fill="#fff" stroke="${INK}" stroke-width="2.5"/><ellipse cx="185" cy="201" rx="4" ry="8" fill="${INK}"/></g>
  <g><ellipse cx="140" cy="220" rx="16" ry="10" fill="#8a5a3b" stroke="${INK}" stroke-width="2.5"/><circle cx="157" cy="211" r="8" fill="#8a5a3b" stroke="${INK}" stroke-width="2.5"/></g>
  ${lbl(150,188,"BAU! BAU!",RED,16)}${say(150,10,236,["Briciole dappertutto!","…Babbo Natale?!"],112,86)}`,
- "L'Epifania (Mamma) rientra di nascosto dal circolo. Snoopy e Nana corrono in cucina abbaiando: lei vede prima le briciole, e solo dopo Babbo Natale. È la prima a trovarlo."]
+ "L'Epifania (Mamma) rientra di nascosto dal circolo. Snoopy e Nana sentono l'ascensore e corrono in cucina abbaiando: lei vede prima le briciole, e solo dopo Babbo Natale. È la prima a trovarlo."]
 ];
 document.getElementById("g").innerHTML=P.map(([h,w,b,c])=>`<figure><svg viewBox="0 0 400 260" role="img" aria-label="${h}, ${w}: ${c.replace(/"/g,"'")}"><rect width="400" height="260" fill="#f3e6cf"/>${b}</svg><figcaption><b>${h} · ${w}</b>${c}</figcaption></figure>`).join("");
 </script>
