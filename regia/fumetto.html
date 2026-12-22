@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gli ultimi incontri di Babbo Natale</title>
+<style>
+:root{--bg:#1d0a0f;--paper:#fbf4e6;--ink:#2a1a14;--red:#c4202f;--gold:#f2c14e;--muted:#d9c6b8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:#f7ece0;font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1100px;margin:0 auto;padding:28px 18px 60px}
+.tag{display:inline-block;font:600 12px/1 ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);border:1px solid #f2c14e66;border-radius:99px;padding:6px 10px}
+h1{font:400 clamp(30px,5vw,48px)/1.1 Georgia,"Times New Roman",serif;margin:14px 0 6px}
+.lead{color:var(--muted);max-width:720px;margin:0 0 26px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+@media (max-width:760px){.grid{grid-template-columns:1fr}}
+figure{margin:0;background:var(--paper);border-radius:10px;overflow:hidden;box-shadow:0 0 0 3px #2a1a14 inset,0 6px 18px #0006}
+figure svg{display:block;width:100%;height:auto}
+figcaption{color:var(--ink);padding:10px 16px 16px;font-size:15px;border-top:2px dashed #2a1a1433}
+figcaption b{color:var(--red);font-family:ui-monospace,monospace;margin-right:6px}
+.end{margin-top:26px;color:var(--muted);font-size:14px}
+</style>
+</head>
+<body>
+<main>
+<span class="tag">Solo per la regia · svela il colpevole</span>
+<h1>Gli ultimi incontri di Babbo Natale</h1>
+<p class="lead">La notte del 24 dicembre, dall'atterraggio sul terrazzo al ritrovamento in cucina: tutte le persone che Babbo Natale ha incontrato, in ordine.</p>
+<div class="grid" id="g"></div>
+<p class="end">La Signora Halloween (Zia) non incontra mai Babbo Natale: alle 22:55, quando il terrazzo è libero, esce con Sansa e taglia le redini della slitta.</p>
+</main>
+<script>
+const INK="#2a1a14",RED="#c4202f",GOLD="#f2c14e",F='font-family="Comic Sans MS,Chalkboard SE,Comic Neue,Marker Felt,system-ui,sans-serif"';
+const L=(a,b,c,d,w=4,col=INK)=>`<path d="M${a} ${b} L${c} ${d}" stroke="${col}" stroke-width="${w}" stroke-linecap="round" fill="none"/>`;
+/* omino: piedi in (x,y); la/ra = punti delle mani rispetto alle spalle (0,-92) */
+function fig(x,y,o={}){
+ const s=o.s||1,f=o.flip?-1:1,la=o.la||[-20,-58],ra=o.ra||[20,-58],k=o.key,head=o.head||"#fff";
+ let g="";
+ if(k==="babbo")g+=`<ellipse cx="0" cy="-72" rx="24" ry="27" fill="${RED}" stroke="${INK}" stroke-width="3"/><path d="M-24 -66 h48" stroke="#fff" stroke-width="5"/><rect x="-5" y="-71" width="10" height="9" fill="${GOLD}" stroke="${INK}" stroke-width="1.5"/>`;
+ g+=L(0,-103,0,-48)+L(0,-48,-15,0)+L(0,-48,15,0);
+ g+=L(0,-92,la[0],la[1])+L(0,-92,ra[0],ra[1]);
+ if(k==="babbo")g+=L(0,-48,-15,0,4)+L(0,-48,15,0,4);
+ if(k==="epif")g+=`<path d="M-20 -112 q-2 -30 20 -30 q22 0 20 30 l6 16 q-26 -10 -52 0z" fill="#7a4a8c" stroke="${INK}" stroke-width="2.5"/>`;
+ g+=`<circle cx="0" cy="-118" r="15" fill="${head}" stroke="${INK}" stroke-width="3.5"/>`;
+ // occhi e bocca
+ const m=o.mood||"ok";
+ if(m==="ko")g+=`${L(-9,-123,-3,-117,2.5)}${L(-3,-123,-9,-117,2.5)}${L(3,-123,9,-117,2.5)}${L(9,-123,3,-117,2.5)}`;
+ else g+=`<circle cx="-5" cy="-121" r="2" fill="${INK}"/><circle cx="5" cy="-121" r="2" fill="${INK}"/>`;
+ if(m==="ok")g+=`<path d="M-6 -112 q6 5 12 0" stroke="${INK}" stroke-width="2.5" fill="none" stroke-linecap="round"/>`;
+ if(m==="mad")g+=`<path d="M-6 -110 q6 -5 12 0" stroke="${INK}" stroke-width="2.5" fill="none" stroke-linecap="round"/>${L(-10,-128,-2,-125,2.5)}${L(10,-128,2,-125,2.5)}`;
+ if(m==="wow")g+=`<circle cx="0" cy="-111" r="3.5" fill="none" stroke="${INK}" stroke-width="2.5"/>`;
+ if(k==="babbo")g+=`<path d="M-14 -112 q14 26 28 0 q-14 8 -28 0z" fill="#fff" stroke="${INK}" stroke-width="2.5"/><path d="M-16 -128 q10 -30 34 -18 l-4 6 q-14 -4 -26 14z" fill="${RED}" stroke="${INK}" stroke-width="2.5"/><circle cx="20" cy="-142" r="5" fill="#fff" stroke="${INK}" stroke-width="2"/><path d="M-17 -128 q17 -6 33 0" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/>`;
+ if(k==="krampus")g+=`<path d="M-11 -130 q-12 -10 -8 -26 q4 12 14 16z" fill="#7a4a2b" stroke="${INK}" stroke-width="2.5"/><path d="M11 -130 q12 -10 8 -26 q-4 12 -14 16z" fill="#7a4a2b" stroke="${INK}" stroke-width="2.5"/>`;
+ if(k==="grinch")g+=`<path d="M-4 -80 c-6 -8 -16 0 -8 8 l8 8 l8 -8 c8 -8 -2 -16 -8 -8z" fill="#5c9e3a" stroke="${INK}" stroke-width="1.5"/>`;
+ if(k==="elfa")g+=`<path d="M-15 -126 q16 -10 30 0 l-6 -6 q-6 -24 -30 -30 q10 14 6 30z" fill="#2f7d4a" stroke="${INK}" stroke-width="2.5"/><circle cx="-30" cy="-162" r="4.5" fill="${GOLD}" stroke="${INK}" stroke-width="1.5"/>`;
+ if(k==="sole")g+=[0,45,90,135,180,225,270,315].map(a=>{const r=a*Math.PI/180;return L(Math.cos(r)*20,-118+Math.sin(r)*20,Math.cos(r)*29,-118+Math.sin(r)*29,3.5,"#d99a1a")}).join("");
+ if(k==="gesu")g+=`<ellipse cx="0" cy="-141" rx="15" ry="5" fill="none" stroke="${GOLD}" stroke-width="4"/>`;
+ if(k==="epif")g+=`<path d="M-15 -124 q15 -12 30 0" stroke="#7a4a8c" stroke-width="5" fill="none"/>`;
+ const rot=o.rot?` rotate(${o.rot})`:"";
+ return `<g transform="translate(${x} ${y})${rot} scale(${f*s} ${s})">${g}</g>`;
+}
+const say=(x,y,w,lines,tx,ty,big)=>{const lh=big?22:17,h=lines.length*lh+14,fs=big?20:15;
+ const bx=Math.max(x+24,Math.min(x+w-24,tx));
+ return `<g><path d="M${tx} ${ty} L${bx-11} ${y+h-2} L${bx+11} ${y+h-2}z" fill="#fff" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round"/><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="14" fill="#fff" stroke="${INK}" stroke-width="2.5"/><path d="M${bx-10} ${y+h-1.5} H${bx+10}" stroke="#fff" stroke-width="4"/>${lines.map((t,i)=>`<text x="${x+w/2}" y="${y+lh*(i+1)+2}" text-anchor="middle" ${F} font-size="${fs}" font-weight="700" fill="${INK}">${t}</text>`).join("")}</g>`};
+const lbl=(x,y,t,c=INK,fs=13)=>`<text x="${x}" y="${y}" ${F} font-size="${fs}" font-weight="700" fill="${c}">${t}</text>`;
+const floor=y=>L(10,y,390,y,3,"#2a1a1455");
+const kitchen=(tbl=true)=>`${floor(232)}<rect x="0" y="0" width="400" height="232" fill="#f3e6cf"/>${floor(232)}<g stroke="${INK}" stroke-width="2.5" fill="#e4cfa9"><rect x="16" y="40" width="54" height="40" rx="3"/><rect x="74" y="40" width="54" height="40" rx="3"/></g>${tbl?`<rect x="250" y="168" width="130" height="10" rx="3" fill="#b77f4e" stroke="${INK}" stroke-width="2.5"/>${L(262,178,262,232,4)}${L(368,178,368,232,4)}`:""}`;
+const glass=(x,y,c="#fff",tip=0)=>`<g transform="translate(${x} ${y}) rotate(${tip})"><path d="M-7 -22 h14 l-2 22 h-10z" fill="${c}" stroke="${INK}" stroke-width="2.5"/></g>`;
+const fish=(x,y)=>`<g transform="translate(${x} ${y})"><ellipse rx="9" ry="5" fill="#d9a24a" stroke="${INK}" stroke-width="1.5"/><path d="M8 0 l7 -5 v10z" fill="#d9a24a" stroke="${INK}" stroke-width="1.5"/></g>`;
+const cookie=(x,y)=>`<circle cx="${x}" cy="${y}" r="7" fill="#d9a24a" stroke="${INK}" stroke-width="1.5"/><circle cx="${x-2}" cy="${y-1}" r="1.4" fill="#5a3a1a"/><circle cx="${x+2.5}" cy="${y+2}" r="1.4" fill="#5a3a1a"/>`;
+const P=[
+["22:45","terrazzo",`<rect width="400" height="260" fill="#1f2c45"/>${[[30,30],[90,60],[160,22],[230,48],[330,30],[370,70],[280,80]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2" fill="#fff"/>`).join("")}<rect y="232" width="400" height="28" fill="#4c5a43"/>
+ <g transform="translate(20 192)"><path d="M0 26 q-10 0 -6 -10 M-6 36 h96 q14 0 14 -12" stroke="${GOLD}" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M4 14 q0 -16 14 -16 h10 v20 h52 q12 0 12 12 v6 h-88z" fill="${RED}" stroke="${INK}" stroke-width="2.5"/></g>
+ ${fig(170,250,{key:"babbo",mood:"mad",la:[-22,-60],ra:[26,-112]})}
+ ${fig(290,250,{key:"krampus",head:"#e9d3bd",ra:[-30,-86],la:[-24,-62],flip:false})}
+ <g transform="translate(228 132) rotate(-6)"><rect width="46" height="56" fill="#fff" stroke="${INK}" stroke-width="2.5"/><text x="23" y="16" text-anchor="middle" ${F} font-size="8" font-weight="700" fill="${RED}">PIANO DI</text><text x="23" y="26" text-anchor="middle" ${F} font-size="8" font-weight="700" fill="${RED}">SUCCESSIONE</text>${L(8,36,38,36,1.5)}${L(8,44,34,44,1.5)}</g>
+ ${say(204,14,180,["È ora di andare","in pensione!"],270,104)}${say(18,52,150,["Il posto non è","ancora libero!"],150,110)}`,
+ "Babbo Natale atterra con la slitta. Il Krampus (Dil) lo aspetta con il «Piano di successione» in mano: litigano."],
+["22:50","cucina",`${kitchen()}
+ <g stroke="${INK}" stroke-width="2.5" fill="#fff"><path d="M16 40 l-22 6 v34 l22 -6z"/><path d="M128 40 l22 6 v34 l-22 -6z"/></g>
+ ${fig(110,232,{key:"babbo",mood:"mad",la:[-34,-104],ra:[36,-100]})}
+ ${lbl(20,110,"BAM!",RED,22)}${lbl(150,118,"SBAM!",RED,22)}
+ ${say(196,22,190,["Quel Krampus (Dil)!","Mi vuole già mandare","in pensione!"],140,108)}`,
+ "Babbo Natale entra in cucina nervosissimo e apre tutti gli sportelli, in cerca di latte e biscotti."],
+["22:53","cucina",`${kitchen()}
+ ${fig(120,232,{key:"babbo",la:[-22,-60],ra:[34,-80]})}
+ ${fig(220,232,{key:"grinch",head:"#bfe39a",la:[-34,-84],ra:[22,-60],flip:true})}
+ <rect x="154" y="140" width="40" height="8" rx="2" fill="#9aa2a8" stroke="${INK}" stroke-width="2"/>${cookie(164,135)}${cookie(180,135)}
+ ${glass(285,168)}${glass(310,168)}
+ ${say(170,16,210,["I biscotti te li ho","preparati io stessa!"],212,92)}`,
+ "Il Grinch (Costanza) sente il baccano dal bagno e lo raggiunge: gli offre la teglia di biscotti e due bicchieri di latte intero. Mangiano insieme."],
+["23:15","cucina",`${kitchen()}
+ ${fig(140,232,{key:"babbo",mood:"wow",la:[-24,-60],ra:[24,-60]})}
+ ${fig(250,232,{key:"elfa",la:[-62,-70],ra:[24,-62],flip:false})}
+ <path d="M115 -0" />${L(116,160,190,160,3,GOLD)}<rect x="150" y="190" width="52" height="18" rx="4" fill="#fff" stroke="${INK}" stroke-width="1.5"/><text x="176" y="203" text-anchor="middle" ${F} font-size="11" font-weight="700" fill="${INK}">148 cm</text>
+ ${say(214,16,176,["Vita: 148 cm…","Allergie: uva!"],252,96)}${say(14,26,170,["Va bene, niente","trasferimento!"],130,96)}`,
+ "Appuntamento segreto con l'Elfa (Carola): gli prende le misure per il piano alimentare. In cambio, Babbo Natale annulla il suo trasferimento in Toscana."],
+["23:40","cucina",`${kitchen()}
+ ${fig(110,232,{key:"babbo",la:[-22,-60],ra:[30,-70]})}${glass(146,168)}
+ ${fig(230,232,{key:"sole",head:"#ffe08a",la:[-30,-120],ra:[-34,-84],flip:false})}
+ <rect x="188" y="128" width="14" height="24" rx="3" fill="${RED}" stroke="${INK}" stroke-width="2"/>
+ ${say(196,6,196,["Il 25 dicembre","era mio! Chiedilo","a Claude!"],232,92,false)}${say(14,40,130,["Ma va'…"],100,104)}`,
+ "Il Sole Invitto (Papà) si sveglia, trova Babbo Natale che si versa altro latte e gli spiega la vera storia del Natale, con il telefono in mano. Poi lo dimentica sul tavolo."],
+["23:50","cucina",`${kitchen()}
+ ${fig(120,232,{key:"babbo",mood:"wow",la:[-22,-60],ra:[30,-72]})}
+ ${fig(236,232,{key:"gesu",la:[-40,-110],ra:[-36,-74],flip:false})}
+ ${fish(270,160)}${fish(296,158)}${fish(322,161)}${fish(348,159)}${fish(283,150)}${fish(335,150)}
+ ${glass(170,168,"#7a1a2a")}<g stroke="${GOLD}" stroke-width="2.5">${L(160,132,154,124,2.5,GOLD)}${L(170,128,170,118,2.5,GOLD)}${L(180,132,186,124,2.5,GOLD)}</g>
+ ${say(196,8,196,["I biscotti","te li moltiplico io!"],236,92)}`,
+ "Gesù (Valerio) va in cucina a porgere l'altra guancia. Moltiplica i biscotti, che vengono tutti a forma di pesce, e per sbaglio il latte diventa vino."],
+["23:52","cucina",`${kitchen()}
+ ${fig(110,232,{key:"babbo",la:[-22,-60],ra:[30,-130]})}${glass(142,94,"#7a1a2a",10)}
+ ${fig(300,232,{key:"babbo",mood:"ko",rot:-90,s:.95,la:[-24,-60],ra:[24,-60]})}${glass(205,232,"#7a1a2a",80)}
+ <path d="M170 120 q20 -14 40 0" stroke="${INK}" stroke-width="3" fill="none" stroke-dasharray="6 5"/><path d="M206 112 l6 9 l-10 2" stroke="${INK}" stroke-width="3" fill="none" stroke-linecap="round"/>
+ ${say(10,10,140,["Auguri!"],110,90,true)}${lbl(300,110,"TONF!",RED,24)}`,
+ "Babbo Natale brinda, beve il vino, tossisce e crolla a terra, accanto al tavolo: shock allergico all'uva. Il Grinch (Costanza), dal bagno, sente il brindisi e il tonfo."],
+["23:59","cucina",`${kitchen()}
+ ${fig(350,232,{key:"babbo",mood:"ko",rot:-90,s:.95})}
+ ${fig(96,232,{key:"epif",head:"#f3d9c4",mood:"wow",la:[-28,-120],ra:[30,-118]})}
+ <g transform="translate(34 232) rotate(-12)">${L(0,0,0,-90,4,"#7a4a2b")}<path d="M-10 0 h20 l6 -22 h-32z" fill="#d9b27a" stroke="${INK}" stroke-width="2"/><circle cx="0" cy="4" r="6" fill="#555"/></g>
+ ${cookie(270,161)}${cookie(214,229)}${cookie(330,161)}${cookie(245,227)}
+ <g><ellipse cx="170" cy="216" rx="18" ry="11" fill="#fff" stroke="${INK}" stroke-width="2.5"/><circle cx="190" cy="205" r="9" fill="#fff" stroke="${INK}" stroke-width="2.5"/><ellipse cx="185" cy="201" rx="4" ry="8" fill="${INK}"/></g>
+ <g><ellipse cx="140" cy="220" rx="16" ry="10" fill="#8a5a3b" stroke="${INK}" stroke-width="2.5"/><circle cx="157" cy="211" r="8" fill="#8a5a3b" stroke="${INK}" stroke-width="2.5"/></g>
+ ${lbl(150,188,"BAU! BAU!",RED,16)}${say(150,10,236,["Briciole dappertutto!","…Babbo Natale?!"],112,86)}`,
+ "L'Epifania (Mamma) rientra di nascosto dal circolo. Snoopy e Nana corrono in cucina abbaiando: lei vede prima le briciole, e solo dopo Babbo Natale. È la prima a trovarlo."]
+];
+document.getElementById("g").innerHTML=P.map(([h,w,b,c])=>`<figure><svg viewBox="0 0 400 260" role="img" aria-label="${h}, ${w}: ${c.replace(/"/g,"'")}"><rect width="400" height="260" fill="#f3e6cf"/>${b}</svg><figcaption><b>${h} · ${w}</b>${c}</figcaption></figure>`).join("");
+</script>
+</body>
+</html>

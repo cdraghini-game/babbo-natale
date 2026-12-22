@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>La notte del delitto</title>
+<meta name="claude:search" content="Ricostruzione animata della notte di un giallo natalizio in famiglia: la piantina della casa con i personaggi che si spostano minuto per minuto, una barra del tempo da far scorrere e la cronologia di ogni personaggio. Serve alla regia per controllare che la storia non abbia contraddizioni.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#2a0f15;--pan:#3a1a20;--ink:#f7efe3;--mut:#d4c2b2;--gold:#f2c14e;--red:#ff6b5e}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+main{max-width:1240px;margin:0 auto;padding:20px 16px 60px}
+h1{font:400 clamp(32px,5vw,48px)/1.05 "DM Serif Display",serif;margin:0 0 6px}
+h2{font:400 30px/1.1 "DM Serif Display",serif;margin:36px 0 12px}
+p{margin:0 0 10px}.mut{color:var(--mut)}
+.top{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:900px){.top{grid-template-columns:minmax(0,1fr)}}
+#map{width:100%;height:auto;display:block;border-radius:10px}
+.clock{font:400 64px/1 "DM Serif Display",serif;color:var(--gold)}
+.ctl{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:12px 0}
+button,select{font:600 16px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:2px solid var(--gold);background:transparent;color:var(--ink);cursor:pointer}
+button.on{background:var(--gold);color:#2a0d12}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #fff;outline-offset:2px}
+input[type=range]{width:100%;accent-color:var(--gold);height:44px}
+.ev{list-style:none;margin:0;padding:0;max-height:430px;overflow:auto;border-top:1px solid #5a3038}
+.ev li{padding:8px 4px;border-bottom:1px solid #5a3038;cursor:pointer;color:var(--mut)}
+.ev li b{color:var(--gold);margin-right:6px}
+.ev li.now{color:var(--ink);background:#4a1a22}
+.ev li.bad{color:var(--red)}.ev li.bad b{color:var(--red)}
+.alert{border:2px solid var(--red);border-radius:10px;padding:10px 14px;margin:10px 0;color:#ffd9d4;display:none}
+.alert.show{display:block}
+.cf{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+.cf div{background:var(--pan);border-left:6px solid var(--red);border-radius:8px;padding:12px 14px}
+.cf b{display:block;margin-bottom:4px}
+.cf i{display:block;color:var(--gold);font-style:normal;margin-top:6px}
+.who{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr))}
+.who section{background:var(--pan);border-radius:10px;padding:14px 16px;border-top:6px solid var(--c)}
+.who h3{margin:0 0 8px;font:400 22px/1.1 "DM Serif Display",serif;color:var(--c)}
+.who h3 small{display:block;font:600 13px Inter,sans-serif;color:var(--mut)}
+.who ol{list-style:none;margin:0;padding:0}
+.who li{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:8px;padding:5px 0;border-bottom:1px solid #4d2830;font-size:15px}
+.who li span{color:var(--gold);font-weight:800}
+.who li em{font-style:normal;color:var(--mut)}
+.leg{display:flex;gap:12px;flex-wrap:wrap;font-size:14px;color:var(--mut);margin-top:8px}
+.leg span{display:inline-flex;gap:6px;align-items:center}
+.leg i{width:14px;height:14px;border-radius:50%;display:inline-block}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style></head><body><main>
+<h1>La notte del delitto, minuto per minuto</h1>
+<p class="mut">Solo per la regia. Fai scorrere il tempo o premi Play: ogni pallino è un personaggio e si muove nella casa seguendo le carte. Quando qualcosa non torna, compare un avviso rosso.</p>
+<div class="top">
+ <div><svg id="map" viewBox="0 0 740 430" role="img" aria-label="Piantina della casa con i personaggi che si muovono">
+ <rect width="740" height="430" fill="#2a0f15"/><rect x="648" y="272" width="84" height="144" rx="6" fill="none" stroke="#806b66" stroke-dasharray="5 5"/><text x="660" y="296" fill="#d4c2b2" font-size="13" font-weight="800" font-family="Inter">FUORI</text><text x="660" y="312" fill="#d4c2b2" font-size="11" font-family="Inter">il circolo</text>
+ <rect x="150" y="14" width="478" height="118" rx="6" fill="#33402f"/><text x="164" y="38" fill="#f0d9c8" font-size="15" font-weight="800" font-family="Inter">TERRAZZO</text><g class="sl" transform="translate(232,52)"><path d="M0 50 q-14 0 -10 -12 M-10 62 h118 q18 0 18 -16" stroke="#f2c14e" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M10 54 v8 M90 54 v8" stroke="#f2c14e" stroke-width="4"/><path d="M0 10 q0 -14 14 -14 h12 v22 h70 q14 0 14 14 v14 q0 8 -8 8 h-94 q-8 0 -8 -8z" fill="#b8282f"/><path d="M2 42 h106" stroke="#f2c14e" stroke-width="3"/><rect x="30" y="-10" width="30" height="24" rx="4" fill="#5b8c3a"/><path d="M45 -10 v24 M30 2 h30" stroke="#f2c14e" stroke-width="3"/></g><path class="sl" d="M352 80 L420 86 M352 80 L500 86" stroke="#e8d4a8" stroke-width="1.5" opacity=".7"/><g class="sl" transform="translate(400,96)"><path d="M-2 0 l-4 24 M8 0 l-2 24 M30 0 l2 24 M40 0 l4 24" stroke="#7a4a2a" stroke-width="5" stroke-linecap="round"/><ellipse cx="19" cy="-4" rx="26" ry="13" fill="#9a6235"/><path d="M38 -10 l10 -18" stroke="#9a6235" stroke-width="9" stroke-linecap="round"/><ellipse cx="54" cy="-30" rx="11" ry="8" fill="#9a6235"/><circle cx="64" cy="-28" r="3.5" fill="#c33"/><circle cx="53" cy="-33" r="1.8" fill="#1a0a05"/><path d="M48 -37 l-6 -14 m3 7 l-8 -2 M54 -38 l4 -14 m-2 6 l8 -4" stroke="#e8d4a8" stroke-width="3" stroke-linecap="round" fill="none"/></g><g class="sl" transform="translate(482,96)"><path d="M-2 0 l-4 24 M8 0 l-2 24 M30 0 l2 24 M40 0 l4 24" stroke="#7a4a2a" stroke-width="5" stroke-linecap="round"/><ellipse cx="19" cy="-4" rx="26" ry="13" fill="#9a6235"/><path d="M38 -10 l10 -18" stroke="#9a6235" stroke-width="9" stroke-linecap="round"/><ellipse cx="54" cy="-30" rx="11" ry="8" fill="#9a6235"/><circle cx="64" cy="-28" r="3.5" fill="#c33"/><circle cx="53" cy="-33" r="1.8" fill="#1a0a05"/><path d="M48 -37 l-6 -14 m3 7 l-8 -2 M54 -38 l4 -14 m-2 6 l8 -4" stroke="#e8d4a8" stroke-width="3" stroke-linecap="round" fill="none"/></g>
+ <rect x="150" y="140" width="330" height="124" rx="6" fill="#3a1a20"/><text x="164" y="164" fill="#f0d9c8" font-size="15" font-weight="800" font-family="Inter">SALOTTO</text>
+ <rect x="170" y="190" width="170" height="28" rx="8" fill="#6d2a33"/><ellipse cx="420" cy="236" rx="30" ry="16" fill="#6d2a33"/><text x="402" y="258" fill="#f0d9c8" font-size="12" font-family="Inter">cuccia</text><text x="196" y="209" fill="#f0d9c8" font-size="13" font-family="Inter">divano</text>
+ <rect x="150" y="272" width="330" height="144" rx="6" fill="#4a1a22"/><text x="164" y="296" fill="#f0d9c8" font-size="15" font-weight="800" font-family="Inter">CUCINA</text>
+ <rect x="156" y="304" width="150" height="16" rx="4" fill="#6d2a33"/><text x="160" y="336" fill="#f0d9c8" font-size="12" font-family="Inter">piano</text><rect x="360" y="296" width="112" height="54" rx="6" fill="#6d2a33"/><text x="398" y="290" fill="#f0d9c8" font-size="12" font-family="Inter">tavolo</text>
+ <g id="body" transform="translate(262,326) scale(.4)"><ellipse cx="260" cy="200" rx="230" ry="22" fill="#12050a" opacity=".6"/><g fill="none" stroke="#f7efe3" stroke-width="4" stroke-dasharray="10 7" stroke-linecap="round" opacity=".85"><path d="M70 150 q-10 -60 50 -62 q40 0 52 30 l200 -6 q60 0 70 30 l40 -22 m-40 22 l44 18 m-44 -18 q0 40 -70 44 l-240 0 q-50 0 -56 -54z"/></g><rect x="150" y="112" width="220" height="74" rx="36" fill="#c4202f"/><rect x="150" y="140" width="220" height="16" fill="#2a0d12"/><rect x="250" y="136" width="22" height="24" rx="3" fill="#f2c14e"/><rect x="360" y="124" width="70" height="26" rx="13" fill="#c4202f"/><rect x="360" y="160" width="70" height="26" rx="13" fill="#c4202f"/><rect x="420" y="120" width="34" height="34" rx="10" fill="#2a0d12"/><rect x="420" y="156" width="34" height="34" rx="10" fill="#2a0d12"/><circle cx="110" cy="130" r="40" fill="#f3c9a8"/><path d="M80 150 q30 46 70 10 q-4 -10 -10 -14 q-30 10 -60 4z" fill="#f7efe3"/><path d="M92 118 l12 12 M104 118 l-12 12 M118 118 l12 12 M130 118 l-12 12" stroke="#2a0d12" stroke-width="4" stroke-linecap="round"/><circle cx="111" cy="140" r="6" fill="#e07070"/><path d="M72 98 L72 162 L16 186z" fill="#c4202f"/><rect x="66" y="94" width="14" height="72" rx="7" fill="#f7efe3"/><circle cx="16" cy="186" r="11" fill="#fff"/><circle cx="196" cy="200" r="10" fill="#d8b27a"/><circle cx="216" cy="206" r="7" fill="#d8b27a"/></g>
+ <path id="buccia" d="" />
+ <rect x="488" y="140" width="140" height="124" rx="6" fill="#3a1a20"/><text x="500" y="164" fill="#f0d9c8" font-size="15" font-weight="800" font-family="Inter">STUDIO</text>
+ <rect x="488" y="272" width="140" height="144" rx="6" fill="#3a1a20"/><text x="500" y="296" fill="#f0d9c8" font-size="15" font-weight="800" font-family="Inter">INGRESSO</text>
+ <rect x="572" y="310" width="44" height="60" rx="4" fill="#12050a" stroke="#806b66"/><text x="560" y="388" fill="#d4c2b2" font-size="12" font-family="Inter">ascensore</text>
+  <rect x="14" y="14" width="130" height="98" rx="6" fill="#3a1a20"/><text x="22" y="33" fill="#f0d9c8" font-size="11" font-weight="800" font-family="Inter">CAMERA</text><text x="22" y="47" fill="#f0d9c8" font-size="11" font-weight="800" font-family="Inter">DEGLI OSPITI</text>
+ <rect x="14" y="120" width="104" height="102" rx="6" fill="#3a1a20"/><text x="22" y="139" fill="#f0d9c8" font-size="11" font-weight="800" font-family="Inter">CAMERA DELLE</text><text x="22" y="153" fill="#f0d9c8" font-size="11" font-weight="800" font-family="Inter">SORELLE</text>
+ <rect x="14" y="230" width="104" height="110" rx="6" fill="#3a1a20"/><text x="22" y="249" fill="#f0d9c8" font-size="11" font-weight="800" font-family="Inter">CAMERA DI</text><text x="22" y="263" fill="#f0d9c8" font-size="11" font-weight="800" font-family="Inter">MAMMA E PAPÀ</text>
+ <rect x="14" y="348" width="104" height="68" rx="6" fill="#3a1a20"/><text x="24" y="370" fill="#f0d9c8" font-size="15" font-weight="800" font-family="Inter">BAGNO</text>
+ <rect x="124" y="120" width="20" height="296" rx="4" fill="#3a1a20"/><text transform="translate(139,318) rotate(-90)" fill="#d4c2b2" font-size="11" font-weight="800" letter-spacing="2" font-family="Inter">CORRIDOIO</text>
+ <rect x="290" y="130" width="50" height="12" fill="#f2c14e" opacity=".6"/><rect x="540" y="130" width="50" height="12" fill="#f2c14e" opacity=".6"/><rect x="142" y="44" width="10" height="40" fill="#f2c14e" opacity=".6"/><rect x="126" y="110" width="16" height="12" fill="#f2c14e" opacity=".6"/><rect x="116" y="150" width="10" height="30" fill="#f2c14e" opacity=".6"/><rect x="116" y="300" width="10" height="30" fill="#f2c14e" opacity=".6"/><rect x="116" y="366" width="10" height="30" fill="#f2c14e" opacity=".6"/><rect x="142" y="180" width="10" height="40" fill="#f2c14e" opacity=".6"/><rect x="142" y="334" width="10" height="40" fill="#f2c14e" opacity=".6"/><rect x="250" y="262" width="44" height="12" fill="#f2c14e" opacity=".6"/><rect x="478" y="300" width="12" height="40" fill="#f2c14e" opacity=".6"/><rect x="540" y="262" width="44" height="12" fill="#f2c14e" opacity=".6"/>
+ 
+ <path id="cut" d="M352 76 l10 -6 M352 76 l10 6" stroke="#ff6b5e" stroke-width="3" opacity="0"/><g id="tok"></g></svg><div class="leg" id="leg"></div></div>
+ <div>
+  <div class="clock" id="clock">21:20</div>
+  <input type="range" id="t" min="0" max="165" step="0.25" value="0" aria-label="Ora della serata">
+  <div class="ctl"><button id="play">Play</button><select id="sp" aria-label="Velocità"><option value="2">Lento</option><option value="5" selected>Normale</option><option value="12">Veloce</option></select><button id="zia" class="on">Con la zia</button></div>
+  <div class="alert" id="alert"></div>
+  <ul class="ev" id="ev"></ul>
+ </div>
+</div>
+<h2>Cosa non tornava, e com'è stato sistemato</h2>
+<div class="cf" id="cf"></div>
+<h2>Dov'è ognuno, ora per ora</h2>
+<div class="who" id="who"></div>
+</main>
+<script>
+const ICO={
+ befana:`<path d="M20 84 Q34 62 52 48" stroke="#f2c14e" stroke-width="9" stroke-linecap="round" fill="none" opacity=".6"/><path d="M14 72 Q30 56 47 44 M30 90 Q42 70 56 54" stroke="#fff" stroke-width="3.5" stroke-linecap="round" fill="none" opacity=".55"/><polygon points="63.0,17.0 68.3,30.7 83.0,31.5 71.6,40.8 75.3,55.0 63.0,47.0 50.7,55.0 54.4,40.8 43.0,31.5 57.7,30.7" fill="#fff"/><circle cx="63" cy="38" r="4" fill="#f2c14e"/>`,
+ sole:`<circle cx="50" cy="50" r="15" fill="#fff"/><g stroke="#fff" stroke-width="5" stroke-linecap="round">${[0,45,90,135,180,225,270,315].map(a=>`<path d="M50 24 v-8" transform="rotate(${a} 50 50)"/>`).join("")}</g>`,
+ elfo:`<path d="M26 66 Q46 16 70 22 Q60 40 74 66z" fill="#fff"/><circle cx="72" cy="22" r="6" fill="#f2c14e"/><rect x="22" y="64" width="56" height="10" rx="5" fill="#f2c14e"/>`,
+ grinch:`<path d="M50 76 C20 56 22 30 38 30 C46 30 50 38 50 38 C50 38 54 30 62 30 C78 30 80 56 50 76z" fill="#fff"/><path d="M50 40 v26" stroke="#5f9e2f" stroke-width="3" stroke-dasharray="4 3"/>`,
+ krampus:`<path d="M31 44 Q20 28 25 12 Q33 30 44 36z M69 44 Q80 28 75 12 Q67 30 56 36z" fill="#fff"/><circle cx="50" cy="58" r="23" fill="#fff"/><path d="M39 51 l8 4 M61 51 l-8 4" stroke="#7a3b22" stroke-width="4.5" stroke-linecap="round"/><path d="M39 65 q11 10 22 0" stroke="#7a3b22" stroke-width="4.5" fill="none" stroke-linecap="round"/><path d="M45 69 l2 5 l2 -4 M55 69 l-2 5 l-2 -4" fill="#7a3b22"/>`,
+ gesu:`<ellipse cx="50" cy="34" rx="26" ry="9" fill="none" stroke="#f2c14e" stroke-width="5"/><circle cx="50" cy="62" r="15" fill="#fff"/>`,
+ babbo:`<path d="M24 66 Q30 26 58 20 Q74 18 80 40 Q72 30 62 34 Q70 48 74 66z" fill="#a51d24" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><circle cx="80" cy="42" r="9" fill="#fff"/><rect x="18" y="60" width="62" height="15" rx="7.5" fill="#fff"/>`,
+ zia:`<path d="M34 42 L33 20 L42 30 L50 16 L58 30 L67 20 L66 42z" fill="#f2c14e"/><circle cx="50" cy="16" r="3.5" fill="#fff"/><ellipse cx="50" cy="64" rx="31" ry="22" fill="#fff"/><path d="M38 47 q-6 17 0 37 M62 47 q6 17 0 37" stroke="#d9822b" stroke-width="2.5" fill="none" opacity=".45"/><path d="M37 58 l7 -6 l3 8z M63 58 l-7 -6 l-3 8z" fill="#d9822b"/><path d="M36 70 q14 11 28 0 l-4 4 l-3.5 -3 l-3.5 4 l-3 -4 l-3 4 l-3.5 -4 l-3.5 3z" fill="#d9822b"/>`
+};
+
+{
+const C={"befana": {"n": "L'Epifania", "p": "Mamma", "c": "#7a4a8c", "l": "B"}, "sole": {"n": "Il Sole Invitto", "p": "Papà", "c": "#c98a12", "l": "S"}, "elfo": {"n": "L'Elfa polemica", "p": "Carola", "c": "#2f8f5b", "l": "E"}, "grinch": {"n": "Il Grinch maldestro", "p": "Costanza", "c": "#5f9e2f", "l": "G"}, "krampus": {"n": "Il Krampus", "p": "Dil", "c": "#7a3b22", "l": "K"}, "gesu": {"n": "Gesù", "p": "Valerio", "c": "#3f7fb0", "l": "J"}, "zia": {"n": "La Signora Halloween", "p": "Zia", "c": "#d9822b", "l": "H"}};
+C.babbo={n:"Babbo Natale",p:"",c:"#e03a3a",l:"BN"};
+const T=s=>{const[h,m]=s.split(':');const H=+h;return ((H<12?H+24:H)*60+parseFloat(m))-(21*60+20)};
+const fmt=x=>{let m=Math.floor(x+21*60+20+1e-6);let h=Math.floor(m/60)%24;return String(h).padStart(2,"0")+":"+String(m%60).padStart(2,"0")};
+const P={sky:[400,-40],k1:[200,300],k2:[250,330],k3:[300,300],k4:[330,360],k5:[262,398],kK:[440,385],kJ:[205,395],kZ:[350,300],kG:[300,330],k4b:[330,330],kJ2:[300,360],kBN:[372,330],
+ divano1:[215,204],divano2:[290,204],salBN:[410,205],zSal:[355,222],salG:[370,232],sK:[272,268],sT:[315,136],stT:[565,136],stI:[562,268],stI2:[548,300],kI:[484,320],lift:[594,340],out:[690,350],
+ studio:[560,205],kTer:[520,112],kSci:[606,106],bnL:[388,112],terZ:[200,120],oT:[147,64],oWin:[128,64],ospiti:[70,72],oC:[134,116],c1:[134,128],cMp:[134,315],cSa:[134,200],cSo:[134,165],cKk:[134,354],cBa:[134,381],
+ mpC:[121,315],mp:[60,300],soC:[121,165],so1:[46,186],so2:[86,186],slitta:[300,122],baC:[121,381],ba:[60,392],cS:[147,200],cK:[147,354]};
+/* ogni traccia: [ora, punto] = è lì a quell'ora; [inizio, fine, [punti]] = si sposta lungo il percorso */
+const TR={
+ befana:[["21:20","k1"],["22:00","k1"],["22:00","22:01",["k1","sK","divano1"]],["22:30","divano1"],["22:30","22:31",["divano1","cS","cSa","cSo","soC"]],["22:32","soC"],["22:32","22:34",["soC","cSo","cKk","cK","kI","stI2","lift"]],["22:35","lift"],["22:35","22:37",["lift","out"]],["23:57","out"],["23:57","23:59",["out","lift"]],["23:59","23:59.6",["lift","kI","k6x"]],["00:05","k6x"]],
+ sole:[["21:20","k3"],["22:00","k3"],["22:00","22:01",["k3","sK","divano2"]],["23:40","divano2"],["23:40","23:41",["divano2","sK","k4"]],["23:45","k4"],["23:45","23:46.5",["k4","cK","cKk","cMp","mpC","mp"]],["00:00","mp"],["00:00","00:01.5",["mp","mpC","cMp","cKk","cK","k3"]],["00:05","k3"]],
+ elfo:[["21:20","k2"],["22:00","k2"],["22:00","22:01",["k2","cK","cKk","cSo","soC","so1"]],["23:15","so1"],["23:15","23:16",["so1","soC","cSo","cKk","cK","k4b"]],["23:35","k4b"],["23:35","23:36",["k4b","cK","cKk","cSo","soC","so1"]],["00:00","so1"],["00:00","00:01.5",["so1","soC","cSo","cKk","cK","k2"]],["00:05","k2"]],
+ grinch:[["21:20","k5"],["21:30","k5"],["21:30","21:31",["k5","cK","cKk","cBa","baC","ba"]],["22:52","ba"],["22:52","22:53",["ba","baC","cBa","cKk","cK","kG"]],["23:15","kG"],["23:15","23:15.6",["kG","cK","cKk","cBa"]],["23:16.2","cBa"],["23:16.2","23:16.6",["cBa","baC","ba"]],["00:01","ba"],["00:01","00:02",["ba","baC","cBa","cKk","cK","k5"]],["00:05","k5"]],
+ krampus:[["21:20","kK"],["22:00","kK"],["22:00","22:01",["kK","kI","stI","studio"]],["22:44","studio"],["22:44","22:45",["studio","stT","kTer"]],["22:50","kTer"],["22:50","22:51",["kTer","stT","studio"]],["00:00","studio"],["00:00","00:01.5",["studio","stI","kI","kK"]],["00:05","kK"]],
+ gesu:[["21:20","kJ"],["22:00","kJ"],["22:00","22:01",["kJ","cK","cKk","cSo","soC","so2"]],["23:50","so2"],["23:50","23:51",["so2","soC","cSo","cKk","cK","kJ2"]],["23:55","kJ2"],["23:55","23:55.7",["kJ2","cK","cKk","cSo","soC","so2"]],["00:00.5","so2"],["00:00.5","00:02",["so2","soC","cSo","cKk","cK","kJ"]],["00:05","kJ"]],
+ zia:[["21:20","kZ"],["21:30","kZ"],["21:30","21:31",["kZ","cK","cKk","c1","oC","ospiti"]],["22:44","ospiti"],["22:44","22:45",["ospiti","oWin"]],["22:54","oWin"],["22:54","22:55",["oWin","oT","slitta"]],["22:58","slitta"],["22:58","22:59",["slitta","oT","ospiti"]],["00:00","ospiti"],["00:00","00:01.5",["ospiti","oC","c1","cKk","cK","kZ"]],["00:05","kZ"]],
+ snoopy:[["21:20","cuS"],["23:59","cuS"],["23:59","23:59.4",["cuS","sK","dS"]],["00:05","dS"]],
+ nana:[["21:20","cuN"],["23:59","cuN"],["23:59","23:59.4",["cuN","sK","dN"]],["00:05","dN"]],
+ babbo:[["21:20","sky"],["22:44","sky"],["22:44","22:45",["sky","bnL"]],["22:50","bnL"],["22:50","22:51.5",["bnL","sT","salBN","sK","kBN"]],["23:53","kBN"]]
+};
+P.k6x=[360,392];P.cuS=[410,236];P.cuN=[428,238];P.dS=[455,300];P.dN=[462,318];
+const STATE={sole:[["22:25","23:40","dorme"]],elfo:[["23:36","00:00","dorme"]],befana:[["22:37","23:57","al circolo"]],babbo:[["23:53","99:00","morto"]]};
+const kf={};
+for(const r in TR){const k=[];for(const e of TR[r]){if(e.length===2)k.push([T(e[0]),P[e[1]]]);else{const[a,b,pts]=e,ta=T(a),tb=T(b);const ps=pts.map(n=>P[n]);let L=[0];for(let i=1;i<ps.length;i++)L.push(L[i-1]+Math.hypot(ps[i][0]-ps[i-1][0],ps[i][1]-ps[i-1][1]));ps.forEach((p,i)=>k.push([ta+(tb-ta)*(L.at(-1)?L[i]/L.at(-1):0),p]))}}kf[r]=k}
+const pos=(r,t)=>{const k=kf[r];if(t<=k[0][0])return k[0][1];for(let i=1;i<k.length;i++){if(t<=k[i][0]){const[a,p]=k[i-1],[b,q]=k[i];const f=b>a?(t-a)/(b-a):1;return[p[0]+(q[0]-p[0])*f,p[1]+(q[1]-p[1])*f]}}return k.at(-1)[1]};
+const st=(r,t)=>(STATE[r]||[]).find(([a,b])=>t>=T(a)&&t<T(b))?.[2]||"";
+const EV=[["21:20", "cucina", "Cena della Vigilia, tutti insieme intorno al tavolo."], ["21:30", "cucina", "Fine della cena. Epifania, Elfa, Krampus e Gesù puliscono, il Sole mangia il gelato. Il Grinch va in bagno."], ["21:30", "camere", "(Zia) La Signora di Halloween va «a letto presto» nella camera degli ospiti, con Sansa.", 1], ["22:00", "salotto", "Cucina pulita. Sole ed Epifania sul divano. Elfa e Gesù nella camera delle sorelle. Krampus nello studio."], ["22:25", "salotto", "Il Sole si addormenta sul divano, profondamente."], ["22:30", "corridoio", "L'Epifania dà la buonanotte a Elfa e Gesù («Vado a dormire»), poi passa dalla cucina e dall'ingresso: davanti allo studio sente il Krampus che prova il discorso. Esce in ascensore."], ["22:38", "fuori", "L'Epifania timbra al circolo (borsone, prova 1)."], ["22:45", "terrazzo", "Babbo Natale atterra. Il Krampus esce dallo studio e gli mostra il «Piano di successione»: lite. Nessuno la sente."], ["22:45", "camere", "(Zia) Dalla porta della sua camera la Signora guarda il terrazzo: c'è il Krampus, aspetta.", 1], ["22:50", "cucina", "Babbo Natale entra dal salotto (il Sole dorme) e va dritto in cucina: apre tutti gli sportelli in cerca di latte e biscotti. Il Krampus torna nello studio a finire la presentazione per un cliente."], ["22:53", "cucina", "Il Grinch sente il baccano dal bagno e va in cucina dal corridoio: gli offre la teglia dei suoi biscotti e versa due bicchieri di latte intero. Babbo Natale si lamenta del Krampus."], ["22:55", "terrazzo", "(Zia) Terrazzo libero: la Signora esce con Sansa e taglia le redini della slitta (prova 9). Poi torna a letto.", 1], ["23:15", "corridoio", "Il Grinch corre in bagno e nel corridoio incrocia l'Elfa: «Vado a farmi la doccia!» (la sente anche Gesù). Ci resta fino a mezzanotte."], ["23:15", "cucina", "L'Elfa va al suo appuntamento con Babbo Natale: le renne non lo reggono più. Piano alimentare in cambio dell'annullamento del trasferimento in Toscana; misure, allergie e la scheda nutrizionale."], ["23:30", "cucina", "Ora scritta sulla scheda nutrizionale (prova 3)."], ["23:35", "camere", "L'Elfa torna in camera e dice a Gesù: «Babbo Natale ha annullato il trasferimento, me l'ha appena detto in cucina!». Restano a Roma; si addormenta."], ["23:37", "studio", "Il Krampus manda la mail «Riorganizzazione» (prova 5)."], ["23:40", "cucina", "Il Sole si sveglia, sente Babbo Natale in cucina e va a spiegargli la vera storia del Natale. Il Krampus li sente dallo studio."], ["23:43", "cucina", "Il Sole chiede a Claude sul telefono e lo dimentica sul tavolo (prova 2)."], ["23:45", "camere", "Il Sole va a letto e vede che l'Epifania non c'è."], ["23:50", "cucina", "Gesù va in cucina a porgere l'altra guancia: biscotti a forma di pesce, il latte diventa vino."], ["23:51", "fuori", "L'Epifania esce dal circolo (timbro)."], ["23:52", "cucina", "«Auguri!»: brindisi. Il Grinch lo sente dal bagno."], ["23:53", "cucina", "Babbo Natale beve, tossisce e si accascia: shock allergico (referto: tra le 23:50 e le 23:58)."], ["23:55", "corridoio", "Gesù scappa nella camera delle sorelle e si sdraia accanto all'Elfa."], ["23:55", "camere", "(Zia) Dalla camera degli ospiti sente qualcuno entrare nella camera accanto; Sansa ringhia.", 1], ["23:59", "ingresso", "L'Epifania risale in ascensore e lascia il borsone dietro la porta (il Krampus lo sente dallo studio); Snoopy e Nana corrono dal salotto alla cucina, verso l'ingresso, abbaiando. In cucina vede le briciole, poi Babbo Natale."], ["00:00", "cucina", "Arrivano tutti. Il Grinch esce dal bagno per ultimo."]];
+const CF=[];
+const FIXED=["La lite delle 22:45 non la sente nessuno: il Sole dorme profondamente. Il Grinch la scopre da Babbo Natale, che in cucina si lamenta del Krampus.", "Babbo Natale entra e va dritto in cucina; il Grinch lo sente dal bagno e lo raggiunge dal corridoio, senza passare dal salotto.", "Dopo la lite il Krampus torna nello studio (presentazione per un cliente): il terrazzo resta libero, e la zia può uscire a tagliare le redini della slitta.", "Niente più passi fuori dallo studio: poco prima di mezzanotte il Krampus crede di sentire l'ascensore (l'Epifania che rientra).", "Allergie: nel piano restano quattro; l'Elfa e il Krampus dicono che la più grave è l'uva. Nel computer la nota diventa «solo pandori, o panettoni senza uvetta!».", "Niente più banana nella storia: l'Elfa ha un appuntamento con Babbo Natale e gli prepara la scheda nutrizionale. Il piano alimentare non è più spostato: l'Elfa trova Valerio con i piedi gelati.", "La camera delle sorelle ora è accanto a quella degli ospiti: la zia sente Gesù rientrare."];
+const WHO=[
+ ["befana",[["21:30","cucina","pulisce con Elfa, Krampus e Gesù"],["22:00","salotto","sul divano con il Sole, davanti alla TV"],["22:30","corridoio","buonanotte a Elfa e Gesù: «Vado a dormire»"],["22:33","ingresso","passa davanti allo studio, sente il Krampus provare il discorso; esce in ascensore con la motoscopa"],["22:38","circolo","timbra l'ingresso, si allena"],["23:51","circolo","timbra l'uscita"],["23:59","cucina","risale, i cani abbaiano; trova le briciole, poi il corpo"],["00:00","cucina","dice di venire dalla camera"]]],
+ ["sole",[["21:30", "cucina", "mangia il gelato"], ["22:00", "salotto", "sul divano con l'Epifania"], ["22:25", "salotto", "si addormenta profondamente"], ["23:40", "cucina", "si sveglia, sente Babbo Natale versarsi il latte e gli spiega la storia del Natale"], ["23:43", "cucina", "chiede a Claude e dimentica il telefono sul tavolo"], ["23:45", "camera di mamma e papà", "va a letto: l'Epifania non c'è"], ["00:00", "cucina", "svegliato dai cani"]]],
+ ["elfo",[["21:30", "cucina", "pulisce, fa notare chi è sparito"], ["22:00", "camera delle sorelle", "con Gesù"], ["23:15", "corridoio", "incrocia il Grinch: «Vado a farmi la doccia!» (e fino adesso che ha fatto?)"], ["23:15", "cucina", "appuntamento con Babbo Natale: piano alimentare in cambio di niente Toscana; misure e scheda nutrizionale"], ["23:35", "camera delle sorelle", "«Restiamo a Roma!», poi si addormenta"], ["00:00", "camera delle sorelle", "svegliata dai cani: Valerio ha i piedi gelati"]]],
+ ["grinch",[["21:30", "bagno", "«Devo andare in bagno»: niente pulizie"], ["22:52", "bagno", "sente un gran baccano in cucina"], ["22:53", "cucina", "trova Babbo Natale che apre gli sportelli; gli offre la teglia e due bicchieri di latte intero; lui si lamenta del Krampus"], ["23:15", "corridoio", "incrocia l'Elfa: «Vado a farmi la doccia»"], ["23:16", "bagno", "ci resta per colpa del latte"], ["23:52", "bagno", "sente «Auguri!», bicchieri e un tonfo"], ["00:00", "cucina", "arriva per ultima"]]],
+ ["krampus",[["21:30","cucina","aiuta a pulire"],["22:00","studio","fattura e prepara il «Piano di successione»"],["22:30","studio","prova il discorso ad alta voce"],["22:45","terrazzo","mostra le slide a Babbo Natale: lite"],["22:50","studio","torna a finire la presentazione per un cliente di domani"],["23:37","studio","manda la mail «Riorganizzazione»"],["23:40","studio","sente il Sole in cucina parlare dei Romani"],["23:59","studio","gli sembra di sentire l'ascensore"],["00:00","cucina","svegliato dai cani"]]],
+ ["gesu",[["21:30", "cucina", "aiuta a pulire"], ["22:00", "camera delle sorelle", "con l'Elfa"], ["23:15", "camera delle sorelle", "l'Elfa esce: «Esco un attimo, non dirlo a nessuno»; sente il Grinch nel corridoio: «Vado a farmi la doccia»"], ["23:35", "camera delle sorelle", "l'Elfa torna: «Babbo Natale ha annullato il trasferimento, me l'ha appena detto in cucina!»: è in casa"], ["23:50", "cucina", "porge l'altra guancia: biscotti a pesce, latte in vino"], ["23:53", "cucina", "Babbo Natale beve e si accascia"], ["23:55", "camera delle sorelle", "scappa e si sdraia accanto all'Elfa"], ["23:59", "camera delle sorelle", "sente salire l'ascensore, poi i cani"], ["00:00", "cucina", "arriva con gli altri"]]],
+ ["zia",[["21:30", "camera degli ospiti", "«a letto presto» con Sansa"], ["22:45", "camera degli ospiti", "dalla porta sul terrazzo vede il Krampus e Babbo Natale litigare"], ["22:55", "terrazzo", "terrazzo libero: taglia le redini della slitta con le forbici"], ["22:59", "camera degli ospiti", "torna a letto, soddisfatta"], ["23:55", "camera degli ospiti", "sente qualcuno entrare nella camera accanto, Sansa ringhia"], ["00:00", "cucina", "i cani abbaiano: va in cucina"]]],
+ ["babbo",[["22:45", "terrazzo", "atterra con la slitta; lite con il Krampus"], ["22:50", "cucina", "entra dal salotto e va dritto in cucina a cercare latte e biscotti"], ["22:53", "cucina", "con il Grinch: teglia di biscotti e latte intero"], ["23:15", "cucina", "con l'Elfa: piano alimentare e misure"], ["23:35", "cucina", "da solo"], ["23:40", "cucina", "con il Sole: i Romani"], ["23:45", "cucina", "da solo, cerca altri biscotti"], ["23:50", "cucina", "con Gesù: biscotti a pesce, latte in vino"], ["23:53", "cucina", "muore"], ["00:00", "terrazzo", "(la partenza prevista per Parigi)"]]]
+];
+const $=id=>document.getElementById(id);
+let zia=true,t=0,playing=false;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const roles=()=>["befana","sole","elfo","grinch","krampus","gesu"].concat(zia?["zia"]:[]).concat(["babbo"]);
+const off={befana:[-7,-7],sole:[7,-7],elfo:[-7,7],grinch:[7,7],krampus:[0,-9],gesu:[9,0],zia:[-9,0],babbo:[0,0]};
+function draw(){
+ const tok=roles().map(r=>{let[x,y]=pos(r,t);const s=st(r,t);if(r==="babbo"&&s==="morto")return"";if(r==="babbo"&&y<0)return"";const o=off[r];x+=o[0]*0.4;y+=o[1]*0.4;const c=C[r];const L=c.l.length>1?11:13;
+  return `<g transform="translate(${x.toFixed(1)},${y.toFixed(1)})" opacity="${s==="dorme"?0.6:1}">${(()=>{const R0=r==="babbo"?19:17;return `<circle r="${R0+1}" fill="#fff"/><g transform="translate(${-R0},${-R0}) scale(${R0/50})"><circle cx="50" cy="50" r="50" fill="${c.c}"/>${ICO[r]}</g>`})()}${s?`<text y="${r==="babbo"?-23:-21}" text-anchor="middle" font-size="11" font-weight="700" font-family="Inter" fill="#f7efe3">${esc(s)}</text>`:""}${r==="zia"?`<circle cx="14" cy="10" r="5" fill="#ff9a3c" stroke="#fff"/>`:""}</g>`}).join("");
+ const dogs=["snoopy","nana"].map((d,i)=>{const[x,y]=pos(d,t);return `<circle cx="${x}" cy="${y}" r="6" fill="${i?"#8a5a2b":"#fff"}"/>`}).join("")+(t>=T("23:59")&&t<T("00:01")?(()=>{const[x,y]=pos("snoopy",t);return `<text x="${x-14}" y="${y-12}" font-size="12" font-weight="800" fill="#f2c14e" font-family="Inter">BAU!</text>`})():"");
+ $("tok").innerHTML=dogs+tok;
+ document.querySelectorAll("#map .sl").forEach(e=>e.style.opacity=t>=T("22:45")?1:0);
+ $("body").style.opacity=t>=T("23:53")?1:0;
+ $("buccia").style.opacity=t>=T("23:25")?1:0;$("cut").style.opacity=zia&&t>=T("22:57")?1:0;
+ $("clock").textContent=fmt(t);$("t").value=t;
+ const evs=EV.filter(e=>!e[3]||zia);let cur=-1;evs.forEach((e,i)=>{if(T(e[0])<=t+1e-6)cur=i});
+ document.querySelectorAll("#ev li").forEach((li,i)=>{li.classList.toggle("now",i===cur)});
+ const now=$("ev").querySelector(".now");if(now){const ul=$("ev");ul.scrollTop=now.offsetTop-ul.offsetTop-ul.clientHeight/2;}
+ const bad=CF.filter(c=>c.a&&(!c.z||zia)&&t>=T(c.a)&&t<T(c.b));
+ $("alert").innerHTML=bad.map(c=>`<b>Non torna: ${esc(c.t)}</b><br>${esc(c.d)}`).join("<hr>");$("alert").classList.toggle("show",bad.length>0);
+}
+function list(){
+ const evs=EV.filter(e=>!e[3]||zia);
+ $("ev").innerHTML=evs.map(e=>`<li data-t="${T(e[0])}"><b>${e[0]}</b>${esc(e[2])}</li>`).join("");
+ $("ev").querySelectorAll("li").forEach(li=>li.onclick=()=>{t=+li.dataset.t;stop();draw()});
+ $("leg").innerHTML=roles().map(r=>`<span><i style="background:${C[r].c}"></i>${esc(C[r].p?C[r].p+" · ":"")}${esc(C[r].n)}</span>`).join("")+`<span><i style="background:#fff"></i>Snoopy</span><span><i style="background:#8a5a2b"></i>Nana</span>${zia?`<span><i style="background:#ff9a3c"></i>Sansa</span>`:""}`;
+ $("cf").innerHTML=FIXED.map(x=>`<div style="border-left-color:#5fae5f"><b>Sistemato</b>${esc(x)}</div>`).join("");
+ $("who").innerHTML=WHO.filter(([r])=>zia||r!=="zia").map(([r,rows])=>`<section style="--c:${C[r].c}"><h3>${esc(C[r].n)}<small>${esc(C[r].p||"la vittima")}</small></h3><ol>${rows.map(([h,w,x])=>`<li><span>${h}</span><div><b>${esc(w)}</b> <em>· ${esc(x)}</em></div></li>`).join("")}</ol></section>`).join("");
+ draw();
+}
+let raf,last;
+function loop(ts){if(!playing)return;if(last)t+=(ts-last)/1000*(+$("sp").value);last=ts;if(t>=165){t=165;stop()}draw();raf=requestAnimationFrame(loop)}
+function stop(){playing=false;$("play").textContent="Play";$("play").classList.remove("on")}
+$("play").onclick=()=>{if(playing){stop();return}if(t>=165)t=0;playing=true;last=0;$("play").textContent="Pausa";$("play").classList.add("on");raf=requestAnimationFrame(loop)};
+$("t").oninput=e=>{t=+e.target.value;stop();draw()};
+$("zia").onclick=()=>{zia=!zia;$("zia").classList.toggle("on",zia);$("zia").textContent=zia?"Con la zia":"Senza la zia";list()};
+list();
+}
+</script></body></html>
