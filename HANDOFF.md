@@ -47,7 +47,7 @@ Cani di casa: Snoopy e Nana (fanno anche l'autopsia). Snoopy e Nana sono lagotti
 
 Preparazione → Il delitto → Presentazioni → Primo sospetto → Le domande → L'accusa → Gli obiettivi → La verità → Il ritorno → Classifica.
 
-- **Il delitto:** sulla TV l'introduzione si scrive da sola, lettera per lettera (`tyStart`, velocità in `TYMS`). Un tocco sul testo o «Avanti» la completa; poi compaiono il titolo e la piantina. Qui si distribuiscono le carte.
+- **Il delitto:** sulla TV l'introduzione si scrive da sola, lettera per lettera (`tyStart`, velocità in `TYMS`), con il ticchettio dei tasti (`tasto`). Un tocco sul testo o «Avanti» la completa; poi compaiono il titolo e la piantina. Qui si distribuiscono le carte.
 - **Telefoni:** si collegano al «Primo sospetto»: QR, nome, voto. La vecchia fase 2 («I personaggi») viene saltata da `go`; nel codice i numeri delle fasi non sono cambiati.
 - **Carte:** ognuno ha 8 carte piegate a metà. Il personaggio e Il mio alibi sono scoperte; Innocente/assassino e le 2 missioni sono coperte e private; movente, «La mia notte» e «Ho visto» si possono girare.
 - **Le domande:** a turno, una domanda a testa, a scelta multipla. Non si può cambiare domanda.
@@ -116,6 +116,7 @@ Il gioco segue questo ordine:
 
 - Il gioco si apre su GitHub Pages dal telefono di chi conduce, in orizzontale, e si proietta sulla TV con AirPlay. Si comanda tutto toccando quello schermo. La regia su un secondo telefono resta possibile («Comandi su un altro telefono» sulla prima schermata), ma non serve.
 - Sui telefoni la pagina della TV usa una larghezza fissa di 1280 (classe `mir`, funzione `vport`); lo schermo resta acceso con il Wake Lock.
+- **A schermo intero:** in Safari, Condividi → Aggiungi alla schermata Home; aperto dall'icona (`icona.png`) il gioco non ha le barre. L'app della Home ha una memoria separata da Safari: la partita va iniziata e finita nello stesso posto.
 - **Voti:** passano da ntfy.sh, che accetta 250 messaggi al giorno. Senza regia la pagina manda solo quello che serve ai telefoni (`phoneKey`): poche decine di messaggi a partita. Se un telefono non va, si vota da quello di un altro («Non sono…») o a mano sulla TV.
 - **L'accusa** ha due parti: chi è stato (5 punti) e se l'omicidio è colposo o doloso (altri 2 punti, solo a chi ha indovinato il colpevole). Risposta giusta: **colposo** (`KDOL`), perché Gesù non sapeva dell'allergia. Le regole stampate non lo dicono: va spiegato a voce.
 - **Missione indovinata?** (schermata delle domande e discussione): registra chi l'ha scoperta; la missione non vale più.

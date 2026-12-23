@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" id="mvp" content="width=device-width, initial-scale=1">
-<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Babbo Natale"><meta name="theme-color" content="#1a080c">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Babbo Natale"><link rel="apple-touch-icon" href="icona.png"><meta name="theme-color" content="#1a080c">
 <title>Chi ha ucciso Babbo Natale?</title>
 <meta name="claude:search" content="Un gioco con delitto da risolvere per una serata di Natale in famiglia: Babbo Natale è stato trovato morto in cucina e sette sospettati devono scoprire chi è stato. La TV mostra la piantina della casa con nove prove chiuse, che si aprono rispondendo giusto alle domande di un quiz; ognuno ha le sue carte stampate e vota dal telefono, e la regia comanda tutto dal suo telefono.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -660,7 +660,7 @@ const zombieSvg=`<svg viewBox="0 0 300 340" role="img" aria-label="Babbo Natale 
 function stage(){
  const ph=S.phase,cu=culpritOf(S.code);
  if(ph===0&&MODE==="r")return `<h2>Collegata alla partita <span class="type gold">${esc(S.code)}</span></h2><p class="lead">${linked?"La TV è collegata: da qui comandi tutto il gioco.":"In attesa della TV…"}</p><p class="muted">Quando arrivano tutti, premi «Avanti».</p>`;
- if(ph===0)return `<div class="hero" style="align-items:center"><div><h1>Chi ha ucciso Babbo Natale?</h1><p class="lead">Una cena della Vigilia, sette sospettati, un colpevole.</p><div class="row"><button id="ini" style="font-size:24px;padding:16px 34px">Inizia</button></div><div class="row" style="margin-top:26px"><button class="ghost" id="vr">${VR?"Nascondi il codice della regia":"Comandi su un altro telefono"}</button><button class="ghost" id="stp">Stampa le carte</button><button class="ghost" id="rst">Azzera tutto</button></div></div><div style="text-align:center">${VR?`<p class="muted">Regia · solo per chi conduce, svela il colpevole</p><div class="qr" id="qrr"></div><p class="muted">Partita <b class="type">${esc(S.code)}</b></p>`:`<svg class="dead" viewBox="0 0 520 240" style="margin:auto;max-width:520px" aria-hidden="true">${DEADG}</svg>`}</div></div>`;
+ if(ph===0)return `<div class="hero" style="align-items:center"><div><h1>Chi ha ucciso Babbo Natale?</h1><p class="lead">Una cena della Vigilia, sette sospettati, un colpevole.</p><div class="row"><button id="ini" style="font-size:24px;padding:16px 34px">Inizia</button></div><div class="row" style="margin-top:26px"><button class="ghost" id="vr">${VR?"Nascondi il codice della regia":"Comandi su un altro telefono"}</button><button class="ghost" id="stp">Stampa le carte</button><button class="ghost" id="rst">Azzera tutto</button></div>${navigator.standalone===false&&document.documentElement.classList.contains("mir")?`<p class="muted" style="margin-top:14px">Per togliere le barre di Safari: Condividi → Aggiungi alla schermata Home, poi apri il gioco da lì.</p>`:""}</div><div style="text-align:center">${VR?`<p class="muted">Regia · solo per chi conduce, svela il colpevole</p><div class="qr" id="qrr"></div><p class="muted">Partita <b class="type">${esc(S.code)}</b></p>`:`<svg class="dead" viewBox="0 0 520 240" style="margin:auto;max-width:520px" aria-hidden="true">${DEADG}</svg>`}</div></div>`;
  if(ph===1&&MODE==="tv"&&TY&&!TY.end)return `<div class="tyw" id="tyw"><p class="type gold">Roma, ultimo piano · notte della Vigilia</p><p class="tyt"><span id="tya"></span><i id="tyc"></i><span id="tyb"></span></p></div>`;
  if(ph===1)return `<div class="hero${MODE==="tv"?" svela":""}"><div><p class="type gold">Roma, ultimo piano · notte della Vigilia</p><h1>Babbo Natale è morto.</h1><p class="lead" style="font-size:clamp(16px,1.35vw,22px)">${esc(intro())}</p><p class="lead gold" style="font-size:clamp(24px,2.2vw,34px)">Il colpevole è in questa stanza.</p><p class="lead">Ora ognuno riceve le sue otto carte e le legge in silenzio.</p></div><div>${plan([])}<p class="muted" style="text-align:center;margin-top:8px">La scena del crimine: ${NPV()-1} prove, ancora tutte chiuse.</p></div></div>`;
  if(ph===3)return presScreen();
@@ -746,11 +746,20 @@ return {map,frame,play,rew,speed,sp};
 /* «Il delitto»: l'introduzione si scrive da sola, lettera per lettera. Vive solo sulla TV, non passa dai telefoni */
 let TY=null,lastPh=null;
 const TYMS=48,tyWait=(c,n)=>/[.!?…]/.test(c)&&(!n||n===" ")?750:/[,:;]/.test(c)?260:0;
+/* ticchettio dei tasti: un colpo secco di rumore più un tonfo basso. L'audio si sblocca al primo tocco */
+let AC=null,ACN=null;
+addEventListener("click",()=>{if(MODE!=="tv")return;try{
+ if(navigator.audioSession)navigator.audioSession.type="playback";
+ if(!AC){AC=new (window.AudioContext||window.webkitAudioContext)();ACN=AC.createBuffer(1,Math.floor(AC.sampleRate*.04),AC.sampleRate);const d=ACN.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,5)}
+ if(AC.state!=="running")AC.resume()}catch(e){}},true);
+function tasto(sp){if(!AC||AC.state!=="running")return;const t=AC.currentTime,v=(sp?.35:.6)*(.8+Math.random()*.4);
+ const n=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain();n.buffer=ACN;f.type="bandpass";f.frequency.value=(sp?1500:2600)+Math.random()*700;f.Q.value=.9;g.gain.value=v;n.connect(f).connect(g).connect(AC.destination);n.start(t);
+ const o=AC.createOscillator(),h=AC.createGain();o.type="triangle";o.frequency.setValueAtTime(190,t);o.frequency.exponentialRampToValueAtTime(70,t+.05);h.gain.setValueAtTime(v*.45,t);h.gain.exponentialRampToValueAtTime(.001,t+.06);o.connect(h).connect(AC.destination);o.start(t);o.stop(t+.07)}
 function tyStart(){
  const t=intro(),at=[];let k=900;for(let i=0;i<t.length;i++){at.push(k);k+=TYMS+(t[i]===" "?0:(hstr(i+t[i])%36)-12)+tyWait(t[i],t[i+1])}
- const o=TY={end:false,t0:performance.now(),skip(){o.end=true;if(TY===o&&S.phase===1)render()}};
+ const o=TY={end:false,t0:performance.now(),n:0,skip(){o.end=true;if(TY===o&&S.phase===1)render()}};
  const step=()=>{if(TY!==o||o.end)return;if(S.phase!==1||MODE!=="tv"){o.end=true;return}
-  const e=performance.now()-o.t0;let n=0;while(n<at.length&&at[n]<=e)n++;
+  const e=performance.now()-o.t0;let n=0;while(n<at.length&&at[n]<=e)n++;if(n>o.n){tasto(t[n-1]===" ");o.n=n}
   const a=$("#tya"),b=$("#tyb");if(a&&(a.textContent.length!==n||(!b.textContent&&n<t.length))){a.textContent=t.slice(0,n);b.textContent=t.slice(n)}
   if(e>k+1800){o.skip();return}requestAnimationFrame(step)};
  requestAnimationFrame(step);
