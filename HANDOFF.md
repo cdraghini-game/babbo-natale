@@ -110,6 +110,17 @@ Il gioco segue questo ordine:
 
 **I punti.** Accusa giusta: 5. Primo sospetto giusto: 2. Ogni risposta giusta: 1. Ogni missione completata: 2. «La mia notte» girata: meno 2. L'assassino prende 1 punto per ogni persona che non lo accusa: sia nel primo sospetto, sia nell'accusa finale.
 
+### La serata con un telefono solo (AirPlay)
+
+- Il gioco si apre su GitHub Pages dal telefono di chi conduce, in orizzontale, e si proietta sulla TV con AirPlay. Si comanda tutto toccando quello schermo. La regia su un secondo telefono resta possibile («Comandi su un altro telefono» sulla prima schermata), ma non serve.
+- Sui telefoni la pagina della TV usa una larghezza fissa di 1280 (classe `mir`, funzione `vport`); lo schermo resta acceso con il Wake Lock.
+- **Voti:** passano da ntfy.sh, che accetta 250 messaggi al giorno. Senza regia la pagina manda solo quello che serve ai telefoni (`phoneKey`): poche decine di messaggi a partita. Se un telefono non va, si vota da quello di un altro («Non sono…») o a mano sulla TV.
+- **L'accusa** ha due parti: chi è stato (5 punti) e se l'omicidio è colposo o doloso (altri 2 punti, solo a chi ha indovinato il colpevole). Risposta giusta: **colposo** (`KDOL`), perché Gesù non sapeva dell'allergia. Le regole stampate non lo dicono: va spiegato a voce.
+- **Missione indovinata?** (schermata delle domande e discussione): registra chi l'ha scoperta; la missione non vale più.
+- **Premi speciali**, accanto alla classifica e senza punti (`awards`): «Memoria di famiglia» (domande delle categorie Famiglia e Animali di casa), «Naso da segugio» (prove aperte, referto compreso), «Terzo grado» (carte fatte girare con gli interrogatori più missioni indovinate). In caso di parità il premio è condiviso.
+- «Ho toccato per sbaglio» annulla l'ultima risposta. «Azzera tutto» (prima e ultima schermata) serve dopo la prova generale.
+- La libreria del QR è dentro `index.html`.
+
 ## Le domande del trivia (56)
 
 Ordine in cui escono; le ultime 14 sono di riserva. Una domanda non va mai a chi è in `w`, e se c'è `only` va solo a quelle persone. Le domande non si ripetono. Nelle simulazioni una partita usa di solito 19–38 turni.
@@ -282,6 +293,7 @@ TV, regia e telefoni si parlano attraverso ntfy.sh (`NTFY`). Lo stato della part
 2. Fai le prove con Node e Playwright, dalla cartella del repository (le foto finiscono nella cartella indicata da `OUT`):
    - `node strumenti/partita.js 4 .6`: 4 partite intere in locale, con il 60% di risposte giuste.
    - `node strumenti/dispositivi.js`: TV, regia e 7 telefoni insieme.
+   - `node strumenti/telefono.js`: un telefono solo in orizzontale e 7 che votano; conta anche i messaggi.
    - `node strumenti/verita.js`: le 21 vignette sulla TV.
 3. `node strumenti/stampa.js` controlla che niente esca dai bordi (deve stampare due liste vuote) e rifà `stampa/da-stampare.pdf`.
 4. Le immagini delle prove sono in `strumenti/img/prove/*.svg`; nel gioco stanno in `PIMG`, nello stesso ordine di `PV`.

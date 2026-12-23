@@ -21,7 +21,7 @@ console.log('primo sospetto',await tv.locator('.vgi.on').count(),'/ 7');await r.
 const tx=await g.gesu.locator('body').innerText();console.log('telefono durante le domande:',JSON.stringify(tx.trim()),/assassino|vino/i.test(tx)?'SVELA!':'non svela niente');
 const o=await r.locator('.opt').allTextContents();await r.click('.opt >> nth='+o.findIndex(x=>x.includes('✓')));await r.click('#qgo');await r.click('.ov [data-pv="8"]');await W();
 console.log('TV mostra',await tv.locator('.ov h2').textContent());await r.click('#ovx');await W();
-await r.click('#next');await W(1300);for(const k of RR){await g[k].selectOption('#as',k==='sole'?'zia':'gesu');await g[k].click('#asend')}
+await r.click('#next');await W(1300);for(const k of RR){await g[k].selectOption('#as',k==='sole'?'zia':'gesu');await g[k].selectOption('#ad','c');await g[k].click('#asend')}
 await W(2000);console.log('accuse',await tv.locator('.vgi.on').count(),'/ 7');
 await r.click('#next');await W(500);await r.click('#next');await W(500);await r.click('#rev');await W(1500);
 await r.screenshot({path:OUT+'/d-regia.png'});await r.click('#aplay');await W();console.log('pausa sulla TV:',await tv.locator('#aplay').textContent());
