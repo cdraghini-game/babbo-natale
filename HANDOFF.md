@@ -24,7 +24,7 @@ Per la serata usa il link GitHub: è quello pensato per TV, regia e telefoni ins
 | File | Cosa è |
 |---|---|
 | `index.html` | **Tutto il gioco** in un solo file: TV, regia (`#r-CODICE`), telefoni (`#g-CODICE`), stampa (`#stampa`). |
-| `stampa/da-stampare.pdf` | Tutto da stampare (47 fogli). |
+| `stampa/da-stampare.pdf` | Tutto da stampare (59 fogli). |
 | `regia/notte-del-delitto.html` | Sorgente dell'artefatto «La notte del delitto». |
 | `regia/fumetto.html` | Sorgente dell'artefatto con il fumetto (21 vignette). È anche dentro il gioco: sulla TV e nella regia, fase «La verità», e negli ultimi quattro fogli della stampa. |
 | `strumenti/` | Script di modifica e di prova (vedi sotto). |
@@ -215,18 +215,18 @@ Ordine in cui escono; le ultime 7 sono di riserva. Una domanda non va mai a chi 
 
 ## Cosa stampare
 
-Un solo PDF, `stampa/da-stampare.pdf`: 47 fogli. A4, a colori, solo fronte, scala 100%, con la grafica di sfondo attiva.
+Un solo PDF, `stampa/da-stampare.pdf`: 59 fogli. A4, a colori, solo fronte, scala 100%, con la grafica di sfondo attiva.
 
-1. **Fogli 1 e 2:** le regole.
-2. **Foglio 3:** la piantina, in orizzontale.
-3. **Fogli 4–38, 5 per ogni giocatore** (Mamma, Papà, Zia, Carola, Costanza, Dil, Valerio):
+1. **Foglio 1:** la piantina, in orizzontale.
+2. **Fogli 2–50, 7 per ogni giocatore**, in quest'ordine: Mamma, Papà, Zia, Carola, Costanza, Dil, Valerio.
+   - le regole, una copia a testa (2 fogli);
    - personaggio + alibi;
    - innocente/assassino + movente;
    - le due missioni;
    - «Ho visto»;
-   - «La mia notte».
-4. **Fogli 39–43, le prove e il referto:** 2 per foglio. Ritaglia, piega e mettile nelle buste numerate. La busta del referto la tiene la regia.
-5. **Fogli 44–47:** il fumetto della notte. **Solo per la regia, non distribuire.**
+   - «La mia notte», in orizzontale: si piega a metà come un libro.
+3. **Fogli 51–55, le prove e il referto:** 2 per foglio. Ritaglia, piega e mettile nelle buste numerate. La busta del referto la tiene la regia.
+4. **Fogli 56–59:** il fumetto della notte. **Solo per la regia, non distribuire.**
 
 Da preparare oltre alla stampa:
 - 10 buste numerate (la 10 è il referto), e le forbici;
