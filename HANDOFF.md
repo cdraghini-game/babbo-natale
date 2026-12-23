@@ -43,12 +43,13 @@ Per la serata usa il link GitHub: è quello pensato per TV, regia e telefoni ins
 
 Cani di casa: Snoopy e Nana (fanno anche l'autopsia). Snoopy e Nana sono lagotti (ricci), Sansa è una bassotta. Babbo Natale muore alle 23:52 (il referto dice tra le 23:30 e mezzanotte), accanto al tavolo della cucina. Il colpevole è fisso (`CULPRIT`): Gesù.
 
-## Come si gioca: le 10 fasi
+## Come si gioca: le 11 fasi
 
-Preparazione → Il delitto → Presentazioni → Primo sospetto → Le domande → L'accusa → Gli obiettivi → La verità → Il ritorno → Classifica.
+Preparazione → Il delitto → Le regole → Presentazioni → Primo sospetto → Le domande → L'accusa → Gli obiettivi → La verità → Il ritorno → Classifica.
 
-- **Il delitto:** sulla TV l'introduzione si scrive da sola, lettera per lettera (`tyStart`, velocità in `TYMS`), con il ticchettio dei tasti (`tasto`). Un tocco sul testo o «Avanti» la completa; poi aspetta. Al tocco seguente lo stesso testo si rimpicciolisce e va al suo posto (`tyScena`), e compaiono titolo e piantina. Se comanda la regia da un altro telefono, il passaggio parte da solo. Qui si distribuiscono le carte.
-- **Telefoni:** si collegano al «Primo sospetto»: QR, nome, voto. La vecchia fase 2 («I personaggi») viene saltata da `go`; nel codice i numeri delle fasi non sono cambiati.
+- **Il delitto:** sulla TV l'introduzione si scrive da sola, lettera per lettera (`tyStart`, velocità in `TYMS`), con il ticchettio dei tasti (`tasto`). Un tocco sul testo o «Avanti» la completa; poi aspetta. Al tocco seguente lo stesso testo si rimpicciolisce e va al suo posto (`tyScena`), e compaiono titolo e piantina. Se comanda la regia da un altro telefono, il passaggio parte da solo. La prima schermata e questa non dicono che è un gioco.
+- **Le regole:** 8 schede da spiegare a voce (`REG`), sfogliate con «Avanti» e «Indietro» (`S.rg`). La prima svela titolo e scopo; all'ultima si distribuiscono le carte.
+- **Telefoni:** si collegano al «Primo sospetto»: QR, nome, voto.
 - **Carte:** ognuno ha 8 carte piegate a metà. Il personaggio e Il mio alibi sono scoperte; Innocente/assassino e le 2 missioni sono coperte e private; movente, «La mia notte» e «Ho visto» si possono girare.
 - **Le domande:** a turno, una domanda a testa, a scelta multipla. Non si può cambiare domanda.
   - Risposta giusta: apri una prova, toccando un numero sulla piantina senza sapere cosa c'è dentro, oppure interroghi qualcuno, che gira la carta scelta e la legge senza commenti.
@@ -114,14 +115,14 @@ Il gioco segue questo ordine:
 
 ### La serata con un telefono solo (AirPlay)
 
-- Il gioco si apre su GitHub Pages dal telefono di chi conduce, in orizzontale, e si proietta sulla TV con AirPlay. Si comanda tutto toccando quello schermo. La regia su un secondo telefono resta possibile («Comandi su un altro telefono» sulla prima schermata), ma non serve.
+- Il gioco si apre su GitHub Pages dal telefono di chi conduce, in orizzontale, e si proietta sulla TV con AirPlay. Si comanda tutto toccando quello schermo. La regia su un secondo telefono resta possibile (prima schermata, «Opzioni», «Comandi su un altro telefono»), ma non serve.
 - Sui telefoni la pagina della TV usa una larghezza fissa di 1280 (classe `mir`, funzione `vport`); lo schermo resta acceso con il Wake Lock.
 - **A schermo intero:** in Safari, Condividi → Aggiungi alla schermata Home; aperto dall'icona (`icona.png`) il gioco non ha le barre. L'app della Home ha una memoria separata da Safari: la partita va iniziata e finita nello stesso posto.
 - **Voti:** passano da ntfy.sh, che accetta 250 messaggi al giorno. Senza regia la pagina manda solo quello che serve ai telefoni (`phoneKey`): poche decine di messaggi a partita. Se un telefono non va, si vota da quello di un altro («Non sono…») o a mano sulla TV.
 - **L'accusa** ha due parti: chi è stato (5 punti) e se l'omicidio è colposo o doloso (altri 2 punti, solo a chi ha indovinato il colpevole). Risposta giusta: **colposo** (`KDOL`), perché Gesù non sapeva dell'allergia. Le regole stampate non lo dicono: va spiegato a voce.
 - **Missione indovinata?** (schermata delle domande e discussione): registra chi l'ha scoperta; la missione non vale più.
 - **Premi speciali**, accanto alla classifica e senza punti (`awards`): «Memoria di famiglia» (domande delle categorie Famiglia e Animali di casa), «Naso da segugio» (prove aperte, referto compreso), «Terzo grado» (carte fatte girare con gli interrogatori più missioni indovinate). In caso di parità il premio è condiviso.
-- «Ho toccato per sbaglio» annulla l'ultima risposta. «Azzera tutto» (prima e ultima schermata) serve dopo la prova generale.
+- «Ho toccato per sbaglio» annulla l'ultima risposta. «Azzera tutto» (ultima schermata, o «Opzioni» nella prima) serve dopo la prova generale.
 - La libreria del QR è dentro `index.html`.
 
 ## Le domande del trivia (56)
