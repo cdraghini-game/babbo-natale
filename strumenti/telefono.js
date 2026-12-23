@@ -14,11 +14,11 @@ const tv=await page({...mob,viewport:{width:750,height:340},screen:{width:390,he
 const W=ms=>tv.waitForTimeout(ms||700),st=()=>tv.evaluate(()=>JSON.parse(localStorage.getItem('babbo2-tv')));
 const alti=[];const shot=async n=>{const h=await tv.evaluate(()=>{const o=document.querySelector('.ov');return [innerWidth,innerHeight,o?o.scrollHeight:document.documentElement.scrollHeight]});alti.push(n+' '+h.join('/'));await tv.screenshot({path:`${OUT}/a-${n}.png`})};
 const tap=async q=>{await tv.locator(q).first().tap()};
-await W();await shot('00');const code=(await st()).code;await tap('#ini');await W(200);await shot('01');await tap('#next');
+await W();await shot('00');const code=(await st()).code;await tap('#ini');await W(9000);await shot('ty');const lett=async()=>(await tv.locator('#tya').textContent()).length,l1=await lett();await W();console.log('macchina da scrivere: lettere',l1,'poi',await lett());await tap('#next');if((await st()).phase!==1)throw 'Avanti salta il testo';await W(2500);await shot('01');await tap('#next');if((await st()).phase!==3)throw 'fase';
+for(let k=0;k<7;k++){if(k===6)await shot('03');await tap('#pn')}
 const RR=['befana','sole','zia','elfo','grinch','krampus','gesu'],g={};
 await Promise.all(RR.map(async k=>{g[k]=await page({...mob,viewport:{width:390,height:844}},U+'#g-'+code);await g[k].tap(`[data-me=${k}]`)}));
-await W(1500);console.log('collegati',await tv.locator('.vgi.on').count(),'/ 7');await shot('02');await tap('#next');
-for(let k=0;k<7;k++){if(k===6)await shot('03');await tap('#pn')}
+await W(1500);console.log('collegati',Object.keys((await st()).joined).length,'/ 7');
 for(const k of RR)await g[k].tap(`[data-fs=${k==='gesu'?'sole':'gesu'}]`);await W(1500);console.log('primo sospetto',await tv.locator('.vgi.on').count(),'/ 7');await shot('04');await tap('#next');
 let n=0,fam={},op={},sec={},mis=0;for(;n<60;n++){const S=await st();if(S.open.length===10)break;const Q=QUIZ[S.qi],r=RR[S.turn%7],ok=n%4!==1;
  if(n===0)await shot('05');
@@ -34,5 +34,5 @@ await W(1500);console.log('accuse',await tv.locator('.vgi.on').count(),'/ 7');aw
 await shot('13');if(!await tv.locator('[data-o=sole][data-i="1"]').isDisabled())throw 'missione scoperta ancora valida';await tap('[data-o=zia]');await tap('#next');await tap('#rev');await W();await shot('14');await tap('#next');await tap('#zb');await W(3200);await shot('15');await tap('#next');await W(200);await shot('16');
 console.log((await tv.locator('.fin').innerText()).replace(/\s*\n\s*/g,' | '));console.log('attesi: famiglia',fam,'prove',op,'segreti',sec);
 console.log('domande',n,'· messaggi mandati',Object.values(msgs).flat().length,'(massimo 250 al giorno)');
-await tap('#rst');await W(900);const Z=await st();console.log('dopo «Azzera tutto»: fase',Z.phase,'prove',Z.open.length);await tap('#ini');await tap('#next');await W(1500);console.log('telefoni ricollegati da soli',await tv.locator('.vgi.on').count(),'/ 7');
+await tap('#rst');await W(1800);const Z=await st();console.log('dopo «Azzera tutto»: fase',Z.phase,'prove',Z.open.length);console.log('telefoni ricollegati da soli',Object.keys((await st()).joined).length,'/ 7');
 console.log('larghezza/altezza/contenuto:',alti.join(' · '));console.log('errori',errs);await b.close()})();

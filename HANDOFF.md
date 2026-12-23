@@ -43,10 +43,12 @@ Per la serata usa il link GitHub: è quello pensato per TV, regia e telefoni ins
 
 Cani di casa: Snoopy e Nana (fanno anche l'autopsia). Snoopy e Nana sono lagotti (ricci), Sansa è una bassotta. Babbo Natale muore alle 23:52 (il referto dice tra le 23:30 e mezzanotte), accanto al tavolo della cucina. Il colpevole è fisso (`CULPRIT`): Gesù.
 
-## Come si gioca: le 11 fasi
+## Come si gioca: le 10 fasi
 
-Preparazione → Il delitto → I personaggi → Presentazioni → Primo sospetto → Le domande → L'accusa → Gli obiettivi → La verità → Il ritorno → Classifica.
+Preparazione → Il delitto → Presentazioni → Primo sospetto → Le domande → L'accusa → Gli obiettivi → La verità → Il ritorno → Classifica.
 
+- **Il delitto:** sulla TV l'introduzione si scrive da sola, lettera per lettera (`tyStart`, velocità in `TYMS`). Un tocco sul testo o «Avanti» la completa; poi compaiono il titolo e la piantina. Qui si distribuiscono le carte.
+- **Telefoni:** si collegano al «Primo sospetto»: QR, nome, voto. La vecchia fase 2 («I personaggi») viene saltata da `go`; nel codice i numeri delle fasi non sono cambiati.
 - **Carte:** ognuno ha 8 carte piegate a metà. Il personaggio e Il mio alibi sono scoperte; Innocente/assassino e le 2 missioni sono coperte e private; movente, «La mia notte» e «Ho visto» si possono girare.
 - **Le domande:** a turno, una domanda a testa, a scelta multipla. Non si può cambiare domanda.
   - Risposta giusta: apri una prova, toccando un numero sulla piantina senza sapere cosa c'è dentro, oppure interroghi qualcuno, che gira la carta scelta e la legge senza commenti.
