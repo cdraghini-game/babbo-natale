@@ -47,7 +47,7 @@ Cani di casa: Snoopy e Nana (fanno anche l'autopsia). Snoopy e Nana sono lagotti
 
 Preparazione → Il delitto → Presentazioni → Primo sospetto → Le domande → L'accusa → Gli obiettivi → La verità → Il ritorno → Classifica.
 
-- **Il delitto:** sulla TV l'introduzione si scrive da sola, lettera per lettera (`tyStart`, velocità in `TYMS`), con il ticchettio dei tasti (`tasto`). Un tocco sul testo o «Avanti» la completa; poi compaiono il titolo e la piantina. Qui si distribuiscono le carte.
+- **Il delitto:** sulla TV l'introduzione si scrive da sola, lettera per lettera (`tyStart`, velocità in `TYMS`), con il ticchettio dei tasti (`tasto`). Un tocco sul testo o «Avanti» la completa; poi aspetta. Al tocco seguente lo stesso testo si rimpicciolisce e va al suo posto (`tyScena`), e compaiono titolo e piantina. Se comanda la regia da un altro telefono, il passaggio parte da solo. Qui si distribuiscono le carte.
 - **Telefoni:** si collegano al «Primo sospetto»: QR, nome, voto. La vecchia fase 2 («I personaggi») viene saltata da `go`; nel codice i numeri delle fasi non sono cambiati.
 - **Carte:** ognuno ha 8 carte piegate a metà. Il personaggio e Il mio alibi sono scoperte; Innocente/assassino e le 2 missioni sono coperte e private; movente, «La mia notte» e «Ho visto» si possono girare.
 - **Le domande:** a turno, una domanda a testa, a scelta multipla. Non si può cambiare domanda.
