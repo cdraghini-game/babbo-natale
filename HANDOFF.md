@@ -110,9 +110,9 @@ Il gioco segue questo ordine:
 
 **I punti.** Accusa giusta: 5. Primo sospetto giusto: 2. Ogni risposta giusta: 1. Ogni missione completata: 2. «La mia notte» girata: meno 2. L'assassino prende 1 punto per ogni persona che non lo accusa: sia nel primo sospetto, sia nell'accusa finale.
 
-## Le domande del trivia (49)
+## Le domande del trivia (56)
 
-Ordine in cui escono; le ultime 7 sono di riserva. Una domanda non va mai a chi è in `w`, e se c'è `only` va solo a quelle persone. Le domande non si ripetono. Nelle simulazioni una partita usa di solito 19–38 turni.
+Ordine in cui escono; le ultime 14 sono di riserva. Una domanda non va mai a chi è in `w`, e se c'è `only` va solo a quelle persone. Le domande non si ripetono. Nelle simulazioni una partita usa di solito 19–38 turni.
 
 1. [Natale nel mondo] In quale paese a Natale è tradizione mangiare pollo fritto da un fast food?
    **Giappone** ✓ · Australia · Messico · Corea del Sud
@@ -212,6 +212,20 @@ Ordine in cui escono; le ultime 7 sono di riserva. Una domanda non va mai a chi 
    I Duran Duran · **Gli Wham!** ✓ · I Queen · Gli ABBA
 49. [Sci e montagna] Quale città italiana ha ospitato le Olimpiadi invernali del 2006?
    **Torino** ✓ · Bolzano · Aosta · Cortina d'Ampezzo
+50. [Natale nel mondo] In quale paese i regali li portano tradizionalmente i Re Magi, la notte tra il 5 e il 6 gennaio?
+   Germania · Norvegia · **Spagna** ✓ · Regno Unito
+51. [Cibo] Di quale città è tipico il panforte?
+   **Siena** ✓ · Perugia · Bologna · Lucca
+52. [Antica Roma] In che anno fu ucciso Giulio Cesare?
+   27 a.C. · 100 a.C. · 14 d.C. · **44 a.C.** ✓
+53. [Film di Natale] In «The Nightmare Before Christmas», come si chiama il protagonista?
+   Victor · **Jack** ✓ · Edward · Oscar
+54. [Sci e montagna] Qual è la montagna più alta delle Dolomiti?
+   Antelao · Civetta · **Marmolada** ✓ · Tofana di Rozes
+55. [Musica] Chi canta «All I Want for Christmas Is You»?
+   Whitney Houston · Céline Dion · Madonna · **Mariah Carey** ✓
+56. [Milano e dintorni] In che giorno si festeggia Sant'Ambrogio, il patrono di Milano?
+   **7 dicembre** ✓ · 8 dicembre · 13 dicembre · 6 dicembre
 
 ## Cosa stampare
 
