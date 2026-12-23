@@ -1,0 +1,17 @@
+<svg viewBox="0 0 400 300" role="img" aria-label="Il salotto al buio: la TV è ancora accesa e sullo schermo c'è scritto «Stai ancora guardando?»; sul divano, un cuscino schiacciato con una macchia di bava" xmlns="http://www.w3.org/2000/svg">
+<defs><radialGradient id="tvg" cx=".5" cy=".4" r=".7"><stop offset="0" stop-color="#5f6f8c"/><stop offset="1" stop-color="#26293a"/></radialGradient></defs>
+<rect width="400" height="300" fill="url(#tvg)"/><rect y="206" width="400" height="94" fill="#3b2a26"/>
+<rect x="60" y="188" width="280" height="30" rx="3" fill="#6e4429"/><path d="M200 190 v26 M72 203 h112 M216 203 h112" stroke="#54321d" stroke-width="2"/><circle cx="188" cy="203" r="2.500" fill="#d9a441"/><circle cx="212" cy="203" r="2.500" fill="#d9a441"/>
+<rect x="170" y="176" width="60" height="12" fill="#15161c"/>
+<rect x="52" y="14" width="296" height="166" rx="7" fill="#101116"/><rect x="60" y="22" width="280" height="148" fill="#1b1d27"/>
+<path d="M60 170 V112 l46 -30 l40 34 l52 -52 l58 56 l34 -24 l50 38 V170z" fill="#262a3a"/><circle cx="292" cy="52" r="13" fill="#2f3448"/>
+<rect x="60" y="22" width="280" height="148" fill="#0c0d13" opacity=".45"/>
+<text x="200" y="82" text-anchor="middle" font-family="Inter,sans-serif" font-size="21" font-weight="800" fill="#fff">Stai ancora guardando?</text>
+<rect x="116" y="100" width="168" height="24" rx="4" fill="#fff"/><text x="200" y="117" text-anchor="middle" font-family="Inter,sans-serif" font-size="13" font-weight="700" fill="#15161c">Continua a guardare</text>
+<rect x="116" y="131" width="168" height="24" rx="4" fill="#4a4e60"/><text x="200" y="148" text-anchor="middle" font-family="Inter,sans-serif" font-size="13" font-weight="700" fill="#fff">Esci</text>
+<!-- divano in primo piano -->
+<path d="M0 300 V236 q0 -8 8 -8 h384 q8 0 8 8 V300z" fill="#b5503c"/><path d="M0 252 h400" stroke="#8f3c2c" stroke-width="2.500"/><path d="M200 252 V300" stroke="#8f3c2c" stroke-width="2.500"/><path d="M4 231 h392" stroke="#d1705b" stroke-width="3" stroke-linecap="round"/>
+<path d="M222 236 q-9 -9 4 -11 q66 7 136 0 q13 2 5 11 q-7 24 1 47 q7 11 -6 11 q-68 -7 -136 0 q-13 0 -5 -11 q8 -23 1 -47z" fill="#f2dfb8" stroke="#b99a62" stroke-width="2.500" stroke-linejoin="round"/>
+<ellipse cx="292" cy="259" rx="46" ry="20" fill="#dcc391"/><ellipse cx="292" cy="262" rx="36" ry="14" fill="#cfb47d"/><path d="M240 243 l-9 -6 M346 243 l9 -6 M240 276 l-9 6 M346 276 l9 6" stroke="#b99a62" stroke-width="2" stroke-linecap="round"/>
+<path d="M296 262 q-2 -8 8 -7 q10 -3 13 4 q7 4 1 9 q3 5 0 13 q-4 4 -5 -2 q0 -6 -5 -7 q-13 1 -12 -10z" fill="#bcdbe6" stroke="#86aebd" stroke-width="1.500"/><path d="M302 260 q4 -2 8 -1" stroke="#fff" stroke-width="2" stroke-linecap="round" fill="none"/>
+</svg>
