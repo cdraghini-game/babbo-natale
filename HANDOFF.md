@@ -294,7 +294,7 @@ Le carte di Valerio vanno consegnate senza che gli altri le vedano.
 ### Dati principali in `index.html`
 - `C`: i personaggi (nome, giocatore, colore, presentazione, alibi, movente, missioni, testo in cima a «La mia notte»).
 - `ORARI`, `VIS` («Ho visto»), `PV`, `PVT` e `PIMG`: le prove (titolo, luogo, testo, immagine SVG).
-- **Ordine di `QUIZ`:** scelto da Chiara il 24 dicembre. Le prime 28 sono quelle preferite, in giri da sette secondo l'ordine di `R`: nei primi due giri ognuno riceve una domanda di famiglia e una generale. Cambiare l'ordine rompe questo equilibrio. In fondo ci sono le più facili.
+- **Ordine di `QUIZ`:** scelto da Chiara il 24 dicembre. Le prime 28 sono quelle preferite, in giri da sette secondo l'ordine di `R`: Chiara ha deciso a chi va ognuna. Cambiare l'ordine rompe questi abbinamenti. In fondo ci sono le più facili.
 - `QUIZ`, `RULES`, `SCRIPT` (copione della regia), `TRUTH`, `STORY`, `ANIM` (animazione della verità sulla piantina) e `FUM` (fumetto: ora, luogo, disegno, didascalia, momento in cui compare sulla TV).
 - Funzioni utili: `NPV()` dà il numero di prove (10, referto compreso), `AUT` è l'indice del referto (l'ultimo), `pn(i)` dà il numero mostrato di una prova, `fitQ()` sceglie la domanda.
 
