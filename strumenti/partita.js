@@ -21,6 +21,6 @@ for(let g=0;g<N;g++){const p=await apri(b);const shot=n=>g?0:p.screenshot({path:
   max=Math.max(max,Buffer.byteLength(JSON.stringify(await st())))}
  await shot('09');const S=await st();
  await p.click('#next');await p.click('#next');await shot('10');await p.click('#next');await p.click('#rev');await p.waitForTimeout(500);await shot('11');
- await p.click('#next');await p.click('#zb');await p.waitForTimeout(3200);await shot('12');await p.click('#next');await shot('13');
+ await p.click('#next');await p.click('#next');await p.click('#next');await p.waitForSelector('#rit');await p.click('#next');await shot('12');await p.click('#next');await shot('13');
  console.log(`partita ${g+1}: ${t} turni, prove ${S.open.length}, referto annunciato ${aut}, domande sbagliate di persona ${bad}, anticipi del referto ${leak}, errori`,p.errs);await p.close()}
 console.log('stato più grande:',max,'byte (ntfy ne accetta 4096)');await b.close()})();
