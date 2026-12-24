@@ -24,7 +24,8 @@ Per la serata usa il link GitHub: è quello pensato per TV, regia e telefoni ins
 | File | Cosa è |
 |---|---|
 | `index.html` | **Tutto il gioco** in un solo file: TV, regia (`#r-CODICE`), telefoni (`#g-CODICE`), stampa (`#stampa`). |
-| `stampa/da-stampare.pdf` | Tutto da stampare (59 fogli). |
+| `stampa/da-stampare.pdf` | Tutto da stampare (61 fogli). |
+| `stampa/orari-della-sera.pdf` | Solo i 2 fogli con gli orari della sera, per chi ha già stampato il resto. |
 | `regia/notte-del-delitto.html` | Sorgente dell'artefatto «La notte del delitto». |
 | `regia/fumetto.html` | Sorgente dell'artefatto con il fumetto (21 vignette). È anche dentro il gioco: sulla TV e nella regia, fase «La verità», e negli ultimi quattro fogli della stampa. |
 | `strumenti/` | Script di modifica e di prova (vedi sotto). |
@@ -246,18 +247,19 @@ Ordine in cui escono; le ultime 14 sono di riserva. Una domanda non va mai a chi
 
 ## Cosa stampare
 
-Un solo PDF, `stampa/da-stampare.pdf`: 59 fogli. A4, a colori, solo fronte, scala 100%, con la grafica di sfondo attiva.
+Un solo PDF, `stampa/da-stampare.pdf`: 61 fogli. A4, a colori, solo fronte, scala 100%, con la grafica di sfondo attiva.
 
 1. **Foglio 1:** la piantina, in orizzontale.
-2. **Fogli 2–50, 7 per ogni giocatore**, in quest'ordine: Mamma, Papà, Zia, Carola, Costanza, Dil, Valerio.
+2. **Fogli 2–3, gli orari della sera:** uno grande per il tavolo e otto copie piccole da ritagliare. Si danno con le regole, non prima. Aggiunti dopo la prima stampa: sono anche da soli in `stampa/orari-della-sera.pdf`.
+3. **Fogli 4–52, 7 per ogni giocatore**, in quest'ordine: Mamma, Papà, Zia, Carola, Costanza, Dil, Valerio.
    - le regole, una copia a testa (2 fogli);
    - personaggio + alibi;
    - innocente/assassino + movente;
    - le due missioni;
    - «Ho visto»;
    - «La mia notte», in orizzontale: si piega a metà come un libro.
-3. **Fogli 51–55, le prove e il referto:** 2 per foglio. Ritaglia, piega e mettile nelle buste numerate. La busta del referto la tiene la regia.
-4. **Fogli 56–59:** il fumetto della notte. **Solo per la regia, non distribuire.**
+4. **Fogli 53–57, le prove e il referto:** 2 per foglio. Ritaglia, piega e mettile nelle buste numerate. La busta del referto la tiene la regia.
+5. **Fogli 58–61:** il fumetto della notte. **Solo per la regia, non distribuire.**
 
 Da preparare oltre alla stampa:
 - 10 buste numerate (la 10 è il referto), e le forbici;
