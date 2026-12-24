@@ -4,8 +4,9 @@ const {chromium,src,OUT,K}=require('./base.js');const QUIZ=K('QUIZ');
 const page=async(o,url)=>{const c=await b.newContext(o);
  await c.route('**/*',async r=>{const u=r.request().url();if(u.startsWith('https://x.github.io/'))return r.fulfill({body:src,contentType:'text/html'});
   if(/fonts\.(googleapis|gstatic)\.com/.test(u))return r.continue();
-  const m=u.match(/^https:\/\/ntfy\.sh\/([^/?]+)/);
+  const h=u.match(/^https:\/\/ntfy[^/]*\/([^/?]+)/),m=h&&[0,h[0]];
   if(m&&r.request().method()==='POST'){(msgs[m[1]]=msgs[m[1]]||[]).push({id:'m'+(++t),event:'message',message:r.request().postData()});return r.fulfill({body:'{}',headers:{'access-control-allow-origin':'*'}})}
+  if(m&&u.includes('/json'))return r.fulfill({body:(msgs[m[1]]||[]).map(x=>JSON.stringify(x)).join('\n'),headers:{'access-control-allow-origin':'*'}});
   if(m&&u.includes('/sse'))return r.fulfill({body:'retry: 150\n\n'+(msgs[m[1]]||[]).map(x=>'data: '+JSON.stringify(x)+'\n\n').join(''),headers:{'content-type':'text/event-stream','access-control-allow-origin':'*'}});
   return r.abort()});
  const p=await c.newPage();p.setDefaultTimeout(5000);p.on('pageerror',e=>errs.push(e.message));p.on('dialog',d=>d.accept());await p.goto(url);return p};

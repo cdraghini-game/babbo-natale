@@ -62,7 +62,7 @@ Preparazione → Il delitto → Le regole → Presentazioni → Primo sospetto �
 - **Fine del gioco:** quando le prove sono tutte aperte, referto compreso, la TV dice di passare all'accusa. L'accusa si fa solo sul colpevole.
 - **La verità:** sulla TV la piantina animata e, accanto, la vignetta del momento con la didascalia. Le didascalie della TV sono in `DIDA` (corte e ironiche, con i nomi veri); quelle in `FUM` sono per il fumetto stampato. Le vignette si muovono (`VIVA`: una funzione per vignetta, legata allo stesso orologio della piantina; i suoni sono in `SU`, stessi secondi). «È stato Gesù» compare solo alla caduta (`SVELA`); «Avanti» prima di quel momento porta lì. Circa 4 minuti a velocità normale, con pausa e velocità regolabile.
 - **Il ritorno:** il testo `FINALE` si scrive a macchina e si ferma («…si muove un dito.»); al tocco parte la scena animata `RIT` (37 secondi, disegni del fumetto): Gesù canta, Babbo Natale risorge zombie, un nodo alle redini e via. «Avanti» la salta, «Rivedi» la ripete. Battute in `BOLLE`, didascalie in `TESTI`, suoni in `SUONI`; `__rit(secondi)` la ferma in un punto per le prove.
-- **Prove finite:** ultima discussione, poi la TV chiede (`ov` «fin»): accusa, o un giro in più di 7 domande con soli interrogatori. Ogni giro in più (`S.ex`) dà 1 punto all'assassino in classifica. Non è scritto nelle regole stampate.
+- **Prove finite:** ultima discussione, poi la TV chiede (`ov` «fin»): accusa, o un giro in più di 7 domande con soli interrogatori. Ogni giro in più (`S.ex`) dà 1 punto all'assassino in classifica. È scritto nella scheda «I punti» sulla TV, non nelle regole stampate.
 - **Suoni dei momenti importanti (`DING`, solo sulla TV):** campana a fine discussione, giusto/sbagliato, rintocco al settimo voto dell'accusa (`ascolta` confronta lo stato prima e dopo, quindi va bene anche se si comanda da un altro telefono). **Classifica (`CLA`):** nomi dall'ultimo in su, gli ultimi due restano nascosti fino al rullo di tamburi; circa 11 secondi, un tocco li salta. Prova: `strumenti/suoni.js`.
 - **Classifica:** dopo 4 secondi compare «E comunque non si vince niente… cosa vi aspettavate???».
 - **«La mia notte»:** il vecchio «segreto» si chiama così. È l'orario della serata più il segreto in cima. Girarla costa 2 punti ed è un'arma a doppio taglio: la notte di un altro può svelare il tuo segreto.
@@ -123,7 +123,7 @@ Il gioco segue questo ordine:
 - Il gioco si apre su GitHub Pages dal telefono di chi conduce, in orizzontale, e si proietta sulla TV con AirPlay. Si comanda tutto toccando quello schermo. La regia su un secondo telefono resta possibile (prima schermata, «Opzioni», «Comandi su un altro telefono»), ma non serve.
 - Sui telefoni la pagina della TV usa una larghezza fissa di 1280 (classe `mir`, funzione `vport`); lo schermo resta acceso con il Wake Lock.
 - **A schermo intero:** in Safari, Condividi → Aggiungi alla schermata Home; aperto dall'icona (`icona.png`) il gioco non ha le barre. L'app della Home ha una memoria separata da Safari: la partita va iniziata e finita nello stesso posto.
-- **Voti:** passano da ntfy.sh, che accetta 250 messaggi al giorno. Senza regia la pagina manda solo quello che serve ai telefoni (`phoneKey`): poche decine di messaggi a partita. Se un telefono non va, si vota da quello di un altro («Non sono…») o a mano sulla TV.
+- **Voti:** passano da tre servizi uguali (`SRV`: ntfy.envs.net, ntfy.adminforge.de, ntfy.sh); si manda a tutti e si ascoltano tutti. Il 24/12/2026 ntfy.sh ha cominciato a rifiutare i messaggi («blocked»), per questo ce ne sono tre. Il QR contiene già fase, partita e ora (`qrG`), quindi il telefono vota senza aspettare la TV. Se l'invio fallisce il telefono lo dice; «Rimanda il voto» lo ripete. Se la TV non riceve, lo scrive sotto il QR (`#net`). Ultima risorsa: «Oppure a mano» sulla TV. Prova: `strumenti/voto.js` (con `vero` usa la rete vera).
 - **L'accusa** ha due parti: chi è stato (5 punti) e se l'omicidio è colposo o doloso (altri 2 punti, solo a chi ha indovinato il colpevole). Risposta giusta: **colposo** (`KDOL`), perché Gesù non sapeva dell'allergia. Le regole stampate non lo dicono: va spiegato a voce.
 - **Missione indovinata?** (schermata delle domande e discussione): registra chi l'ha scoperta; la missione non vale più.
 - **Premi speciali**, accanto alla classifica e senza punti (`awards`): «Memoria di famiglia» (domande delle categorie Famiglia e Animali di casa), «Naso da segugio» (prove aperte, referto compreso), «Terzo grado» (carte fatte girare con gli interrogatori più missioni indovinate). In caso di parità il premio è condiviso.
@@ -296,7 +296,7 @@ Le carte di Valerio vanno consegnate senza che gli altri le vedano.
 - Funzioni utili: `NPV()` dà il numero di prove (10, referto compreso), `AUT` è l'indice del referto (l'ultimo), `pn(i)` dà il numero mostrato di una prova, `fitQ()` sceglie la domanda.
 
 ### Sincronizzazione
-TV, regia e telefoni si parlano attraverso ntfy.sh (`NTFY`). Lo stato della partita è salvato nel browser della TV.
+TV, regia e telefoni si parlano attraverso i servizi in `SRV`. Lo stato della partita è salvato nel browser della TV.
 
 ### Modificare e ripubblicare
 1. Modifica `index.html`: i testi stanno nelle costanti qui sopra.
