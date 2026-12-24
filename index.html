@@ -951,15 +951,15 @@ function disegna(e){
   [...E.scia.children].forEach((n,i)=>{const q=((vola*1.1+i/14)%1);n.setAttribute("cx",(sx-q*230*sc-4).toFixed(1));n.setAttribute("cy",(sy+40*sc+q*44*sc+Math.sin(i*5+q*6)*13*sc).toFixed(1));O(n,vola>.6?(1-q)*.9*(1-ra(e,34.4,35.4)):0)});
   e=ora}
  BOLLE.forEach((f,i)=>{const [a,z,,,,tx,ty]=f,o=ra(e,a,a+.25)*(1-ra(e,z-.25,z)),k=mix(.7,1,sm(ra(e,a,a+.3)));O(E.b[i],o);T(E.b[i],`translate(${tx*(1-k)} ${ty*(1-k)}) scale(${k})`)});
- let c=null,ci=0;TESTI.forEach((x,i)=>{if(e>=x[0]){c=x;ci=i}});const n=c?Math.min(c[1].length,Math.floor((e-c[0])*1000/46)):0,s=c?c[1].slice(0,n):"";
- if(E.did.textContent!==s){E.did.textContent=s;return [ci,n]}return null}
+ /* didascalia ferma: compare intera, con una breve dissolvenza */
+ const c=TESTI.filter(x=>e>=x[0]).at(-1),t=c?c[1]:"";if(E.did.textContent!==t)E.did.textContent=t;O(E.did,c?ra(e,c[0],c[0]+.4):0)}
 /* --- suoni: lamento e campanelle, fatti al momento come il ticchettio --- */
 function lamento(d=1.6,h=1){if(!AC||AC.state!=="running")return;const t=AC.currentTime,o=AC.createOscillator(),l=AC.createOscillator(),lg=AC.createGain(),f=AC.createBiquadFilter(),g=AC.createGain();o.type="sawtooth";o.frequency.setValueAtTime(75*h,t);o.frequency.linearRampToValueAtTime(118*h,t+d*.35);o.frequency.linearRampToValueAtTime(58*h,t+d);l.frequency.value=7;lg.gain.value=6;l.connect(lg).connect(o.frequency);f.type="bandpass";f.Q.value=2.2;f.frequency.setValueAtTime(280,t);f.frequency.linearRampToValueAtTime(720,t+d*.4);f.frequency.linearRampToValueAtTime(260,t+d);g.gain.setValueAtTime(.001,t);g.gain.linearRampToValueAtTime(.75,t+d*.2);g.gain.linearRampToValueAtTime(.001,t+d);o.connect(f).connect(g).connect(AC.destination);o.start(t);l.start(t);o.stop(t+d);l.stop(t+d)}
 function campanella(v=1){if(!AC||AC.state!=="running")return;const t=AC.currentTime;[2093,3140,4310].forEach((q,i)=>{const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=q*(1+Math.random()*.012);g.gain.setValueAtTime(.09*v/(i+1),t);g.gain.exponentialRampToValueAtTime(.0005,t+.28);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+.3)})}
 const SUONI=[[8.1,()=>lamento(2)],[11.7,()=>lamento(1.7,1.15)],[16.4,()=>lamento(.8,.9)],[29.3,()=>lamento(1.8,1.1)],...[...Array(28)].map((_,i)=>[26+i*.36,()=>campanella((i%2?.6:1)*cl(1.2-i*.03,.25))])];
 function giro(){if(t0===null||fermo!==null)return;if(S.phase!==9||MODE!=="tv"){t0=null;return}
  const e=Math.min(FINE,(performance.now()-t0)/1000);
- if(cerca()){const r=disegna(e);if(r&&r[1]>0)tasto(false);SUONI.forEach(([t,f],i)=>{if(e>=t&&!suoni[i]){suoni[i]=1;if(e-t<.4)f()}});if(e>=FINE){finito();return}}
+ if(cerca()){disegna(e);SUONI.forEach(([t,f],i)=>{if(e>=t&&!suoni[i]){suoni[i]=1;if(e-t<.4)f()}});if(e>=FINE){finito();return}}
  requestAnimationFrame(giro)}
 function finito(){t0=null;fermo=FINE;dopo()}
 /* dopo ogni render: se è finita (o ferma) si ridisegna quel punto */
