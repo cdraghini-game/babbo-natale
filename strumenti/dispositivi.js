@@ -16,7 +16,7 @@ const r=await page(ph,U+'#r-'+code);await W();await r.click('#next');await W(700
 const RR=['befana','sole','zia','elfo','grinch','krampus','gesu'],g={};
 for(const k of RR){g[k]=await page(ph,U+'#g-'+code);await g[k].waitForSelector(`[data-me=${k}]`);await g[k].click(`[data-me=${k}]`)}
 await W(2000);console.log('collegati',await tv.evaluate(()=>Object.keys(JSON.parse(localStorage.getItem('babbo2-tv')).joined).length),'/ 7');
-await r.click('#next');await W(400);for(let k=0;k<7;k++){await r.click('#pn');await W(350)}await W();console.log('fase',await fase());
+await r.click('#next');await W(400);for(let k=0;k<9;k++){await r.click('#next');await W(350)}await W();console.log('fase',await fase());
 for(const k of RR)await g[k].click(`[data-fs=${k==='gesu'?'sole':k==='elfo'?'gesu':'gesu'}]`);await W(2000);
 console.log('primo sospetto',await tv.locator('.vgi.on').count(),'/ 7');await r.click('#next');await W();
 const tx=await g.gesu.locator('body').innerText();console.log('telefono durante le domande:',JSON.stringify(tx.trim()),/assassino|vino/i.test(tx)?'SVELA!':'non svela niente');
