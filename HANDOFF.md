@@ -60,7 +60,7 @@ Preparazione → Il delitto → Le regole → Presentazioni → Primo sospetto �
 - **Il telefono** dei giocatori serve solo a votare: non mostra né carte né prove.
 - **Fine del gioco:** quando le prove sono tutte aperte, referto compreso, la TV dice di passare all'accusa. L'accusa si fa solo sul colpevole.
 - **La verità:** sulla TV la piantina animata e, accanto, la vignetta del momento con la didascalia. Circa 4 minuti a velocità normale, con pausa e velocità regolabile.
-- **Il ritorno:** il testo `FINALE` si scrive a macchina e si ferma («…si muove un dito.»); al tocco parte la scena animata `RIT` (36 secondi, disegni del fumetto): Gesù canta, Babbo Natale risorge zombie, un nodo alle redini e via. «Avanti» la salta, «Rivedi» la ripete. Battute in `BOLLE`, didascalie in `TESTI`, suoni in `SUONI`; `__rit(secondi)` la ferma in un punto per le prove.
+- **Il ritorno:** il testo `FINALE` si scrive a macchina e si ferma («…si muove un dito.»); al tocco parte la scena animata `RIT` (37 secondi, disegni del fumetto): Gesù canta, Babbo Natale risorge zombie, un nodo alle redini e via. «Avanti» la salta, «Rivedi» la ripete. Battute in `BOLLE`, didascalie in `TESTI`, suoni in `SUONI`; `__rit(secondi)` la ferma in un punto per le prove.
 - **Classifica:** dopo 4 secondi compare «E comunque non si vince niente… cosa vi aspettavate???».
 - **«La mia notte»:** il vecchio «segreto» si chiama così. È l'orario della serata più il segreto in cima. Girarla costa 2 punti ed è un'arma a doppio taglio: la notte di un altro può svelare il tuo segreto.
 

@@ -774,7 +774,7 @@ return {map,frame,play,rew,speed,sp};
 /* ================= IL RITORNO: la scena finale, stesso stile del fumetto della «Verità» =================
    Tutto dipende dal tempo `e` in secondi: __rit(e) la ferma in un punto (prove automatiche) */
 const RIT=(()=>{
-const K="#2a1a14",FF="Comic Sans MS,Chalkboard SE,Comic Neue,Marker Felt,system-ui,sans-serif",FINE=36,FUORI=21;
+const K="#2a1a14",FF="Comic Sans MS,Chalkboard SE,Comic Neue,Marker Felt,system-ui,sans-serif",FINE=37,FUORI=22;
 const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ra=(e,a,b)=>cl((e-a)/(b-a)),sm=x=>x*x*(3-2*x),mix=(a,b,f)=>a+(b-a)*f;
 /* --- disegni --- */
 const TESTE={
@@ -802,9 +802,10 @@ const BOLLE=[
  [4.4,7.6,350,28,["♪ …fare quello che","non puoi fare mai! ♪"],372,182],
  [11.6,14.4,560,30,["Cer… vel… liii…"],540,172],
  [13,15.6,235,62,["Prego, eh.","Di niente."],292,150],
- [15.8,18.4,700,34,["E quindi niente","promozione?"],735,132],
- [28.2,31.2,185,8,["Ho… ho…","cervelli…"],292,116]];
-const TESTI=[[.5,"Gesù gli prende la mano, e canta."],[7.8,"E Babbo Natale risorge!"],[11.2,"O quasi. È un po' verde, e non cerca più i biscotti."],[17,"Ma il giro è il giro."],[21.6,"Un nodo alle redini, e si parte lo stesso."],[32,"Buon non-Natale a tutti. E chiudete bene le finestre."]];
+ [15.8,18.3,700,34,["E quindi niente","promozione?"],735,132],
+ [18.5,21.3,170,46,["E i miei","152.830 €?!"],152,150],
+ [29.2,32.2,185,8,["Ho… ho…","cervelli…"],292,116]];
+const TESTI=[[.5,"Gesù gli prende la mano, e canta."],[7.8,"E Babbo Natale risorge!"],[11.2,"O quasi. È un po' verde, e non cerca più i biscotti."],[17,"Ma il giro è il giro."],[22.6,"Un nodo alle redini, e si parte lo stesso."],[33,"Buon non-Natale a tutti. E chiudete bene le finestre."]];
 const cani=(()=>{const f=FUM.at(-1)[2],a=f.indexOf('<g transform="translate(318 254)'),b=f.indexOf('<g transform="translate(70 254)'),c=f.indexOf('\n<g><path d="M46 104');if(a<0||b<a||c<b)return["",""];const pulito=s=>s.replace(/^<g transform="[^"]*">/,"<g>");return[pulito(f.slice(b,c)),pulito(f.slice(a,b))]})();
 const citta=(CIELO.match(/<g fill="#0c0306">[\s\S]*<\/g>/)||[""])[0];
 const stelle=(()=>{const r=rng("ritorno");let o="";for(let i=0;i<60;i++)o+=`<circle cx="${(r()*960).toFixed(0)}" cy="${(r()*300).toFixed(0)}" r="${(r()*1.6+.6).toFixed(1)}" fill="#fff" opacity="${(r()*.6+.3).toFixed(2)}"/>`;return o})();
@@ -831,7 +832,7 @@ function disegna(e){
   const paura=sm(ra(e,9.2,9.8)),via=ra(e,17.6,20.6);
   for(const r in POSTI){const o=E.r[r],i=POSTI[r],des=i>480,fuga=des?sm(ra(e,17.4,18.2)):0;const su=paura*(1-.75*ra(e,16.4,17.2)*(des?0:1)),tr=su*Math.sin(e*17+i)*2;
    T(o.g,`translate(${i+tr+fuga*(i===745?-8:10)} ${338-Math.abs(Math.sin(ra(e,9.2,10)*Math.PI))*16}) scale(1.22)`);passo(o,null);
-   const parla=r==="krampus"&&e>15.6&&e<18.4;braccia(o,parla?[-30,-104]:[mix(-20,-24,su),mix(-58,-122,su)],parla?[20,-58]:[mix(20,24,su),mix(-58,-122,su)]);
+   const parla=(r==="krampus"&&e>15.6&&e<18.4)||(r==="sole"&&e>18.4);braccia(o,parla?(r==="sole"?[34,-112+Math.sin(e*14)*5]:[-30,-104]):[mix(-20,-24,su),mix(-58,-122,su)],parla?[20,-58]:[mix(20,24,su),mix(-58,-122,su)]);
    O(o.zitto,r==="krampus"&&e>15.6?1:0);O(o.oh,r==="krampus"&&e>15.6?0:1)}
   /* Gesù: in ginocchio, poi in piedi, poi un passo indietro */
   const g=E.r.gesu,al=sm(ra(e,9.4,10.4)),ind=sm(ra(e,12.4,14));const giu=26*(1-al);
@@ -850,8 +851,8 @@ function disegna(e){
   [...E.note.children].forEach((n,i)=>{const q=((e-1.2-i*.7)%4.2)/4.2,vv=e>1.2+i*.7&&e<8.4;n.setAttribute("x",(400+i*13+q*120+Math.sin(q*9+i)*12).toFixed(1));n.setAttribute("y",(210-q*165).toFixed(1));O(n,vv&&q>0?Math.sin(q*Math.PI)*(1-ra(e,7.6,8.4)):0)});
   const bau=(e>10&&e<11.6)||(e>18&&e<20);[...E.bau.children].forEach((n,i)=>O(n,bau&&Math.sin(e*12+i*2)>-.3?1:0));
   const sal=bau?Math.abs(Math.sin(e*12))*7:0;T(E.r.cane0.g,`translate(132 ${392-sal})`);T(E.r.cane1.g,`translate(834 ${392-sal}) scale(-1 1)`);
- }else{
-  const d=e-FUORI,p=sm(ra(e,25,28.4)),vola=e>25?e-25:0,lon=sm(ra(e,31,35.4));
+ }else{const ora=e;e-=1;
+  const p=sm(ra(e,25,28.4)),vola=e>25?e-25:0,lon=sm(ra(e,31,35.4));
   const sx=mix(mix(130,235,p),742,lon),sy=mix(mix(296,196,p),78,lon)+(vola?Math.sin(e*2.4)*7*(1-lon):0),sc=mix(mix(1.25,1.12,p),.2,lon),rot=-14*Math.sin(ra(e,25,28)*Math.PI)-8*Math.sin(lon*Math.PI);
   T(E.volo,`translate(${sx} ${sy}) rotate(${rot}) scale(${sc})`);
   T(E.terr,`translate(${-p*420} ${sm(ra(e,25,28))*330})`);T(E.citta,`translate(${-(vola*34+0)%960} ${mix(40,0,p)})`);
@@ -861,14 +862,14 @@ function disegna(e){
   const b=E.r.babbo2,tira=e<22.6;T(b.g,`rotate(${Math.sin(e*3)*4}) scale(-1 1)`);b.gs.setAttribute("d","M0 0");b.gd.setAttribute("d","M0 0");
   braccia(b,[-40,-52+(tira?Math.sin(e*9)*6:0)],e>28&&e<31.5?[-26,-128+Math.sin(e*8)*6]:[-36,-44]);pelle(b,1);O(b.morto,0);
   [...E.scia.children].forEach((n,i)=>{const q=((vola*1.1+i/14)%1);n.setAttribute("cx",(sx-q*230*sc-4).toFixed(1));n.setAttribute("cy",(sy+40*sc+q*44*sc+Math.sin(i*5+q*6)*13*sc).toFixed(1));O(n,vola>.6?(1-q)*.9*(1-ra(e,34.4,35.4)):0)});
- }
+  e=ora}
  BOLLE.forEach((f,i)=>{const [a,z,,,,tx,ty]=f,o=ra(e,a,a+.25)*(1-ra(e,z-.25,z)),k=mix(.7,1,sm(ra(e,a,a+.3)));O(E.b[i],o);T(E.b[i],`translate(${tx*(1-k)} ${ty*(1-k)}) scale(${k})`)});
  let c=null,ci=0;TESTI.forEach((x,i)=>{if(e>=x[0]){c=x;ci=i}});const n=c?Math.min(c[1].length,Math.floor((e-c[0])*1000/46)):0,s=c?c[1].slice(0,n):"";
  if(E.did.textContent!==s){E.did.textContent=s;return [ci,n]}return null}
 /* --- suoni: lamento e campanelle, fatti al momento come il ticchettio --- */
 function lamento(d=1.6,h=1){if(!AC||AC.state!=="running")return;const t=AC.currentTime,o=AC.createOscillator(),l=AC.createOscillator(),lg=AC.createGain(),f=AC.createBiquadFilter(),g=AC.createGain();o.type="sawtooth";o.frequency.setValueAtTime(75*h,t);o.frequency.linearRampToValueAtTime(118*h,t+d*.35);o.frequency.linearRampToValueAtTime(58*h,t+d);l.frequency.value=7;lg.gain.value=6;l.connect(lg).connect(o.frequency);f.type="bandpass";f.Q.value=2.2;f.frequency.setValueAtTime(280,t);f.frequency.linearRampToValueAtTime(720,t+d*.4);f.frequency.linearRampToValueAtTime(260,t+d);g.gain.setValueAtTime(.001,t);g.gain.linearRampToValueAtTime(.75,t+d*.2);g.gain.linearRampToValueAtTime(.001,t+d);o.connect(f).connect(g).connect(AC.destination);o.start(t);l.start(t);o.stop(t+d);l.stop(t+d)}
 function campanella(v=1){if(!AC||AC.state!=="running")return;const t=AC.currentTime;[2093,3140,4310].forEach((q,i)=>{const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=q*(1+Math.random()*.012);g.gain.setValueAtTime(.09*v/(i+1),t);g.gain.exponentialRampToValueAtTime(.0005,t+.28);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+.3)})}
-const SUONI=[[8.1,()=>lamento(2)],[11.7,()=>lamento(1.7,1.15)],[16.4,()=>lamento(.8,.9)],[28.3,()=>lamento(1.8,1.1)],...[...Array(28)].map((_,i)=>[25+i*.36,()=>campanella((i%2?.6:1)*cl(1.2-i*.03,.25))])];
+const SUONI=[[8.1,()=>lamento(2)],[11.7,()=>lamento(1.7,1.15)],[16.4,()=>lamento(.8,.9)],[29.3,()=>lamento(1.8,1.1)],...[...Array(28)].map((_,i)=>[26+i*.36,()=>campanella((i%2?.6:1)*cl(1.2-i*.03,.25))])];
 function giro(){if(t0===null||fermo!==null)return;if(S.phase!==9||MODE!=="tv"){t0=null;return}
  const e=Math.min(FINE,(performance.now()-t0)/1000);
  if(cerca()){const r=disegna(e);if(r&&r[1]>0)tasto(false);SUONI.forEach(([t,f],i)=>{if(e>=t&&!suoni[i]){suoni[i]=1;if(e-t<.4)f()}});if(e>=FINE){finito();return}}
