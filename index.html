@@ -804,7 +804,7 @@ const BOLLE=[
  [13,15.6,235,62,["Prego, eh.","Di niente."],292,150],
  [15.8,18.3,700,34,["E quindi niente","promozione?"],735,132],
  [18.5,21.3,170,46,["E i miei","152.830 €?!"],152,150],
- [29.2,32.2,185,8,["Ho… ho…","cervelli…"],292,116]];
+ [29.2,32.2,185,8,["Oh oh oh…","cervelli!"],292,116]];
 const TESTI=[[.5,"Gesù gli prende la mano, e canta."],[7.8,"E Babbo Natale risorge!"],[11.2,"O quasi. È un po' verde, e non cerca più i biscotti."],[17,"Ma il giro è il giro."],[22.6,"Un nodo alle redini, e si parte lo stesso."],[33,"Buon non-Natale a tutti. E chiudete bene le finestre."]];
 const cani=(()=>{const f=FUM.at(-1)[2],a=f.indexOf('<g transform="translate(318 254)'),b=f.indexOf('<g transform="translate(70 254)'),c=f.indexOf('\n<g><path d="M46 104');if(a<0||b<a||c<b)return["",""];const pulito=s=>s.replace(/^<g transform="[^"]*">/,"<g>");return[pulito(f.slice(b,c)),pulito(f.slice(a,b))]})();
 const citta=(CIELO.match(/<g fill="#0c0306">[\s\S]*<\/g>/)||[""])[0];
