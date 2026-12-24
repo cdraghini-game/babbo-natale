@@ -26,7 +26,7 @@ for(let g=0;g<N;g++){const p=await apri(b);const shot=n=>g?0:p.screenshot({path:
   await p.click('#ovd');await p.waitForSelector('.ov #ovacc');if(!await p.locator('#ovpiu').count()){console.log('carte finite dopo',k+1,'giri in più');break}}
  const ex=(await st()).ex;await p.click('.ov #ovacc');if((await st()).phase!==6)throw 'accusa';await p.click('#prev');await p.click('.ov #ovacc');
  await p.click('#next');await shot('10');await p.click('#next');await p.click('#rev');await p.waitForTimeout(500);await shot('11');await p.click('#next');await p.waitForTimeout(3000);
- await p.click('#next');await p.click('#next');await p.click('#next');await p.waitForSelector('#rit');await p.click('#next');await shot('12');await p.click('#next');await shot('13');
- const cl=(await p.locator('.clr').allInnerTexts()).filter(x=>/in più \+/.test(x));if(cl.length!==(ex?1:0)||(ex&&(!/Valerio/.test(cl[0])||!cl[0].includes('in più +'+ex))))throw 'punti dei giri in più '+cl;console.log('giri in più',ex,cl.join('').replace(/\s+/g,' '));
+ await p.click('#next');await p.click('#next');await p.click('#next');await p.waitForSelector('#rit');await p.click('#next');await p.click('#next');await shot('12');await p.click('#next');await shot('13');
+ const cl=(await p.locator('.clr').allInnerTexts()).filter(x=>/in più \+/.test(x));if(cl.length!==(ex?1:0)||(ex&&(!/Valerio/.test(cl[0])||!cl[0].includes('in più +'+ex))))throw 'punti dei giri in più '+cl;if((await st()).phase!==10)throw 'niente classifica';console.log('giri in più',ex,cl.join('').replace(/\s+/g,' '));
  console.log(`partita ${g+1}: ${t} turni, prove ${S.open.length}, referto annunciato ${aut}, domande sbagliate di persona ${bad}, anticipi del referto ${leak}, errori`,p.errs);await p.close()}
 console.log('stato più grande:',max,'byte (ntfy ne accetta 4096)');await b.close()})();
