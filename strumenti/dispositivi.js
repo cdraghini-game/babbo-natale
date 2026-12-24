@@ -25,5 +25,5 @@ await r.click('#next');await W(1300);for(const k of RR){await g[k].selectOption(
 await W(2000);console.log('accuse',await tv.locator('.vgi.on').count(),'/ 7');
 await r.click('#next');await W(500);await r.click('#next');await W(500);await r.click('#rev');await W(1500);
 await r.screenshot({path:OUT+'/d-regia.png'});await r.click('#aplay');await W();console.log('pausa sulla TV:',await tv.locator('#aplay').textContent());
-await r.click('#next');await W(400);await r.click('#next');await W();console.log('classifica:',(await tv.locator('#stage .row').allInnerTexts()).map(x=>x.replace(/\s+/g,' ')));
+for(let i=0;i<16&&!await tv.locator('#clt').count();i++){await r.click('#next');await W(500)}await tv.locator('.clr').first().waitFor();await W();console.log('classifica:',(await tv.locator('#stage .row').allInnerTexts()).map(x=>x.replace(/\s+/g,' ')));
 await r.click('[data-rt="x"]');await r.screenshot({path:OUT+'/d-soluzione.png'});await r.click('[data-rt="s"]');await r.click('#reset');await W();console.log('dopo «Ricomincia»:',await fase(),'errori',errs);await b.close()})();
