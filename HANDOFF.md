@@ -322,3 +322,13 @@ TV, regia e telefoni si parlano attraverso i servizi in `SRV`. Lo stato della pa
 - **Colori di Snoopy e Nana:** confermati da Chiara (Snoopy bianco con le orecchie scure, Nana marrone).
 - **Icone dei personaggi con le foto vere:** è un'idea sospesa. La proposta era di usare le foto solo nei PDF stampati, non online.
 - **Dopo la serata:** rendere privato o cancellare il repository.
+
+## La tombola (`tombola/index.html`)
+
+Pagina a parte, indipendente dal giallo: https://cdraghini-game.github.io/babbo-natale/tombola/ (se il repository diventa privato si spegne anche lei).
+
+- Uno schermo fa da tabellone (TV, computer o telefono) e può anche giocare; gli altri entrano con il QR (`#CODICE`), fino a 30, con 1–6 cartelle. Funziona anche a distanza, con «Manda il link».
+- **Cartelle:** `serie(seme)` fa 6 cartelle con tutti i numeri da 1 a 90 una volta sola. Il seme è tavolo/partita/giocatore/cambio, quindi il tabellone ricalcola le cartelle di tutti e controlla da sé ogni vincita.
+- **Vincite:** ambo, terno, quaterna, cinquina, tombola, in quest'ordine. Si chiamano dal telefono; chi ha fatto lo stesso premio con lo stesso numero divide. «Vincita a voce» serve se un telefono non funziona o per le cartelle di carta.
+- **Rete:** gli stessi tre servizi del giallo. Il tabellone manda ogni volta lo stato intero, quindi un messaggio perso non fa danni. Una partita sono circa 100 messaggi: ntfy.sh ne accetta 250 al giorno, poi restano gli altri due.
+- **Prove:** `node strumenti/tombola.js 1` e `node strumenti/tombola.js 2` (indipendenti, anche insieme); con `vero` usa la rete vera.
