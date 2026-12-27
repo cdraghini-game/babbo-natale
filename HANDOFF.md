@@ -322,3 +322,15 @@ TV, regia e telefoni si parlano attraverso i servizi in `SRV`. Lo stato della pa
 - **Colori di Snoopy e Nana:** confermati da Chiara (Snoopy bianco con le orecchie scure, Nana marrone).
 - **Icone dei personaggi con le foto vere:** è un'idea sospesa. La proposta era di usare le foto solo nei PDF stampati, non online.
 - **Dopo la serata:** rendere privato o cancellare il repository.
+
+## Com'è andata: la serata del 24 dicembre 2026
+
+- **Risultato:** ha vinto Carola, Valerio (l'assassino) è arrivato secondo. In molti l'hanno scoperto, ma dopo molte discussioni: i biscotti di Costanza e quelli a forma di pesce hanno confuso, e alcuni si sono chiesti se fosse stato un incidente. «Testimone scomodo»: Dil.
+- **Ha funzionato:** durata, ritmo e difficoltà. Nessun momento morto.
+- **Da sistemare:** tutti hanno chiesto subito «La mia notte», e chi veniva interrogato non poteva difendersi. Dopo, «Ho visto» serviva a poco, perché ripeteva cose già lette in «La mia notte».
+
+Proposte per una prossima versione (non ancora decise da Chiara, niente è stato cambiato nel gioco):
+
+1. **Carte a gradini:** di ogni persona si girano prima «Il movente», poi «Ho visto» e solo alla fine «La mia notte».
+2. **«Mi avvalgo della facoltà di non rispondere»:** una volta a partita ognuno può rifiutare una carta, e chi interroga ne sceglie un'altra.
+3. **«Ho visto» riscritta:** solo cose sugli altri che non compaiono in «La mia notte».
